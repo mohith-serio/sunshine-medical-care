@@ -40,7 +40,7 @@ export default function Home() {
         >
           <div className="launch-brand">
             <Image
-              src="/sunshine-medical-care-logo.jpeg"
+              src="/sunshine-medical-care-logo.png"
               alt="Sunshine Medical Care logo"
               width={1280}
               height={1280}
