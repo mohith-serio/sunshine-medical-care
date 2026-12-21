@@ -722,3 +722,276 @@ p {
     transition-duration: 0.01ms;
   }
 }
+
+.launch-shell {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  grid-template-rows: auto 1fr auto;
+  padding: 24px clamp(20px, 5vw, 72px) 28px;
+  background: var(--color-page);
+}
+
+.launch-header,
+.launch-footer {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+}
+
+.launch-header {
+  display: flex;
+  min-height: 34px;
+  justify-content: flex-end;
+}
+
+.launch-badge {
+  align-self: flex-start;
+  margin: 0;
+  border: 1px solid color-mix(in oklch, var(--color-brand-orange) 46%, transparent);
+  padding: 7px 12px;
+  color: var(--color-brand-orange);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.launch-main {
+  display: grid;
+  place-items: center;
+  padding-block: 20px 24px;
+}
+
+.sunshine-launch-content {
+  width: min(100%, 1040px);
+  text-align: center;
+}
+
+.launch-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.launch-logo {
+  display: block;
+  width: clamp(176px, 22vw, 224px);
+  height: auto;
+  outline: 1px solid rgb(255 255 255 / 0.08);
+  outline-offset: -1px;
+}
+
+.launch-brand-name {
+  color: var(--color-brand-orange);
+  font-family: var(--font-jakarta-sans), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.launch-brand-tagline {
+  color: var(--color-muted);
+  font-size: 13px;
+}
+
+.launch-title {
+  color: var(--color-brand-blue-deep);
+  font-family: var(--font-jakarta-sans), sans-serif;
+  font-size: clamp(40px, 5.8vw, 68px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+
+.launch-title span {
+  display: block;
+}
+
+.launch-description {
+  max-width: 58ch;
+  margin: 16px auto 0;
+  color: var(--color-muted);
+  font-size: 16px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.countdown-section {
+  margin-top: 24px;
+}
+
+.countdown-heading {
+  margin: 0 0 10px;
+  color: var(--color-brand-orange);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+
+.countdown-loading {
+  display: grid;
+  min-height: 76px;
+  place-items: center;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.countdown {
+  display: grid;
+  width: min(100%, 520px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-inline: auto;
+}
+
+.countdown-unit {
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid color-mix(in oklch, var(--color-brand-blue) 14%, transparent);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.countdown-value {
+  color: var(--color-brand-blue-deep);
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.countdown-label {
+  color: var(--color-muted);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.launch-cta {
+  margin-top: 18px;
+  background: var(--color-brand-orange);
+  color: var(--color-ink);
+}
+
+.launch-footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--color-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.launch-footer p {
+  margin: 0;
+}
+
+.launch-footer a {
+  color: var(--color-ink);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.launch-cta:focus-visible {
+  outline: 2px solid var(--color-brand-orange);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .launch-cta:hover {
+    background: var(--color-brand-blue);
+    color: var(--color-surface);
+  }
+}
+
+@media (max-width: 760px) {
+  .launch-shell {
+    padding: 28px 20px 34px;
+  }
+
+  .launch-main {
+    padding-block: 32px 40px;
+  }
+
+  .launch-logo {
+    width: 184px;
+  }
+
+  .launch-title {
+    font-size: clamp(32px, 8.2vw, 44px);
+    letter-spacing: -0.03em;
+  }
+
+  .launch-description {
+    max-width: 42ch;
+    margin-top: 18px;
+  }
+
+  .countdown-section {
+    margin-top: 28px;
+  }
+
+  .countdown-loading {
+    min-height: 80px;
+  }
+
+  .countdown-unit {
+    min-height: 80px;
+    border-radius: 14px;
+  }
+
+  .countdown-value {
+    font-size: 24px;
+  }
+
+  .launch-cta {
+    margin-top: 20px;
+  }
+
+  .launch-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .launch-shell {
+    padding-inline: 16px;
+  }
+
+  .launch-title {
+    font-size: clamp(29px, 8vw, 32px);
+  }
+
+  .countdown {
+    gap: 6px;
+  }
+
+  .countdown-loading {
+    min-height: 72px;
+  }
+
+  .countdown-unit {
+    min-height: 72px;
+    border-radius: 12px;
+  }
+
+  .countdown-label {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .launch-cta {
+    transition: none;
+  }
+}
