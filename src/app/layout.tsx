@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { site } from "@/data/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -13,9 +14,14 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Sunshine Medical Care | Coming Soon",
+  title: site.mode === "countdown"
+    ? "Sunshine Medical Care | Coming Soon"
+    : "Sunshine Medical Care",
   description:
-    "Comprehensive corporate and industrial healthcare solutions. Sunshine Medical Care has been your trusted healthcare partner since 2016.",
+    "Comprehensive corporate and industrial healthcare solutions for industries, corporates and healthcare institutions.",
+  robots: site.mode === "full"
+    ? { index: false, follow: false }
+    : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
