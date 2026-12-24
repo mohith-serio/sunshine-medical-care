@@ -14,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...services.map((service) => `/services/${service.slug}`),
     "/industries",
     "/contact",
+    "/privacy",
     ...(credentials.some((credential) => credential.status === "verified")
       ? ["/credentials"]
       : []),

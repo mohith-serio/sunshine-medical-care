@@ -4,6 +4,9 @@ import { placeholders } from "../src/data/placeholders";
 import { services } from "../src/data/services";
 import { industries } from "../src/data/industries";
 import { heroImage } from "../src/data/hero-image";
+import { site, isRealValue } from "../src/data/site";
+import { isFormEndpointConfigured } from "../src/lib/submit-enquiry";
+import { getWhatsAppDigits } from "../src/lib/whatsapp";
 
 const issues: string[] = [];
 const imageSourceColumns = [
@@ -36,6 +39,18 @@ function collectPlaceholders(value: unknown, path = "placeholders"): void {
 }
 
 collectPlaceholders(placeholders);
+if (!isFormEndpointConfigured(placeholders.formEndpoint)) {
+  issues.push("FORM endpoint not configured");
+}
+if (!getWhatsAppDigits(placeholders.whatsapp)) {
+  issues.push("WHATSAPP number not configured");
+}
+if (!isRealValue(placeholders.privacyPolicyText)) {
+  issues.push("PRIVACY text not approved");
+}
+if (site.privacyStatus !== "approved") {
+  issues.push("PRIVACY status not approved");
+}
 
 function readImageSourceRecords(): Map<string, ImageSourceRecord> {
   const records = new Map<string, ImageSourceRecord>();

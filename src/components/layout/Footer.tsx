@@ -4,11 +4,10 @@ import { ExternalLink } from "lucide-react";
 import { isRealValue, site } from "@/data/site";
 import { services } from "@/data/services";
 import { credentials } from "@/data/credentials";
+import { getWhatsAppHref } from "@/lib/whatsapp";
 
 export function Footer() {
-  const whatsappNumber = isRealValue(site.contact.whatsapp)
-    ? site.contact.whatsapp.replace(/\D/g, "")
-    : "";
+  const whatsappHref = getWhatsAppHref(site.contact.whatsapp, "your services");
   const mapHref = isRealValue(site.contact.address)
     ? `https://maps.google.com/?q=${encodeURIComponent(site.contact.address)}`
     : null;
@@ -34,6 +33,7 @@ export function Footer() {
             <Link href="/industries">Industries</Link>
             {credentials.length > 0 && <Link href="/credentials">Credentials</Link>}
             <Link href="/contact">Contact</Link>
+            <Link href="/privacy">Privacy</Link>
           </nav>
         </div>
         <div>
@@ -53,8 +53,8 @@ export function Footer() {
           ) : (
             <p>Phone: {site.contact.phone}</p>
           )}
-          {whatsappNumber ? (
-            <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer">
+          {whatsappHref ? (
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
               WhatsApp: {site.contact.whatsapp}
             </a>
           ) : (
@@ -66,7 +66,7 @@ export function Footer() {
             <p>Email: {site.contact.email}</p>
           )}
           {mapHref ? (
-            <a href={mapHref} target="_blank" rel="noreferrer">{site.contact.address}</a>
+            <a href={mapHref} target="_blank" rel="noopener noreferrer">{site.contact.address}</a>
           ) : (
             <p>Address: {site.contact.address}</p>
           )}
@@ -75,7 +75,7 @@ export function Footer() {
           <div className="footer-social">
             {socialLinks.map(({ label, value }) => (
               isRealValue(value) ? (
-                <a href={value} aria-label={label} key={label} target="_blank" rel="noreferrer">
+                <a href={value} aria-label={label} key={label} target="_blank" rel="noopener noreferrer">
                   <ExternalLink aria-hidden="true" />
                 </a>
               ) : (

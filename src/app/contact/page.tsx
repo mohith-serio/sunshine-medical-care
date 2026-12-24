@@ -3,9 +3,11 @@ import Link from "next/link";
 import { ExternalLink } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
+import { WhatsAppButton } from "@/components/contact/WhatsAppButton";
 import { services } from "@/data/services";
 import { isRealValue, site } from "@/data/site";
 import { canonicalMetadata } from "@/lib/seo";
+import { getWhatsAppHref } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -19,14 +21,8 @@ const socialLinks = [
   { name: "LinkedIn", value: site.social.linkedin },
 ];
 
-function whatsappHref(value: string): string | null {
-  if (!isRealValue(value)) return null;
-  const number = value.replace(/\D/g, "");
-  return number ? `https://wa.me/${number}` : null;
-}
-
 export default function ContactPage() {
-  const whatsapp = whatsappHref(site.contact.whatsapp);
+  const whatsapp = getWhatsAppHref(site.contact.whatsapp, "your services");
   const mapHref = isRealValue(site.contact.address)
     ? `https://maps.google.com/?q=${encodeURIComponent(site.contact.address)}`
     : null;
@@ -56,7 +52,7 @@ export default function ContactPage() {
               <div>
                 <dt>WhatsApp</dt>
                 <dd>{whatsapp
-                  ? <a href={whatsapp} target="_blank" rel="noreferrer">{site.contact.whatsapp}</a>
+                  ? <a href={whatsapp} target="_blank" rel="noopener noreferrer">{site.contact.whatsapp}</a>
                   : site.contact.whatsapp}</dd>
               </div>
               <div>
@@ -68,7 +64,7 @@ export default function ContactPage() {
               <div>
                 <dt>Address</dt>
                 <dd>{mapHref
-                  ? <><span>{site.contact.address}</span> <a href={mapHref} target="_blank" rel="noreferrer">View map</a></>
+                  ? <><span>{site.contact.address}</span> <a href={mapHref} target="_blank" rel="noopener noreferrer">View map</a></>
                   : site.contact.address}</dd>
               </div>
               <div><dt>Office hours</dt><dd>{site.contact.officeHours}</dd></div>
@@ -78,7 +74,7 @@ export default function ContactPage() {
             <div className="contact-social">
               {socialLinks.map(({ name, value }) => (
                 isRealValue(value) ? (
-                  <a href={value} aria-label={name} key={name} target="_blank" rel="noreferrer">
+                  <a href={value} aria-label={name} key={name} target="_blank" rel="noopener noreferrer">
                     <ExternalLink aria-hidden="true" />
                     <span>{name}</span>
                   </a>
@@ -87,13 +83,13 @@ export default function ContactPage() {
                 )
               ))}
             </div>
-            <p className="contact-placeholder">Enquiry endpoint: {site.formEndpoint}</p>
           </div>
           <div>
             <h2 className="section-heading">Send an enquiry</h2>
             <EnquiryForm
               serviceOptions={services.map(({ slug, name }) => ({ slug, name }))}
             />
+            <WhatsAppButton serviceName="your services" />
           </div>
         </Container>
       </section>

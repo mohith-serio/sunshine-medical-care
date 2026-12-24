@@ -1,7 +1,19 @@
 "use client";
 
-import { useState, type ChangeEvent, type FormEvent, type FocusEvent } from "react";
-import { submitEnquiry, type EnquiryValues } from "@/lib/submit-enquiry";
+import Link from "next/link";
+import {
+  useState,
+  useSyncExternalStore,
+  type ChangeEvent,
+  type FormEvent,
+  type FocusEvent,
+} from "react";
+import { placeholders } from "@/data/placeholders";
+import {
+  isFormEndpointConfigured,
+  submitEnquiry,
+  type EnquiryValues,
+} from "@/lib/submit-enquiry";
 
 type EnquiryFormProps = {
   compact?: boolean;
@@ -9,15 +21,44 @@ type EnquiryFormProps = {
   serviceOptions: Array<{ slug: string; name: string }>;
 };
 
-type FieldName = keyof EnquiryValues;
+const fieldNames = ["name", "organisation", "phone", "service", "message", "consent"] as const;
+type FieldName = (typeof fieldNames)[number];
 type FieldErrors = Partial<Record<FieldName, string>>;
+const fieldNameSet: ReadonlySet<string> = new Set(fieldNames);
+
+function isFieldName(value: string): value is FieldName {
+  return fieldNameSet.has(value);
+}
 
 function validateField(name: FieldName, value: string): string | undefined {
-  if (!value.trim()) return "This field is required.";
+  if (!value.trim()) {
+    return name === "consent"
+      ? "Please agree to be contacted about your enquiry."
+      : "This field is required.";
+  }
   if (name === "phone" && value.replace(/\D/g, "").length < 7) {
     return "Enter a valid phone number.";
   }
   return undefined;
+}
+
+function formValue(data: FormData, name: string): string {
+  const value = data.get(name);
+  return typeof value === "string" ? value : "";
+}
+
+const unavailableMessage = "Online enquiries are not available yet.";
+
+function subscribeToHydration() {
+  return () => {};
+}
+
+function getHydratedSnapshot() {
+  return true;
+}
+
+function getServerHydrationSnapshot() {
+  return false;
 }
 
 export function EnquiryForm({
@@ -25,74 +66,132 @@ export function EnquiryForm({
   preselectedService,
   serviceOptions,
 }: EnquiryFormProps) {
+  const endpointConfigured = isFormEndpointConfigured(placeholders.formEndpoint);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState(endpointConfigured ? "" : unavailableMessage);
   const [submitting, setSubmitting] = useState(false);
+  const hydrated = useSyncExternalStore(
+    subscribeToHydration,
+    getHydratedSnapshot,
+    getServerHydrationSnapshot,
+  );
 
-  function handleBlur(event: FocusEvent<HTMLInputElement | HTMLSelectElement>) {
-    const field = event.currentTarget.name as FieldName;
-    const error = validateField(field, event.currentTarget.value);
-    setErrors((current) => ({ ...current, [field]: error }));
+  function handleBlur(
+    event: FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) {
+    const field = event.currentTarget.name;
+    if (!isFieldName(field)) return;
+    const value = field === "consent" && event.currentTarget instanceof HTMLInputElement
+      ? event.currentTarget.checked ? "yes" : ""
+      : event.currentTarget.value;
+    setErrors((current) => ({ ...current, [field]: validateField(field, value) }));
   }
 
-  function handleChange(event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
-    const field = event.currentTarget.name as FieldName;
-    if (errors[field]) {
-      const error = validateField(field, event.currentTarget.value);
-      setErrors((current) => ({ ...current, [field]: error }));
+  function handleChange(
+    event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+  ) {
+    const field = event.currentTarget.name;
+    if (isFieldName(field) && errors[field]) {
+      const value = field === "consent" && event.currentTarget instanceof HTMLInputElement
+        ? event.currentTarget.checked ? "yes" : ""
+        : event.currentTarget.value;
+      setErrors((current) => ({ ...current, [field]: validateField(field, value) }));
     }
-    if (status) setStatus("");
+    if (status && endpointConfigured) setStatus("");
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
-    const values = Object.fromEntries(new FormData(form).entries()) as Record<FieldName, string>;
-    const nextErrors: FieldErrors = {};
+    if (!endpointConfigured) {
+      setStatus(unavailableMessage);
+      return;
+    }
 
-    for (const field of ["name", "organisation", "phone", "service"] as const) {
-      const error = validateField(field, values[field] ?? "");
+    const data = new FormData(form);
+    if (formValue(data, "_gotcha").trim()) {
+      setStatus("Your enquiry has been sent.");
+      form.reset();
+      setErrors({});
+      return;
+    }
+
+    const nextErrors: FieldErrors = {};
+    for (const field of fieldNames) {
+      const value = field === "consent"
+        ? formValue(data, "consent") === "yes" ? "yes" : ""
+        : formValue(data, field);
+      const error = validateField(field, value);
       if (error) nextErrors[field] = error;
     }
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
       setStatus("Please correct the highlighted fields.");
-      const firstInvalid = Object.keys(nextErrors)[0];
-      const control = form.elements.namedItem(firstInvalid);
-      if (control instanceof HTMLElement) control.focus();
+      const firstInvalid = fieldNames.find((field) => nextErrors[field]);
+      if (firstInvalid) {
+        const control = form.elements.namedItem(firstInvalid);
+        if (control instanceof HTMLElement) control.focus();
+      }
       return;
     }
+
+    const selectedService = formValue(data, "service");
+    const values: EnquiryValues = {
+      name: formValue(data, "name"),
+      organisation: formValue(data, "organisation"),
+      phone: formValue(data, "phone"),
+      service: serviceOptions.find(({ slug }) => slug === selectedService)?.name ?? selectedService,
+      message: formValue(data, "message"),
+      consent: "yes",
+      page: window.location.pathname,
+      _gotcha: formValue(data, "_gotcha"),
+    };
 
     setSubmitting(true);
     setStatus("Sending your enquiry…");
-    const result = await submitEnquiry({
-      name: values.name,
-      organisation: values.organisation,
-      phone: values.phone,
-      service: values.service,
-    });
+    const result = await submitEnquiry(values);
     setSubmitting(false);
 
-    if (result.ok) {
-      setStatus("Your enquiry has been sent.");
-      form.reset();
-      return;
+    switch (result.status) {
+      case "success":
+      case "honeypot":
+        setStatus("Your enquiry has been sent.");
+        form.reset();
+        setErrors({});
+        break;
+      case "not-configured":
+        setStatus(unavailableMessage);
+        break;
+      case "server-error":
+        setStatus("We could not confirm that your enquiry was sent. Please try again.");
+        break;
+      case "network-error":
+        setStatus("We could not connect to the enquiry service. Your enquiry was not confirmed.");
+        break;
+      case "timeout":
+        setStatus("The enquiry request timed out. Your enquiry was not confirmed.");
+        break;
     }
-
-    setStatus(
-      result.reason === "not-configured"
-        ? "The enquiry provider is not configured. No information was sent."
-        : "We could not send your enquiry. Please review your details and try again.",
-    );
   }
 
   return (
     <form
       className={compact ? "enquiry-form compact-form" : "enquiry-form"}
+      method="post"
       onSubmit={handleSubmit}
       noValidate
     >
+      <div className="honeypot" aria-hidden="true">
+        <label htmlFor="enquiry-gotcha">Leave this field empty</label>
+        <input
+          id="enquiry-gotcha"
+          name="_gotcha"
+          type="text"
+          autoComplete="off"
+          tabIndex={-1}
+        />
+      </div>
       <div className="form-grid">
         <label>
           Name
@@ -158,11 +257,51 @@ export function EnquiryForm({
           </select>
           {errors.service && <span className="field-error" id="service-error">{errors.service}</span>}
         </label>
+        <label className="form-message-field">
+          Message
+          <textarea
+            name="message"
+            rows={4}
+            required
+            aria-invalid={Boolean(errors.message)}
+            aria-describedby={errors.message ? "message-error" : undefined}
+            onBlur={handleBlur}
+            onChange={handleChange}
+          />
+          {errors.message && <span className="field-error" id="message-error">{errors.message}</span>}
+        </label>
       </div>
-      <button className="button button-primary" type="submit" disabled={submitting}>
+      <div className="consent-field">
+        <input
+          id="enquiry-consent"
+          name="consent"
+          type="checkbox"
+          value="yes"
+          required
+          aria-invalid={Boolean(errors.consent)}
+          aria-describedby={errors.consent ? "consent-error" : undefined}
+          onBlur={handleBlur}
+          onChange={handleChange}
+        />
+        <label htmlFor="enquiry-consent">
+          I agree to be contacted about my enquiry and have read the{" "}
+          <Link href="/privacy">privacy notice</Link>.
+        </label>
+      </div>
+      {errors.consent && (
+        <span className="field-error" id="consent-error">{errors.consent}</span>
+      )}
+      <button
+        className="button button-primary"
+        type="submit"
+        disabled={!endpointConfigured || submitting || !hydrated}
+      >
         {submitting ? "Sending…" : "Talk to our team"}
       </button>
       <p className="form-status" role="status" aria-live="polite">{status}</p>
+      {!endpointConfigured && process.env.NODE_ENV === "development" && (
+        <small className="form-config-note">Development note: formEndpoint is not set.</small>
+      )}
     </form>
   );
 }

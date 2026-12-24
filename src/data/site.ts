@@ -1,5 +1,7 @@
 import { placeholders } from "./placeholders";
 
+export type PrivacyStatus = "pending-client-approval" | "approved";
+
 export const site = {
   name: "Sunshine Medical Care",
   tagline: "You deserve best care.",
@@ -16,6 +18,7 @@ export const site = {
   legalName: placeholders.legalName,
   social: placeholders.social,
   privacyPolicyText: placeholders.privacyPolicyText,
+  privacyStatus: "pending-client-approval" as PrivacyStatus,
   formEndpoint: placeholders.formEndpoint,
   canonicalDomain: placeholders.canonicalDomain,
   openGraphImage: placeholders.openGraphImage,

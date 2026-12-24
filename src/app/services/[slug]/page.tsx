@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArchImage } from "@/components/ui/ArchImage";
 import { Container } from "@/components/ui/Container";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
+import { WhatsAppButton } from "@/components/contact/WhatsAppButton";
 import { industries } from "@/data/industries";
 import { getService, services } from "@/data/services";
 import { canonicalMetadata } from "@/lib/seo";
@@ -162,10 +163,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <h2 id="service-enquiry-heading">Discuss {service.name}</h2>
             <p>Share your requirements with our team.</p>
           </div>
-          <EnquiryForm
-            preselectedService={service.slug}
-            serviceOptions={services.map(({ slug, name }) => ({ slug, name }))}
-          />
+          <div className="service-enquiry-methods">
+            <EnquiryForm
+              preselectedService={service.slug}
+              serviceOptions={services.map(({ slug, name }) => ({ slug, name }))}
+            />
+            <WhatsAppButton serviceName={service.name} />
+          </div>
         </Container>
       </section>
     </main>
