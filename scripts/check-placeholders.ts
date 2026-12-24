@@ -1,10 +1,24 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { placeholders } from "../src/data/placeholders";
 import { services } from "../src/data/services";
 import { industries } from "../src/data/industries";
 import { heroImage } from "../src/data/hero-image";
 
 const issues: string[] = [];
+const imageSourceColumns = [
+  "File",
+  "Source name",
+  "Source page URL",
+  "Author",
+  "Licence name",
+  "Licence URL",
+  "Date checked",
+  "AI tool",
+  "AI plan",
+  "Prompt",
+] as const;
+type ImageSourceRecord = Record<(typeof imageSourceColumns)[number], string>;
 
 function collectPlaceholders(value: unknown, path = "placeholders"): void {
   if (typeof value === "string") {
@@ -23,9 +37,81 @@ function collectPlaceholders(value: unknown, path = "placeholders"): void {
 
 collectPlaceholders(placeholders);
 
+function readImageSourceRecords(): Map<string, ImageSourceRecord> {
+  const records = new Map<string, ImageSourceRecord>();
+  const content = readFileSync(join(process.cwd(), "docs/image-sources.md"), "utf8");
+
+  for (const line of content.split(/\r?\n/)) {
+    if (!line.startsWith("|")) continue;
+    const cells = line
+      .split("|")
+      .slice(1, -1)
+      .map((cell) => cell.trim().replace(/^`|`$/g, ""));
+    if (cells.length !== imageSourceColumns.length || cells[0] === "File") continue;
+    if (cells.every((cell) => /^:?-+:?$/.test(cell))) continue;
+
+    const record = Object.fromEntries(
+      imageSourceColumns.map((column, index) => [column, cells[index]]),
+    ) as ImageSourceRecord;
+    const file = record.File.replace(/\\/g, "/");
+    if (records.has(file)) {
+      issues.push(`DUPLICATE image source record: ${file}`);
+    }
+    records.set(file, record);
+  }
+
+  return records;
+}
+
+function hasValue(value: string | undefined): boolean {
+  return Boolean(value && !/^MISSING$/i.test(value) && !/^\[PLACEHOLDER:/i.test(value));
+}
+
+function isWebUrl(value: string | undefined): boolean {
+  if (!value || !hasValue(value)) return false;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+const imageSourceRecords = readImageSourceRecords();
+const requiredSourceFields = [
+  "Source name",
+  "Author",
+  "Licence name",
+  "Date checked",
+] as const;
+
+for (const [file, record] of imageSourceRecords) {
+  const missing: string[] = requiredSourceFields.filter((field) => !hasValue(record[field]));
+  if (!isWebUrl(record["Source page URL"])) {
+    missing.push("Source page URL (must be an http(s) URL)");
+  }
+  if (!isWebUrl(record["Licence URL"])) {
+    missing.push("Licence URL (must be an http(s) URL)");
+  }
+
+  if (record["Source name"].toLowerCase() === "ai-generated, illustrative") {
+    for (const field of ["AI tool", "AI plan", "Prompt"] as const) {
+      if (!hasValue(record[field])) missing.push(field);
+    }
+  }
+
+  if (missing.length > 0) {
+    issues.push(`INCOMPLETE image source record: ${file}: missing ${missing.join(", ")}`);
+  }
+}
+
 function checkImage(label: string, image: { src: string | null; expectedPath: string }): void {
   const relativePath = image.expectedPath.replace(/^\/+/, "");
-  if (!existsSync(`public/${relativePath}`)) {
+  const publicFile = `public/${relativePath}`;
+  if (!imageSourceRecords.has(publicFile)) {
+    issues.push(`INCOMPLETE image source record: ${publicFile}: no row found`);
+  }
+  if (!existsSync(join(process.cwd(), "public", relativePath))) {
     issues.push(`MISSING image source: ${label}: ${image.expectedPath}`);
   } else if (!image.src) {
     issues.push(`MISSING image dimensions: ${label}: ${image.expectedPath}`);

@@ -24,6 +24,7 @@ export function Footer() {
         <div className="footer-brand">
           <Logo footer />
           <p>Operating since 2016.</p>
+          <p>Imagery is illustrative.</p>
         </div>
         <div>
           <h2>Quick links</h2>

@@ -1022,8 +1022,6 @@ p { margin: 0; text-wrap: pretty; }
     min-height: 0;
   }
 
-  .service-card-image { aspect-ratio: 16 / 7; }
-
   .industries-grid {
     grid-template-columns: 1fr;
   }
