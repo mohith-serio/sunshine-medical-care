@@ -1,4 +1,5 @@
 import type { IndustrySlug } from "./industries";
+import { imageAsset, type ImageAsset } from "./images";
 
 export type DraftStatus =
   | "approved"
@@ -15,10 +16,8 @@ export type Service = {
   name: string;
   description: string;
   status: DraftStatus;
-  cardImageSrc: string | null;
-  cardImageAlt: string;
-  detailImageSrc: string | null;
-  detailImageAlt: string;
+  cardImage: ImageAsset;
+  detailImage: ImageAsset;
   overviewHeading: string;
   overviewParagraphs: string[];
   relevantIndustries: IndustrySlug[];
@@ -34,16 +33,15 @@ const serviceTemplate = (
   name: string,
   description: string,
   relevantIndustries: IndustrySlug[],
+  imageAlt: string,
 ): Omit<Service, "involvement" | "benefits" | "faqs" | "relatedServiceSlugs"> => ({
   slug,
   number,
   name,
   description,
   status: "draft-needs-client-approval",
-  cardImageSrc: null,
-  cardImageAlt: name,
-  detailImageSrc: null,
-  detailImageAlt: name,
+  cardImage: imageAsset(`/images/${slug}-card.webp`, imageAlt),
+  detailImage: imageAsset(`/images/${slug}-detail.webp`, imageAlt),
   overviewHeading: `About ${name}`,
   overviewParagraphs: [
     `Sunshine Medical Care can discuss ${name.toLowerCase()} requirements with organisations and institutions.`,
@@ -54,7 +52,7 @@ const serviceTemplate = (
 
 export const services: Service[] = [
   {
-    ...serviceTemplate("ohc-management-services", "01", "OHC Management Services", "Management support for Occupational Health Centres of the workplace.", ["manufacturing-and-industries", "corporate-organisations"]),
+    ...serviceTemplate("ohc-management-services", "01", "OHC Management Services", "Management support for Occupational Health Centres at the workplace.", ["manufacturing-and-industries"], "Illustrative image for OHC Management Services"),
     involvement: ["Requirements discussion", "Service planning", "Ongoing coordination"],
     benefits: ["A central point for discussion", "A structured approach to requirements", "Potential for clearer coordination"],
     faqs: [
@@ -65,7 +63,7 @@ export const services: Service[] = [
     relatedServiceSlugs: ["health-checkups", "diagnostic-services", "healthcare-compliance-solutions"],
   },
   {
-    ...serviceTemplate("health-checkups", "02", "Health Checkups", "Health checkups organised at your workplace.", ["manufacturing-and-industries", "corporate-organisations", "institutions"]),
+    ...serviceTemplate("health-checkups", "02", "Health Checkups", "Health checkups organised around your workforce.", ["corporate-organisations", "institutions"], "Illustrative image for Health Checkups"),
     involvement: ["Requirements discussion", "Checkup planning", "Participant coordination"],
     benefits: ["Workplace-based planning", "Potential for simpler coordination", "A structured enquiry process"],
     faqs: [
@@ -76,7 +74,7 @@ export const services: Service[] = [
     relatedServiceSlugs: ["ohc-management-services", "diagnostic-services", "senior-geriatric-care"],
   },
   {
-    ...serviceTemplate("diagnostic-services", "03", "Diagnostic Services", "Diagnostic support for organisations and institutions.", ["hospitals", "diagnostic-centres", "institutions"]),
+    ...serviceTemplate("diagnostic-services", "03", "Diagnostic Services", "Diagnostic support for organisations and institutions.", ["hospitals", "diagnostic-centres", "institutions"], "Illustrative image for Diagnostic Services"),
     involvement: ["Requirements discussion", "Service coordination", "Follow-up planning"],
     benefits: ["A clear enquiry route", "Potential for coordinated planning", "Support for discussing requirements"],
     faqs: [
@@ -87,7 +85,7 @@ export const services: Service[] = [
     relatedServiceSlugs: ["health-checkups", "ohc-management-services", "healthcare-compliance-solutions"],
   },
   {
-    ...serviceTemplate("ambulance-subscription", "04", "Ambulance Subscription", "Ambulance subscription support for organisations.", ["manufacturing-and-industries", "corporate-organisations", "hospitals"]),
+    ...serviceTemplate("ambulance-subscription", "04", "Ambulance Subscription", "Subscription-based ambulance support for organisations.", ["manufacturing-and-industries", "hospitals"], "Illustrative image for Ambulance Subscription"),
     involvement: ["Requirements discussion", "Subscription planning", "Service coordination"],
     benefits: ["Organised discussion of requirements", "Potential for clearer planning", "A single enquiry route"],
     faqs: [
@@ -98,7 +96,7 @@ export const services: Service[] = [
     relatedServiceSlugs: ["ohc-management-services", "health-checkups", "senior-geriatric-care"],
   },
   {
-    ...serviceTemplate("healthcare-compliance-solutions", "05", "Healthcare Compliance & Solutions", "Help organisations with healthcare compliance requirements.", ["manufacturing-and-industries", "corporate-organisations", "hospitals", "diagnostic-centres"]),
+    ...serviceTemplate("healthcare-compliance-solutions", "05", "Healthcare Compliance & Solutions", "Help organising workplace healthcare compliance needs.", ["manufacturing-and-industries"], "Illustrative image for Healthcare Compliance & Solutions"),
     involvement: ["Requirements discussion", "Compliance planning", "Service coordination"],
     benefits: ["A structured enquiry process", "Potential for clearer organisation", "An approach based on stated requirements"],
     faqs: [
@@ -109,7 +107,7 @@ export const services: Service[] = [
     relatedServiceSlugs: ["ohc-management-services", "diagnostic-services", "hospital-diagnostic-centre-manpower-solutions"],
   },
   {
-    ...serviceTemplate("hospital-diagnostic-centre-manpower-solutions", "06", "Hospital & Diagnostic Centre Manpower Solutions", "Manpower support for hospitals and diagnostic centres.", ["hospitals", "diagnostic-centres"]),
+    ...serviceTemplate("hospital-diagnostic-centre-manpower-solutions", "06", "Hospital & Diagnostic Centre Manpower Solutions", "Manpower support for hospitals and diagnostic centres.", ["hospitals", "diagnostic-centres"], "Illustrative image for Hospital and Diagnostic Centre Manpower Solutions"),
     involvement: ["Requirements discussion", "Role planning", "Coordination"],
     benefits: ["A clear requirements route", "Potential for structured planning", "Coordinated enquiry handling"],
     faqs: [
@@ -120,7 +118,7 @@ export const services: Service[] = [
     relatedServiceSlugs: ["diagnostic-services", "healthcare-compliance-solutions", "ohc-management-services"],
   },
   {
-    ...serviceTemplate("insurance-services", "07", "Insurance Services", "Insurance-related support for organisations or long-term care needs.", ["corporate-organisations", "institutions"]),
+    ...serviceTemplate("insurance-services", "07", "Insurance Services", "Insurance-related support for organisations and their people.", ["corporate-organisations"], "Illustrative image for Insurance Services"),
     involvement: ["Requirements discussion", "Information gathering", "Next-step coordination"],
     benefits: ["A central point for discussion", "Potential for clearer requirement capture", "Organised next steps"],
     faqs: [
@@ -131,7 +129,7 @@ export const services: Service[] = [
     relatedServiceSlugs: ["senior-geriatric-care", "healthcare-compliance-solutions", "ohc-management-services"],
   },
   {
-    ...serviceTemplate("cpr-first-aid-training", "08", "CPR & First Aid Training", "Training to help teams respond to emergencies.", ["manufacturing-and-industries", "corporate-organisations", "institutions"]),
+    ...serviceTemplate("cpr-first-aid-training", "08", "CPR & First Aid Training", "Training to help teams prepare to respond to emergencies.", ["corporate-organisations", "institutions"], "Illustrative image for CPR and First Aid Training"),
     involvement: ["Requirements discussion", "Training planning", "Participant coordination"],
     benefits: ["Potential for organised learning", "A structured training enquiry", "Opportunity to discuss relevant team requirements"],
     faqs: [
@@ -142,7 +140,7 @@ export const services: Service[] = [
     relatedServiceSlugs: ["health-checkups", "ohc-management-services", "senior-geriatric-care"],
   },
   {
-    ...serviceTemplate("senior-geriatric-care", "09", "Senior and Geriatric Care", "Healthcare support focused on older people.", ["institutions", "corporate-organisations"]),
+    ...serviceTemplate("senior-geriatric-care", "09", "Senior and Geriatric Care", "Healthcare support focused on older people.", ["institutions", "corporate-organisations"], "Illustrative image for Senior and Geriatric Care"),
     involvement: ["Requirements discussion", "Care planning discussion", "Coordination"],
     benefits: ["A central enquiry route", "Potential for clearer coordination", "Support for discussing requirements"],
     faqs: [

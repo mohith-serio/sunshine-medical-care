@@ -9,6 +9,10 @@ export type PlaceholderData = {
   address: PlaceholderValue;
   officeHours: PlaceholderValue;
   legalName: PlaceholderValue;
+  companyHistory: PlaceholderValue;
+  mission: PlaceholderValue;
+  vision: PlaceholderValue;
+  leadership: PlaceholderValue;
   social: {
     facebook: PlaceholderValue;
     instagram: PlaceholderValue;
@@ -27,6 +31,10 @@ export const placeholders: PlaceholderData = {
   address: "[PLACEHOLDER: address]" as PlaceholderValue,
   officeHours: "[PLACEHOLDER: office hours]" as PlaceholderValue,
   legalName: "[PLACEHOLDER: legal company name]" as PlaceholderValue,
+  companyHistory: "[PLACEHOLDER: verified company history]" as PlaceholderValue,
+  mission: "[PLACEHOLDER: approved mission]" as PlaceholderValue,
+  vision: "[PLACEHOLDER: approved vision]" as PlaceholderValue,
+  leadership: "[PLACEHOLDER: verified leadership information]" as PlaceholderValue,
   social: {
     facebook: "[PLACEHOLDER: Facebook URL]" as PlaceholderValue,
     instagram: "[PLACEHOLDER: Instagram URL]" as PlaceholderValue,

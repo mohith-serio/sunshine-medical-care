@@ -3,10 +3,12 @@ import Link from "next/link";
 import { ArchImage } from "@/components/ui/ArchImage";
 import { Container } from "@/components/ui/Container";
 import { services } from "@/data/services";
+import { canonicalMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Services",
   description: "Explore Sunshine Medical Care service areas.",
+  ...canonicalMetadata("/services"),
 };
 
 export default function ServicesPage() {
@@ -28,11 +30,8 @@ export default function ServicesPage() {
             {services.map((service) => (
               <article className="service-card" key={service.slug}>
                 <ArchImage
-                  src={service.cardImageSrc}
-                  alt={service.cardImageAlt}
+                  image={service.cardImage}
                   label={service.name}
-                  width={600}
-                  height={360}
                   className="service-card-image"
                 />
                 <p className="service-number">{service.number}</p>

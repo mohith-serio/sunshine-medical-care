@@ -39,7 +39,8 @@ select { -webkit-tap-highlight-color: transparent; }
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+summary:focus-visible {
   outline: 3px solid #0b6fa4;
   outline-offset: 3px;
 }
@@ -194,6 +195,16 @@ p { margin: 0; text-wrap: pretty; }
   background: var(--tint);
 }
 
+.arch-image:not(.arch-image-placeholder)::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(237 246 251 / 0.08);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
+  content: "";
+  pointer-events: none;
+}
+
 .arch-image-placeholder {
   display: grid;
   place-content: center;
@@ -245,6 +256,7 @@ p { margin: 0; text-wrap: pretty; }
 .hero-copy h1 {
   max-width: 14ch;
   font-size: clamp(44px, 5vw, 66px);
+  font-weight: 800;
   line-height: 1.06;
   letter-spacing: -0.045em;
 }
@@ -383,10 +395,10 @@ p { margin: 0; text-wrap: pretty; }
 }
 
 .service-card {
-  display: grid;
+  display: flex;
   min-width: 0;
   min-height: 420px;
-  grid-template-rows: 180px auto auto 1fr auto;
+  flex-direction: column;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 16px;
@@ -404,7 +416,7 @@ p { margin: 0; text-wrap: pretty; }
 
 .service-number {
   margin-top: 14px;
-  color: var(--orange);
+  color: #99500e;
   font-weight: 800;
 }
 
@@ -429,8 +441,8 @@ p { margin: 0; text-wrap: pretty; }
 
 .service-card > a,
 .industry-card > a {
-  align-self: end;
-  margin-top: 12px;
+  margin-top: auto;
+  padding-top: 12px;
   color: var(--blue);
   font-size: 14px;
   font-weight: 800;
@@ -444,9 +456,9 @@ p { margin: 0; text-wrap: pretty; }
 }
 
 .industry-card {
-  display: grid;
+  display: flex;
   min-height: 300px;
-  grid-template-rows: 150px auto 1fr auto;
+  flex-direction: column;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 14px;
@@ -465,6 +477,11 @@ p { margin: 0; text-wrap: pretty; }
   color: var(--muted);
   font-size: 13px;
   line-height: 1.5;
+}
+
+.industry-card .industry-service-links {
+  margin-top: auto;
+  padding-top: 16px;
 }
 
 .trust-grid {
@@ -545,6 +562,17 @@ p { margin: 0; text-wrap: pretty; }
   background: white;
   color: var(--ink);
   font: inherit;
+  font-size: 16px;
+}
+
+.field-error {
+  color: #8a251f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.enquiry-form [aria-invalid="true"] {
+  border-color: #a33b32;
 }
 
 .enquiry-form > .button { margin-top: 12px; }
@@ -573,8 +601,6 @@ p { margin: 0; text-wrap: pretty; }
   text-decoration: none;
   box-shadow: var(--shadow);
 }
-
-.sticky-mobile-cta.is-visible { display: flex; }
 
 .site-footer {
   background: var(--blue-deep);
@@ -621,6 +647,82 @@ p { margin: 0; text-wrap: pretty; }
 }
 
 .footer-contact p { color: white; }
+
+.footer-social,
+.contact-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.footer-social a,
+.contact-social a {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  gap: 8px;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.about-placeholders,
+.contact-list {
+  display: grid;
+  gap: 16px;
+  margin: 24px 0 0;
+}
+
+.about-placeholders div,
+.contact-list div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.about-placeholders dt,
+.contact-list dt {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.about-placeholders dd,
+.contact-list dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.contact-list a,
+.contact-social a {
+  color: var(--blue);
+  font-weight: 700;
+}
+
+.contact-social {
+  margin-top: 24px;
+}
+
+.contact-placeholder,
+.footer-social p {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.footer-social p {
+  flex-basis: 100%;
+  color: white;
+}
+
+.industry-service-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
 
 .page-hero {
   background: linear-gradient(135deg, var(--pale-blue), var(--page));
@@ -885,8 +987,9 @@ p { margin: 0; text-wrap: pretty; }
 
   .service-card {
     min-height: 0;
-    grid-template-rows: 180px auto auto 1fr auto;
   }
+
+  .service-card-image { aspect-ratio: 16 / 7; }
 
   .industries-grid {
     grid-template-columns: 1fr;

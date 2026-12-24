@@ -1,25 +1,20 @@
 import Image from "next/image";
+import type { ImageAsset } from "@/data/images";
 
 type ArchImageProps = {
-  src: string | null;
-  alt: string;
+  image: ImageAsset;
   label: string;
-  width?: number;
-  height?: number;
   priority?: boolean;
   className?: string;
 };
 
 export function ArchImage({
-  src,
-  alt,
+  image,
   label,
-  width = 720,
-  height = 720,
   priority = false,
   className = "",
 }: ArchImageProps) {
-  if (!src) {
+  if (!image.src || !image.width || !image.height) {
     return (
       <div
         className={`arch-image arch-image-placeholder ${className}`}
@@ -35,10 +30,10 @@ export function ArchImage({
   return (
     <div className={`arch-image ${className}`}>
       <Image
-        src={src}
-        alt={alt}
-        width={width}
-        height={height}
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
         sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1024px) 48vw, 720px"
         preload={priority}
         loading={priority ? undefined : "lazy"}

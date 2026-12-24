@@ -1,6 +1,7 @@
 import { ArchImage } from "@/components/ui/ArchImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { heroImage } from "@/data/hero-image";
 
 export function Hero() {
   return (
@@ -21,8 +22,7 @@ export function Hero() {
           </div>
         </div>
         <ArchImage
-          src={null}
-          alt=""
+          image={heroImage}
           label="Hero healthcare professional"
           priority
           className="hero-arch"

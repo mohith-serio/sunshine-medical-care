@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { industries } from "@/data/industries";
 import { getService, services } from "@/data/services";
+import { canonicalMetadata } from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -23,6 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: service.name,
     description: service.description,
+    ...canonicalMetadata(`/services/${service.slug}`),
   };
 }
 
@@ -56,11 +58,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               </div>
             </div>
             <ArchImage
-              src={service.detailImageSrc}
-              alt={service.detailImageAlt}
+              image={service.detailImage}
               label={service.name}
-              width={720}
-              height={720}
               priority
             />
           </div>
@@ -159,7 +158,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <h2 id="service-enquiry-heading">Discuss {service.name}</h2>
             <p>Share your requirements with our team.</p>
           </div>
-          <EnquiryForm preselectedService={service.name} />
+          <EnquiryForm
+            preselectedService={service.slug}
+            serviceOptions={services.map(({ slug, name }) => ({ slug, name }))}
+          />
         </Container>
       </section>
     </main>

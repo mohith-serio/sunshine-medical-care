@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { primaryNavigation } from "@/data/navigation";
@@ -9,13 +10,24 @@ import { credentials } from "@/data/credentials";
 
 export function Header() {
   const [open, setOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const closeOnWideScreen = () => {
       if (window.innerWidth > 760) setOpen(false);
     };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
     window.addEventListener("resize", closeOnWideScreen);
-    return () => window.removeEventListener("resize", closeOnWideScreen);
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      window.removeEventListener("resize", closeOnWideScreen);
+      window.removeEventListener("keydown", closeOnEscape);
+    };
   }, []);
 
   return (
@@ -23,6 +35,7 @@ export function Header() {
       <div className="container header-content">
         <Logo />
         <button
+          ref={menuButtonRef}
           className="menu-button"
           type="button"
           aria-expanded={open}
@@ -38,14 +51,14 @@ export function Header() {
           aria-label="Primary navigation"
         >
           {primaryNavigation.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setOpen(false)}>
+            <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
               {item.label}
-            </a>
+            </Link>
           ))}
           {credentials.length > 0 && (
-            <a href="/credentials" onClick={() => setOpen(false)}>Credentials</a>
+            <Link href="/credentials" onClick={() => setOpen(false)}>Credentials</Link>
           )}
-          <a href="/contact" onClick={() => setOpen(false)}>Contact</a>
+          <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
         </nav>
         <ButtonLink className="header-cta" href="/contact">
           Talk to our team

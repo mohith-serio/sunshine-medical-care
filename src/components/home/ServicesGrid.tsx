@@ -11,11 +11,8 @@ export function ServicesGrid() {
           {services.map((service) => (
             <article className="service-card" key={service.slug}>
               <ArchImage
-                src={service.cardImageSrc}
-                alt={service.cardImageAlt}
+                image={service.cardImage}
                 label={service.name}
-                width={600}
-                height={360}
                 className="service-card-image"
               />
               <p className="service-number">{service.number}</p>

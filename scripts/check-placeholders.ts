@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { placeholders } from "../src/data/placeholders";
 import { services } from "../src/data/services";
 import { industries } from "../src/data/industries";
+import { heroImage } from "../src/data/hero-image";
 
 const issues: string[] = [];
 
@@ -22,28 +23,31 @@ function collectPlaceholders(value: unknown, path = "placeholders"): void {
 
 collectPlaceholders(placeholders);
 
+function checkImage(label: string, image: { src: string | null; expectedPath: string }): void {
+  const relativePath = image.expectedPath.replace(/^\/+/, "");
+  if (!existsSync(`public/${relativePath}`)) {
+    issues.push(`MISSING image source: ${label}: ${image.expectedPath}`);
+  } else if (!image.src) {
+    issues.push(`MISSING image dimensions: ${label}: ${image.expectedPath}`);
+  }
+}
+
+checkImage("Hero", heroImage);
+
 for (const service of services) {
   if (service.status === "draft-needs-client-approval") {
     issues.push(`DRAFT service: ${service.name} (${service.slug})`);
   }
-  for (const [field, source] of [
-    ["card image", service.cardImageSrc],
-    ["detail image", service.detailImageSrc],
+  for (const [field, image] of [
+    ["card image", service.cardImage],
+    ["detail image", service.detailImage],
   ] as const) {
-    if (!source) {
-      issues.push(`MISSING image source: ${service.name} ${field}`);
-    } else if (!existsSync(`public${source.startsWith("/") ? source : `/${source}`}`)) {
-      issues.push(`MISSING image source: ${service.name} ${field}: ${source}`);
-    }
+    checkImage(`${service.name} ${field}`, image);
   }
 }
 
 for (const industry of industries) {
-  if (!industry.imageSrc) {
-    issues.push(`MISSING image source: ${industry.name}`);
-  } else if (!existsSync(`public${industry.imageSrc.startsWith("/") ? industry.imageSrc : `/${industry.imageSrc}`}`)) {
-    issues.push(`MISSING image source: ${industry.name}: ${industry.imageSrc}`);
-  }
+  checkImage(industry.name, industry.image);
 }
 
 if (issues.length > 0) {

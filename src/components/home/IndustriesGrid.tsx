@@ -11,11 +11,8 @@ export function IndustriesGrid() {
           {industries.map((industry) => (
             <article className="industry-card" key={industry.slug}>
               <ArchImage
-                src={industry.imageSrc}
-                alt={industry.imageAlt}
+                image={industry.image}
                 label={industry.name}
-                width={600}
-                height={360}
                 className="industry-card-image"
               />
               <h3>{industry.name}</h3>

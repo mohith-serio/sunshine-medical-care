@@ -3,14 +3,16 @@ import { credentials } from "@/data/credentials";
 import { trustItems } from "@/data/trust";
 
 export function TrustSection() {
-  if (credentials.length === 0) return null;
+  const verifiedCredentials = credentials.filter((credential) => credential.status === "verified");
+  const verifiedTrustItems = trustItems.filter((item) => item.status === "verified");
+  if (verifiedCredentials.length === 0 && verifiedTrustItems.length === 0) return null;
 
   return (
     <section className="section trust-section" aria-labelledby="trust-heading">
       <Container>
         <h2 className="section-heading" id="trust-heading">Trust and credentials</h2>
         <div className="trust-grid">
-          {credentials.map((credential) => (
+          {verifiedCredentials.map((credential) => (
             <article className="card trust-card" key={credential.name}>
               <h3>{credential.name}</h3>
               <p>{credential.issuer}</p>
@@ -19,7 +21,7 @@ export function TrustSection() {
               )}
             </article>
           ))}
-          {trustItems.map((item) => (
+          {verifiedTrustItems.map((item) => (
             <article className="card trust-card" key={item.label}>
               <h3>{item.label}</h3>
               <p>{item.detail}</p>
