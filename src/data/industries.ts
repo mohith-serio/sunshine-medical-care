@@ -52,4 +52,3 @@ export const industries: Industry[] = [
     serviceSlugs: ["health-checkups", "cpr-first-aid-training", "senior-geriatric-care"],
   },
 ];
-

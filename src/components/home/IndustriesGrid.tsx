@@ -1,6 +1,7 @@
 import { industries } from "@/data/industries";
 import { ArchImage } from "@/components/ui/ArchImage";
 import { Container } from "@/components/ui/Container";
+import { getService } from "@/data/services";
 
 export function IndustriesGrid() {
   return (
@@ -17,7 +18,16 @@ export function IndustriesGrid() {
               />
               <h3>{industry.name}</h3>
               <p>{industry.description}</p>
-              <a href={`/industries#${industry.slug}`}>View industry services</a>
+              <div className="industry-service-links">
+                {industry.serviceSlugs.map((slug) => {
+                  const service = getService(slug);
+                  return service ? (
+                    <a className="chip" href={`/services/${service.slug}`} key={service.slug}>
+                      {service.name}
+                    </a>
+                  ) : null;
+                })}
+              </div>
             </article>
           ))}
         </div>

@@ -14,7 +14,6 @@ function readWebpDimensions(filePath: string): { width: number; height: number }
   if (data.toString("ascii", 0, 4) !== "RIFF" || data.toString("ascii", 8, 12) !== "WEBP") {
     return null;
   }
-
   let offset = 12;
   while (offset + 8 <= data.length) {
     const chunkType = data.toString("ascii", offset, offset + 4);

@@ -8,7 +8,7 @@ export function Hero() {
     <section className="hero-section" id="hero" aria-labelledby="hero-heading">
       <Container className="hero-layout">
         <div className="hero-copy">
-          <p className="eyebrow">Corporate and industrial healthcare</p>
+          <p className="eyebrow">You deserve best care.</p>
           <h1 id="hero-heading">
             Healthcare that works where <span className="highlight">your people do</span>
           </h1>

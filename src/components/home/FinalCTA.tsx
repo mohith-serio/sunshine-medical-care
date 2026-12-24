@@ -7,8 +7,11 @@ export function FinalCTA() {
     <section className="final-cta-section" aria-labelledby="final-cta-heading">
       <Container className="final-cta-layout">
         <div>
-          <h2 id="final-cta-heading">Let&apos;s build healthier workplace support together.</h2>
-          <p>Share your requirements with our team.</p>
+          <h2 id="final-cta-heading">Let&apos;s Build a Healthier Workplace Together.</h2>
+          <p>
+            Share your organisation&apos;s healthcare requirements with us, and
+            let&apos;s discuss the support that fits your people and sites.
+          </p>
         </div>
         <EnquiryForm
           compact

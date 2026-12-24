@@ -18,10 +18,7 @@ export default function ServicesPage() {
         <Container>
           <p className="breadcrumb"><Link href="/">Home</Link> / Services</p>
           <h1>Our services</h1>
-          <p>
-            Sunshine Medical Care provides nine areas for organisational and
-            healthcare requirements to discuss with our team.
-          </p>
+          <p>Explore our nine service areas.</p>
         </Container>
       </section>
       <section className="section">

@@ -50,18 +50,17 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <div className="service-detail-layout">
             <div>
               <p className="eyebrow">Service {service.number}</p>
-              <h1>{service.name}</h1>
+              <h1><span className="highlight">{service.name}</span></h1>
               <p>{service.description}</p>
               <div className="service-detail-actions">
                 <a className="button button-primary" href="#enquiry">Talk to our team</a>
                 <Link className="button button-outline" href="/services">All services</Link>
               </div>
             </div>
-            <ArchImage
-              image={service.detailImage}
-              label={service.name}
-              priority
-            />
+            <div className="service-hero-visual">
+              <ArchImage image={service.detailImage} label={service.name} priority />
+              <span className="service-number-badge">{service.number}</span>
+            </div>
           </div>
         </Container>
       </section>
@@ -142,11 +141,16 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           <h2 className="section-heading" id="related-heading">Related services</h2>
           <div className="related-grid">
             {relatedServices.map((related) => (
-              <a className="card related-card" href={`/services/${related.slug}`} key={related.slug}>
+              <Link className="card related-card" href={`/services/${related.slug}`} key={related.slug}>
+                <ArchImage
+                  image={related.cardImage}
+                  label={related.name}
+                  className="related-card-image"
+                />
                 <p className="service-number">{related.number}</p>
                 <h3>{related.name}</h3>
                 <p>{related.description}</p>
-              </a>
+              </Link>
             ))}
           </div>
         </Container>

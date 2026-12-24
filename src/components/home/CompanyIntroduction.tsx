@@ -7,9 +7,8 @@ export function CompanyIntroduction() {
         <h2 id="intro-heading">One point of contact for organisational healthcare</h2>
         <div>
           <p>
-            From organisational health services and checkups to training and
-            coordinated care, our nine service areas are available for discussion
-            with businesses and institutions.
+            From occupational health centres and checkups to training and
+            manpower, discuss your requirements with one team.
           </p>
           <a href="/about">About {site.name}</a>
         </div>
