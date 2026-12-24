@@ -1,4 +1,5 @@
 import { Logo } from "@/components/ui/Logo";
+import Link from "next/link";
 import { isRealValue, site } from "@/data/site";
 import { services } from "@/data/services";
 import { credentials } from "@/data/credentials";
@@ -14,20 +15,20 @@ export function Footer() {
         <div>
           <h2>Quick links</h2>
           <nav aria-label="Footer quick links">
-            <a href="/about">About</a>
-            <a href="/services">Services</a>
-            <a href="/industries">Industries</a>
-            {credentials.length > 0 && <a href="/credentials">Credentials</a>}
-            <a href="/contact">Contact</a>
+            <Link href="/about">About</Link>
+            <Link href="/services">Services</Link>
+            <Link href="/industries">Industries</Link>
+            {credentials.length > 0 && <Link href="/credentials">Credentials</Link>}
+            <Link href="/contact">Contact</Link>
           </nav>
         </div>
         <div>
           <h2>Our services</h2>
           <nav aria-label="Footer services">
             {services.map((service) => (
-              <a key={service.slug} href={`/services/${service.slug}`}>
+              <Link key={service.slug} href={`/services/${service.slug}`}>
                 {service.name}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>
