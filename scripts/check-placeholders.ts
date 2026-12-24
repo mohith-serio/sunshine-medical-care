@@ -3,9 +3,6 @@ import { placeholders } from "../src/data/placeholders";
 import { services } from "../src/data/services";
 import { industries } from "../src/data/industries";
 
-const buildMode = process.argv.includes("--build");
-const siteMode = process.env.SITE_MODE === "full" ? "full" : "countdown";
-
 const issues: string[] = [];
 
 function collectPlaceholders(value: unknown, path = "placeholders"): void {
@@ -54,12 +51,7 @@ if (issues.length > 0) {
   for (const issue of issues) {
     console.log(`- ${issue}`);
   }
-
-  if (!buildMode || siteMode === "full") {
-    process.exitCode = 1;
-  } else {
-    console.log("SITE_MODE=countdown: build may continue.");
-  }
+  process.exitCode = 1;
 } else {
   console.log("Launch check passed: no placeholders, missing image sources or draft services remain.");
 }

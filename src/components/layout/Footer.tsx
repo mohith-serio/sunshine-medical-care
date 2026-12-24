@@ -1,6 +1,7 @@
 import { Logo } from "@/components/ui/Logo";
 import { isRealValue, site } from "@/data/site";
 import { services } from "@/data/services";
+import { credentials } from "@/data/credentials";
 
 export function Footer() {
   return (
@@ -16,7 +17,7 @@ export function Footer() {
             <a href="/about">About</a>
             <a href="/services">Services</a>
             <a href="/industries">Industries</a>
-            {site.credentialsEnabled && <a href="/credentials">Credentials</a>}
+            {credentials.length > 0 && <a href="/credentials">Credentials</a>}
             <a href="/contact">Contact</a>
           </nav>
         </div>
@@ -46,7 +47,7 @@ export function Footer() {
           <p>{site.contact.officeHours}</p>
         </div>
         <p className="copyright">
-          © {new Date().getFullYear()} {site.name}
+          © 2026 {site.name}
         </p>
       </div>
     </footer>

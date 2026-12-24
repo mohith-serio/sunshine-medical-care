@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/check-placeholders.ts --build && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint",
     "check:launch": "tsx scripts/check-placeholders.ts"

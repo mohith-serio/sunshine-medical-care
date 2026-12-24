@@ -1,15 +1,11 @@
 import { placeholders } from "./placeholders";
 
-export type SiteMode = "countdown" | "full";
-
 export const site = {
   name: "Sunshine Medical Care",
   tagline: "You deserve best care.",
   established: "2016",
   serviceAreaCount: 9,
   audienceCount: 5,
-  mode: (process.env.SITE_MODE === "full" ? "full" : "countdown") as SiteMode,
-  credentialsEnabled: process.env.CREDENTIALS_ENABLED === "true",
   contact: {
     phone: placeholders.phone,
     whatsapp: placeholders.whatsapp,

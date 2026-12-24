@@ -5,7 +5,7 @@ import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { primaryNavigation } from "@/data/navigation";
-import { site } from "@/data/site";
+import { credentials } from "@/data/credentials";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -42,7 +42,7 @@ export function Header() {
               {item.label}
             </a>
           ))}
-          {site.credentialsEnabled && (
+          {credentials.length > 0 && (
             <a href="/credentials" onClick={() => setOpen(false)}>Credentials</a>
           )}
           <a href="/contact" onClick={() => setOpen(false)}>Contact</a>
