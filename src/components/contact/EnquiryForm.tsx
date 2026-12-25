@@ -47,7 +47,8 @@ function formValue(data: FormData, name: string): string {
   return typeof value === "string" ? value : "";
 }
 
-const unavailableMessage = "Online enquiries are not available yet.";
+const unavailableMessage =
+  "Online enquiries are not available yet. Please call or email us.";
 
 function subscribeToHydration() {
   return () => {};
@@ -296,12 +297,9 @@ export function EnquiryForm({
         type="submit"
         disabled={!endpointConfigured || submitting || !hydrated}
       >
-        {submitting ? "Sending…" : "Talk to our team"}
+        {submitting ? "Sending…" : "Send enquiry"}
       </button>
       <p className="form-status" role="status" aria-live="polite">{status}</p>
-      {!endpointConfigured && process.env.NODE_ENV === "development" && (
-        <small className="form-config-note">Development note: formEndpoint is not set.</small>
-      )}
     </form>
   );
 }

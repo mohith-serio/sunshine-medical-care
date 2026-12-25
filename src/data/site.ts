@@ -5,14 +5,16 @@ export type PrivacyStatus = "pending-client-approval" | "approved";
 export const site = {
   name: "Sunshine Medical Care",
   tagline: "You deserve best care.",
-  established: "2016",
+  established: "2017",
   serviceAreaCount: 9,
   audienceCount: 5,
+  companyHistory: placeholders.companyHistory,
   contact: {
-    phone: placeholders.phone,
+    phones: [placeholders.phone, placeholders.secondaryPhone],
     whatsapp: placeholders.whatsapp,
     email: placeholders.email,
     address: placeholders.address,
+    mapQuery: placeholders.mapQuery,
     officeHours: placeholders.officeHours,
   },
   legalName: placeholders.legalName,
@@ -22,6 +24,12 @@ export const site = {
   formEndpoint: placeholders.formEndpoint,
   canonicalDomain: placeholders.canonicalDomain,
   openGraphImage: placeholders.openGraphImage,
+  showHospitalTieUps: true,
+  showTestimonials: true,
+  showDigitalTeaser: true,
+  teaser: {
+    text: "Digital services for organisations: coming soon.",
+  },
 } as const;
 
 export function isPlaceholder(value: string | null | undefined): boolean {

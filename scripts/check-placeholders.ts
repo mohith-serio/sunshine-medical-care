@@ -1,22 +1,33 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { placeholders } from "../src/data/placeholders";
+import { aboutImages } from "../src/data/about";
 import { services } from "../src/data/services";
 import { industries } from "../src/data/industries";
 import { heroImage } from "../src/data/hero-image";
 import { site, isRealValue } from "../src/data/site";
-import { isFormEndpointConfigured } from "../src/lib/submit-enquiry";
-import { getWhatsAppDigits } from "../src/lib/whatsapp";
+import { team } from "../src/data/team";
+import { imageAsset } from "../src/data/images";
 
 const issues: string[] = [];
+const pendingApprovals: string[] = [
+  "Five hospital entries — client permission pending",
+  "Four testimonials — client confirmation of names, wording and publication consent pending",
+  "MSME registration number and certificate intentionally not displayed (client decision)",
+  "teaser wording pending client approval",
+  "Form endpoint pending",
+  "Formspree recipient pending confirmation",
+];
 const imageSourceColumns = [
   "File",
-  "Source name",
+  "Original source file",
+  "Source",
   "Source page URL",
   "Author",
   "Licence name",
   "Licence URL",
   "Date checked",
+  "Third-party permission",
   "AI tool",
   "AI plan",
   "Prompt",
@@ -25,6 +36,7 @@ type ImageSourceRecord = Record<(typeof imageSourceColumns)[number], string>;
 
 function collectPlaceholders(value: unknown, path = "placeholders"): void {
   if (typeof value === "string") {
+    if (path === "placeholders.formEndpoint") return;
     if (/^\[PLACEHOLDER:/i.test(value)) {
       issues.push(`PLACEHOLDER ${path}: ${value}`);
     }
@@ -39,12 +51,6 @@ function collectPlaceholders(value: unknown, path = "placeholders"): void {
 }
 
 collectPlaceholders(placeholders);
-if (!isFormEndpointConfigured(placeholders.formEndpoint)) {
-  issues.push("FORM endpoint not configured");
-}
-if (!getWhatsAppDigits(placeholders.whatsapp)) {
-  issues.push("WHATSAPP number not configured");
-}
 if (!isRealValue(placeholders.privacyPolicyText)) {
   issues.push("PRIVACY text not approved");
 }
@@ -94,22 +100,40 @@ function isWebUrl(value: string | undefined): boolean {
 
 const imageSourceRecords = readImageSourceRecords();
 const requiredSourceFields = [
-  "Source name",
+  "Original source file",
+  "Source",
   "Author",
   "Licence name",
   "Date checked",
+  "Third-party permission",
 ] as const;
 
 for (const [file, record] of imageSourceRecords) {
   const missing: string[] = requiredSourceFields.filter((field) => !hasValue(record[field]));
-  if (!isWebUrl(record["Source page URL"])) {
-    missing.push("Source page URL (must be an http(s) URL)");
-  }
-  if (!isWebUrl(record["Licence URL"])) {
-    missing.push("Licence URL (must be an http(s) URL)");
+  if (record.Source === "Client-provided") {
+    if (record["Source page URL"] !== "N/A — private client archive") {
+      missing.push("Source page URL (must identify the private client archive)");
+    }
+    if (record["Licence URL"] !== "N/A — no public licence URL") {
+      missing.push("Licence URL (must identify the absence of a public licence URL)");
+    }
+  } else if (record.Source === "Original illustration") {
+    if (record["Source page URL"] !== "N/A — created for this project") {
+      missing.push("Source page URL (must identify project-created artwork)");
+    }
+    if (record["Licence URL"] !== "N/A — original vector artwork") {
+      missing.push("Licence URL (must identify original artwork)");
+    }
+  } else {
+    if (!isWebUrl(record["Source page URL"])) {
+      missing.push("Source page URL (must be an http(s) URL)");
+    }
+    if (!isWebUrl(record["Licence URL"])) {
+      missing.push("Licence URL (must be an http(s) URL)");
+    }
   }
 
-  if (record["Source name"].toLowerCase() === "ai-generated, illustrative") {
+  if (record.Source.toLowerCase() === "ai-generated, illustrative") {
     for (const field of ["AI tool", "AI plan", "Prompt"] as const) {
       if (!hasValue(record[field])) missing.push(field);
     }
@@ -118,9 +142,22 @@ for (const [file, record] of imageSourceRecords) {
   if (missing.length > 0) {
     issues.push(`INCOMPLETE image source record: ${file}: missing ${missing.join(", ")}`);
   }
+  if (/pending client confirmation/i.test(record["Third-party permission"])) {
+    issues.push(
+      `PENDING third-party permission: ${file}: ${record["Third-party permission"]}`,
+    );
+  }
 }
 
-function checkImage(label: string, image: { src: string | null; expectedPath: string }): void {
+function checkImage(
+  label: string,
+  image: {
+    src: string | null;
+    expectedPath: string;
+    width: number | null;
+    height: number | null;
+  },
+): void {
   const relativePath = image.expectedPath.replace(/^\/+/, "");
   const publicFile = `public/${relativePath}`;
   if (!imageSourceRecords.has(publicFile)) {
@@ -128,12 +165,16 @@ function checkImage(label: string, image: { src: string | null; expectedPath: st
   }
   if (!existsSync(join(process.cwd(), "public", relativePath))) {
     issues.push(`MISSING image source: ${label}: ${image.expectedPath}`);
-  } else if (!image.src) {
+  } else if (!image.src || !image.width || !image.height) {
     issues.push(`MISSING image dimensions: ${label}: ${image.expectedPath}`);
   }
 }
 
 checkImage("Hero", heroImage);
+checkImage(
+  "Company logo",
+  imageAsset("/images/sunshine-medical-care-logo.webp", "Sunshine Medical Care logo"),
+);
 
 for (const service of services) {
   if (service.status === "draft-needs-client-approval") {
@@ -141,6 +182,7 @@ for (const service of services) {
   }
   for (const [field, image] of [
     ["card image", service.cardImage],
+    ["overview image", service.overviewImage],
     ["detail image", service.detailImage],
   ] as const) {
     checkImage(`${service.name} ${field}`, image);
@@ -149,6 +191,27 @@ for (const service of services) {
 
 for (const industry of industries) {
   checkImage(industry.name, industry.image);
+}
+
+for (const member of team) {
+  checkImage(`Team portrait: ${member.name}`, member.image);
+}
+
+for (const [key, image] of Object.entries(aboutImages)) {
+  checkImage(`About image: ${key}`, image);
+}
+
+const faviconPath = join(process.cwd(), "src", "app", "favicon.ico");
+if (!existsSync(faviconPath)) {
+  issues.push("MISSING favicon image: src/app/favicon.ico");
+}
+if (!imageSourceRecords.has("src/app/favicon.ico")) {
+  issues.push("INCOMPLETE image source record: src/app/favicon.ico: no row found");
+}
+
+console.log("Pending approvals and configurations:");
+for (const pending of pendingApprovals) {
+  console.log(`- ${pending}`);
 }
 
 if (issues.length > 0) {

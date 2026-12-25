@@ -3,10 +3,39 @@
 ## Confirmed facts
 
 - Company: Sunshine Medical Care
-- Operating since: 2016
+- Operating since: 2017
 - Sector: corporate and industrial healthcare
 - Service areas: 9
 - Audience categories: 5
+- Registered business address: 103/1, Vijayashree Layout, Mylasandra, Bangalore-560059, Karnataka
+- Business phone numbers: +91 6366931115; +91 9606621233
+- Business email: sunshine1caremark@gmail.com
+- Google Maps location: WF7R+VR Bangaluru, Karnataka
+
+## Approved content decisions
+
+- Registration number and certificate intentionally not displayed (client decision)
+- Public business email approved: sunshine1caremark@gmail.com
+- Hospital tie-up names are supplied for public display, but individual publication permission remains pending.
+- Testimonials are supplied with client confirmation of names, wording and publication consent pending.
+
+## Company story
+
+Founded in 2017 with a focus on timely, compassionate and reliable care,
+Sunshine Medical Care began as a small team focused on emergency healthcare.
+It has grown to support occupational healthcare for industries and corporate
+companies.
+
+## Team
+
+- Dr Vageesh — CEO & Founder
+- Dr Surekha — Director
+- Dr Bhavya — Pulmonologist
+- Dr Manjunath — Consultant
+- Dr Vijaykumar — Consultant
+- Adarsh BK — Nursing Head
+- Vinay Doddamani — Operations In-charge
+- Uday — Marketing Head
 
 ## Homepage
 
@@ -38,10 +67,9 @@
 
 ## MISSING — client approval required
 
-- Company history, mission, vision and leadership
+- Mission, vision and leadership
 - All service detail copy beyond the nine confirmed one-line descriptions
-- Credentials, certifications, accreditations, partnerships and testimonials
-- Phone, WhatsApp, email, address and office hours
+- Office hours
 - Legal company name
 - Social URLs
 - Privacy policy

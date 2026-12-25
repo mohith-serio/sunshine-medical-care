@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "check:launch": "tsx scripts/check-placeholders.ts",
+    "check:homepage": "tsx scripts/check-homepage-data.ts",
     "images": "tsx scripts/process-images.ts"
   },
   "dependencies": {

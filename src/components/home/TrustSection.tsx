@@ -1,32 +1,76 @@
 import { Container } from "@/components/ui/Container";
-import { credentials } from "@/data/credentials";
-import { trustItems } from "@/data/trust";
+import { getVisibleHospitalTieUps, getVisibleTestimonials } from "@/data/trust";
+import { site } from "@/data/site";
+import { Check, Hospital, ShieldCheck } from "lucide-react";
+import styles from "./TrustSection.module.css";
 
 export function TrustSection() {
-  const verifiedCredentials = credentials.filter((credential) => credential.status === "verified");
-  const verifiedTrustItems = trustItems.filter((item) => item.status === "verified");
-  if (verifiedCredentials.length === 0 && verifiedTrustItems.length === 0) return null;
+  const visibleHospitals = getVisibleHospitalTieUps(site.showHospitalTieUps);
+  const visibleTestimonials = getVisibleTestimonials(site.showTestimonials);
+  const showCredential = true;
+  const showLeftColumn = showCredential || visibleHospitals.length > 0;
+
+  if (!showLeftColumn && visibleTestimonials.length === 0) return null;
 
   return (
-    <section className="section trust-section" aria-labelledby="trust-heading">
+    <section className={styles.trustSection} aria-labelledby="trust-heading">
       <Container>
-        <h2 className="section-heading" id="trust-heading">Trust and credentials</h2>
-        <div className="trust-grid">
-          {verifiedCredentials.map((credential) => (
-            <article className="card trust-card" key={credential.name}>
-              <h3>{credential.name}</h3>
-              <p>{credential.issuer}</p>
-              {credential.verificationUrl && (
-                <a href={credential.verificationUrl}>View credential</a>
+        <h2 className={styles.heading} id="trust-heading">
+          Credentials and client feedback
+        </h2>
+        <div className={styles.grid}>
+          {showLeftColumn && (
+            <div className={styles.leftColumn}>
+              <article className={styles.credentialCard}>
+                <ShieldCheck aria-hidden="true" />
+                <p>Registered and MSME certified</p>
+              </article>
+              {visibleHospitals.length > 0 && (
+                <article className={styles.hospitalCard}>
+                  <div className={styles.cardHeading}>
+                    <Hospital aria-hidden="true" />
+                    <h3>Hospital tie-ups</h3>
+                  </div>
+                  <ul>
+                    {visibleHospitals.map((hospital) => (
+                      <li key={hospital.name}>
+                        <Check aria-hidden="true" />
+                        <span>{hospital.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
               )}
-            </article>
-          ))}
-          {verifiedTrustItems.map((item) => (
-            <article className="card trust-card" key={item.label}>
-              <h3>{item.label}</h3>
-              <p>{item.detail}</p>
-            </article>
-          ))}
+            </div>
+          )}
+          {visibleTestimonials.length > 0 && (
+            <div className={styles.testimonials}>
+              {visibleTestimonials[0] && (
+                <article className={styles.featuredTestimonial}>
+                  <span className={styles.quoteMark} aria-hidden="true">“</span>
+                  <blockquote>{visibleTestimonials[0].quote}</blockquote>
+                  <footer>
+                    {visibleTestimonials[0].showName && <strong>{visibleTestimonials[0].name}</strong>}
+                    <span>{visibleTestimonials[0].role}</span>
+                  </footer>
+                </article>
+              )}
+              {visibleTestimonials.length > 1 && (
+                <div className={styles.smallTestimonials}>
+                  {visibleTestimonials.slice(1).map((testimonial) => (
+                    <article className={styles.smallTestimonial} key={testimonial.name}>
+                      <span className={styles.smallQuoteMark} aria-hidden="true">“</span>
+                      <blockquote>{testimonial.quote}</blockquote>
+                      <footer>
+                        {testimonial.showName && <strong>{testimonial.name}</strong>}
+                        <span>{testimonial.role}</span>
+                      </footer>
+                    </article>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </Container>
     </section>
