@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
-import { WhatsAppButton } from "@/components/contact/WhatsAppButton";
+import { WhatsAppEnquiryOption } from "@/components/contact/WhatsAppEnquiryOption";
 import { services } from "@/data/services";
 import { isRealValue, site } from "@/data/site";
 import { canonicalMetadata } from "@/lib/seo";
-import { getWhatsAppHref } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -15,7 +14,6 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  const whatsapp = getWhatsAppHref(site.contact.whatsapp, "your services");
   const mapHref = isRealValue(site.contact.mapQuery)
     ? `https://maps.google.com/?q=${encodeURIComponent(site.contact.mapQuery)}`
     : null;
@@ -47,12 +45,6 @@ export default function ContactPage() {
                 </dd>
               </div>
               <div>
-                <dt>WhatsApp</dt>
-                <dd>{whatsapp
-                  ? <a href={whatsapp} target="_blank" rel="noopener noreferrer">{site.contact.whatsapp}</a>
-                  : site.contact.whatsapp}</dd>
-              </div>
-              <div>
                 <dt>Email</dt>
                 <dd>{isRealValue(site.contact.email)
                   ? <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
@@ -68,12 +60,12 @@ export default function ContactPage() {
               <div><dt>Legal name</dt><dd>{site.legalName}</dd></div>
             </dl>
           </div>
-          <div>
+          <div className="contact-enquiry">
             <h2 className="section-heading">Send an enquiry</h2>
             <EnquiryForm
               serviceOptions={services.map(({ slug, name }) => ({ slug, name }))}
             />
-            <WhatsAppButton serviceName="your services" />
+            <WhatsAppEnquiryOption />
           </div>
         </Container>
       </section>

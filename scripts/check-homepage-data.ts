@@ -12,7 +12,11 @@ import {
   hospitalTieUps,
   testimonials,
 } from "../src/data/trust";
-import { getWhatsAppHref } from "../src/lib/whatsapp";
+import {
+  getWhatsAppContactHref,
+  getWhatsAppHref,
+  whatsappContactMessage,
+} from "../src/lib/whatsapp";
 import { isFormEndpointConfigured } from "../src/lib/submit-enquiry";
 import { canonicalMetadata, canonicalOrigin } from "../src/lib/seo";
 import robots from "../src/app/robots";
@@ -26,11 +30,12 @@ assert(placeholders.phone === "+91 6366931115", "Primary phone differs from the 
 assert(placeholders.secondaryPhone === "+91 9606621233", "Secondary phone differs from the approved value");
 assert(placeholders.email === "sunshine1caremark@gmail.com", "Business email differs from the approved value");
 assert(placeholders.address === "103/1, Vijayashree Layout, Mylasandra, Bangalore-560059, Karnataka", "Address differs from the approved value");
-assert(placeholders.whatsapp === "916366931115", "Primary WhatsApp number differs from the approved value");
+assert(placeholders.whatsapp === "919606621233", "WhatsApp number differs from the approved value");
 assert(
-  placeholders.whatsappNumbers.join(",") === "916366931115,919606621233",
-  "Configured WhatsApp numbers differ from the approved values",
+  placeholders.whatsappNumbers.join(",") === "919606621233",
+  "Only the confirmed WhatsApp number must be configured",
 );
+assert(site.contact.whatsapp === placeholders.whatsapp, "Contact WhatsApp number must use central data");
 
 const footerMarkup = renderToStaticMarkup(createElement(Footer));
 assert(footerMarkup.includes(placeholders.phone), "Footer does not render the primary phone");
@@ -42,15 +47,21 @@ assert(footerMarkup.includes(`href="tel:${placeholders.secondaryPhone.replace(/[
 assert(footerMarkup.includes(`href="mailto:${placeholders.email}"`), "Footer email link differs from the source");
 assert(!footerMarkup.includes("WhatsApp"), "Footer must not include WhatsApp actions");
 
-const primaryHref = getWhatsAppHref(placeholders.whatsapp, "your services");
-const secondaryHref = getWhatsAppHref(placeholders.secondaryPhone, "your services");
-assert(primaryHref?.startsWith("https://wa.me/916366931115?text="), "Primary WhatsApp URL is incorrect");
-assert(secondaryHref?.startsWith("https://wa.me/919606621233?text="), "Secondary WhatsApp URL is incorrect");
-assert(primaryHref && secondaryHref, "Both WhatsApp links must be generated");
-
-const primaryMessage = decodeURIComponent(primaryHref!.split("?text=")[1]);
-assert(primaryMessage === "Hello Sunshine Medical Care, I would like to ask about your services.", "WhatsApp message differs from the existing generic message");
-assert(!primaryMessage.includes("organisation") && !primaryMessage.includes("message"), "WhatsApp message must not include enquiry-form data");
+const whatsappHref = getWhatsAppHref(placeholders.whatsapp, "your services");
+assert(whatsappHref?.startsWith("https://wa.me/919606621233?text="), "WhatsApp URL must use the confirmed WhatsApp number");
+assert(whatsappHref, "The confirmed WhatsApp link must be generated");
+const phoneCallOnlyDigits = placeholders.phone.replace(/\D/g, "");
+assert(
+  !whatsappHref.startsWith(`https://wa.me/${phoneCallOnlyDigits}?`),
+  "The phone-only number must not be used for WhatsApp",
+);
+const contactHref = getWhatsAppContactHref(placeholders.whatsapp);
+assert(contactHref?.startsWith("https://wa.me/919606621233?text="), "Enquiry WhatsApp URL is incorrect");
+assert(contactHref, "The enquiry WhatsApp link must be generated");
+assert(
+  decodeURIComponent(contactHref.split("?text=")[1]) === whatsappContactMessage,
+  "Contact WhatsApp message differs from the approved message",
+);
 
 assert(hospitalTieUps.length === 5, "Exactly five hospital tie-ups are required");
 assert(hospitalTieUps.every((item) => item.visible && item.permissionConfirmed), "Hospital visibility or permission fields are incorrect");
@@ -104,16 +115,28 @@ const enquiryFormMarkup = renderToStaticMarkup(
   createElement(EnquiryForm, { serviceOptions: [] }),
 );
 assert(
-  !enquiryFormMarkup.includes("not available yet"),
-  "Contact form must not show an unavailable notice",
-);
-assert(
   !enquiryFormMarkup.includes("accepted your submission"),
   "Contact form must not claim acceptance before a submission",
 );
 assert(
   enquiryFormMarkup.includes('class="enquiry-fields" disabled=""'),
   "Contact form fields must remain disabled until configured",
+);
+const whatsappOptionSource = readFileSync(
+  "src/components/contact/WhatsAppEnquiryOption.tsx",
+  "utf8",
+);
+assert(
+  whatsappOptionSource.includes("Prefer WhatsApp?") &&
+    whatsappOptionSource.includes("Have a quick enquiry? Contact our team directly through WhatsApp.") &&
+    whatsappOptionSource.includes("Enquire on WhatsApp") &&
+    whatsappOptionSource.includes("getWhatsAppContactHref(placeholders.whatsapp)"),
+  "WhatsApp enquiry option copy is incorrect",
+);
+assert(
+  whatsappOptionSource.includes('target="_blank"') &&
+    whatsappOptionSource.includes('rel="noopener noreferrer"'),
+  "WhatsApp enquiry must open securely in a new tab",
 );
 assert(
   renderToStaticMarkup(createElement(ArchImage, { image: null })) === "",

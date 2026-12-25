@@ -11,6 +11,7 @@ import {
   School,
 } from "lucide-react";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
+import { WhatsAppIcon } from "@/components/contact/WhatsAppIcon";
 import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { TrustSection } from "@/components/home/TrustSection";
@@ -81,8 +82,7 @@ function RelatedServices({ slugs }: { slugs: string[] }) {
 
 export function HomepageRedesign() {
   const founder = team.find((member) => member.slug === "dr-vageesh");
-  const primaryWhatsAppHref = getWhatsAppHref(placeholders.whatsapp, "your services");
-  const secondaryWhatsAppHref = getWhatsAppHref(placeholders.secondaryPhone, "your services");
+  const secondaryWhatsAppHref = getWhatsAppHref(placeholders.whatsapp, "your services");
 
   return (
     <main className={styles.home}>
@@ -352,16 +352,6 @@ export function HomepageRedesign() {
                     >
                       Call
                     </a>
-                    {primaryWhatsAppHref && (
-                      <a
-                        href={primaryWhatsAppHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Chat on WhatsApp with ${placeholders.phone}`}
-                      >
-                        WhatsApp
-                      </a>
-                    )}
                   </span>
                 </dd>
               </div>
@@ -383,8 +373,9 @@ export function HomepageRedesign() {
                         href={secondaryWhatsAppHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        aria-label={`Chat on WhatsApp with ${placeholders.secondaryPhone}`}
+                        aria-label={`Chat on WhatsApp with ${placeholders.secondaryPhone} (opens in a new tab)`}
                       >
+                        <WhatsAppIcon className={styles.whatsappIcon} />
                         WhatsApp
                       </a>
                     )}
