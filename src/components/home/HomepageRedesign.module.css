@@ -850,9 +850,17 @@
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  gap: 6px;
   color: #b8500a;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.whatsappIcon {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 auto;
+  color: #168a4a;
 }
 
 .teaser {
@@ -919,6 +927,10 @@
 .teaserLink svg {
   width: 18px;
   height: 18px;
+}
+
+.contactForm {
+  min-width: 0;
 }
 
 .contactForm :global(.enquiry-form) {
