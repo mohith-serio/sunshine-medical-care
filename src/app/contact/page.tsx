@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { WhatsAppButton } from "@/components/contact/WhatsAppButton";
@@ -15,16 +14,10 @@ export const metadata: Metadata = {
   ...canonicalMetadata("/contact"),
 };
 
-const socialLinks = [
-  { name: "Facebook", value: site.social.facebook },
-  { name: "Instagram", value: site.social.instagram },
-  { name: "LinkedIn", value: site.social.linkedin },
-];
-
 export default function ContactPage() {
   const whatsapp = getWhatsAppHref(site.contact.whatsapp, "your services");
-  const mapHref = isRealValue(site.contact.address)
-    ? `https://maps.google.com/?q=${encodeURIComponent(site.contact.address)}`
+  const mapHref = isRealValue(site.contact.mapQuery)
+    ? `https://maps.google.com/?q=${encodeURIComponent(site.contact.mapQuery)}`
     : null;
 
   return (
@@ -38,16 +31,20 @@ export default function ContactPage() {
           <p>Share your organisation&apos;s requirements with Sunshine Medical Care.</p>
         </Container>
       </section>
-      <section className="section">
+      <section className="section contact-page-section">
         <Container className="contact-grid">
           <div className="contact-details">
             <h2 className="section-heading">Contact details</h2>
             <dl className="contact-list">
               <div>
                 <dt>Phone</dt>
-                <dd>{isRealValue(site.contact.phone)
-                  ? <a href={`tel:${site.contact.phone}`}>{site.contact.phone}</a>
-                  : site.contact.phone}</dd>
+                <dd className="contact-phone-list">
+                  {site.contact.phones.map((phone) => isRealValue(phone) ? (
+                    <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} key={phone}>{phone}</a>
+                  ) : (
+                    <span key={phone}>{phone}</span>
+                  ))}
+                </dd>
               </div>
               <div>
                 <dt>WhatsApp</dt>
@@ -69,20 +66,7 @@ export default function ContactPage() {
               </div>
               <div><dt>Office hours</dt><dd>{site.contact.officeHours}</dd></div>
               <div><dt>Legal name</dt><dd>{site.legalName}</dd></div>
-              <div><dt>Privacy information</dt><dd>{site.privacyPolicyText}</dd></div>
             </dl>
-            <div className="contact-social">
-              {socialLinks.map(({ name, value }) => (
-                isRealValue(value) ? (
-                  <a href={value} aria-label={name} key={name} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink aria-hidden="true" />
-                    <span>{name}</span>
-                  </a>
-                ) : (
-                  <p key={name}>{name}: {value}</p>
-                )
-              ))}
-            </div>
           </div>
           <div>
             <h2 className="section-heading">Send an enquiry</h2>

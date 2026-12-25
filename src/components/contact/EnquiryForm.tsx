@@ -8,7 +8,7 @@ import {
   type FormEvent,
   type FocusEvent,
 } from "react";
-import { placeholders } from "@/data/placeholders";
+import { site } from "@/data/site";
 import {
   isFormEndpointConfigured,
   submitEnquiry,
@@ -47,8 +47,8 @@ function formValue(data: FormData, name: string): string {
   return typeof value === "string" ? value : "";
 }
 
-const unavailableMessage =
-  "Online enquiries are not available yet. Please call or email us.";
+const notSubmittedMessage =
+  "Your enquiry was not submitted. Please contact us by phone or email.";
 
 function subscribeToHydration() {
   return () => {};
@@ -67,9 +67,13 @@ export function EnquiryForm({
   preselectedService,
   serviceOptions,
 }: EnquiryFormProps) {
-  const endpointConfigured = isFormEndpointConfigured(placeholders.formEndpoint);
+  const endpointConfigured = isFormEndpointConfigured(
+    site.contactForm.endpoint,
+    site.contactForm.enabled,
+    site.contactForm.recipientConfirmed,
+  );
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [status, setStatus] = useState(endpointConfigured ? "" : unavailableMessage);
+  const [status, setStatus] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const hydrated = useSyncExternalStore(
     subscribeToHydration,
@@ -105,13 +109,13 @@ export function EnquiryForm({
     event.preventDefault();
     const form = event.currentTarget;
     if (!endpointConfigured) {
-      setStatus(unavailableMessage);
+      setStatus(notSubmittedMessage);
       return;
     }
 
     const data = new FormData(form);
     if (formValue(data, "_gotcha").trim()) {
-      setStatus("Your enquiry has been sent.");
+      setStatus(notSubmittedMessage);
       form.reset();
       setErrors({});
       return;
@@ -156,13 +160,15 @@ export function EnquiryForm({
 
     switch (result.status) {
       case "success":
-      case "honeypot":
-        setStatus("Your enquiry has been sent.");
+        setStatus("The enquiry service accepted your submission.");
         form.reset();
         setErrors({});
         break;
+      case "honeypot":
+        setStatus(notSubmittedMessage);
+        break;
       case "not-configured":
-        setStatus(unavailableMessage);
+        setStatus(notSubmittedMessage);
         break;
       case "server-error":
         setStatus("We could not confirm that your enquiry was sent. Please try again.");
@@ -191,8 +197,19 @@ export function EnquiryForm({
           type="text"
           autoComplete="off"
           tabIndex={-1}
+          disabled={!endpointConfigured}
         />
       </div>
+      {status && (
+        <p
+          className={endpointConfigured ? "form-status" : "form-status form-status-error"}
+          role="status"
+          aria-live="polite"
+        >
+          {status}
+        </p>
+      )}
+      <fieldset className="enquiry-fields" disabled={!endpointConfigured}>
       <div className="form-grid">
         <label>
           Name
@@ -299,7 +316,7 @@ export function EnquiryForm({
       >
         {submitting ? "Sending…" : "Send enquiry"}
       </button>
-      <p className="form-status" role="status" aria-live="polite">{status}</p>
+      </fieldset>
     </form>
   );
 }

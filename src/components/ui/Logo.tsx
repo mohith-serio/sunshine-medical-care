@@ -7,10 +7,15 @@ export function Logo({ footer = false }: { footer?: boolean }) {
     <Link className="brand" href="/" aria-label={`${site.name} home`}>
       <Image
         className="brand-mark"
-        src="/sunshine-medical-care-logo.png"
+        src="/images/sunshine-medical-care-logo.webp"
         alt=""
-        width={36}
-        height={36}
+        width={512}
+        height={512}
+        sizes={
+          footer
+            ? "(max-width: 360px) 28px, 36px"
+            : "(max-width: 360px) 44px, (max-width: 860px) 48px, 60px"
+        }
       />
       <span className="brand-copy">
         <span className="brand-name">{site.name}</span>

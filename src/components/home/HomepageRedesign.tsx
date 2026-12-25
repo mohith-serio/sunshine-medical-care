@@ -1,6 +1,15 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Microscope,
+  Phone,
+  School,
+} from "lucide-react";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
@@ -216,6 +225,7 @@ export function HomepageRedesign() {
 
           <div className={styles.audienceBento}>
             {industries.map((industry) => {
+                const imageSrc = industry.image?.src?.trim() || null;
                 const number =
                   industry.slug === "manufacturing-and-industries"
                     ? "01"
@@ -232,44 +242,60 @@ export function HomepageRedesign() {
                     : industry.slug === "corporate-organisations"
                       ? { width: 740, height: 416 }
                       : { width: 800, height: 450 };
+                const Watermark =
+                  industry.slug === "hospitals"
+                    ? Building2
+                    : industry.slug === "diagnostic-centres"
+                      ? Microscope
+                      : School;
+                const brandTone =
+                  industry.slug === "diagnostic-centres"
+                    ? styles.audienceBrandLight
+                    : styles.audienceBrandDark;
                 return (
                   <article
-                    className={`${styles.audienceTile} ${styles.audiencePhotoTile}`}
+                    className={imageSrc
+                      ? `${styles.audienceTile} ${styles.audiencePhotoTile}`
+                      : `${styles.audienceTile} ${styles.audienceBrandTile} ${brandTone}`}
                     data-industry={industry.slug}
                     key={industry.slug}
                   >
-                    <Image
-                      className={styles.audienceImage}
-                      src={industry.image.src ?? ""}
-                      alt={industry.image.alt}
-                      width={imageSize.width}
-                      height={imageSize.height}
-                      sizes={
-                        industry.slug === "hospitals" ||
-                        industry.slug === "diagnostic-centres" ||
-                        industry.slug === "institutions"
-                          ? "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) 48vw, (max-width: 1440px) 32vw, 420px"
-                          : industry.slug === "manufacturing-and-industries"
-                            ? "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) calc(100vw - 48px), (max-width: 1440px) 66vw, 900px"
-                            : "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) calc(100vw - 48px), (max-width: 1440px) 34vw, 520px"
-                      }
-                      loading="lazy"
-                      style={{
-                        objectPosition:
-                          industry.slug === "manufacturing-and-industries"
-                            ? "56% 28%"
-                            : industry.slug === "corporate-organisations"
-                              ? "78% 58%"
-                              : industry.slug === "hospitals"
-                                ? "42% 55%"
-                                : industry.slug === "diagnostic-centres"
-                                  ? "34% 50%"
-                                  : "50% 50%",
-                      }}
-                    />
-                    <div className={styles.audiencePhotoGradient} aria-hidden="true" />
+                    {imageSrc ? (
+                      <Image
+                        className={styles.audienceImage}
+                        src={imageSrc}
+                        alt={industry.image?.alt ?? ""}
+                        width={imageSize.width}
+                        height={imageSize.height}
+                        sizes={
+                          industry.slug === "hospitals" ||
+                          industry.slug === "diagnostic-centres" ||
+                          industry.slug === "institutions"
+                            ? "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) 48vw, (max-width: 1440px) 32vw, 420px"
+                            : industry.slug === "manufacturing-and-industries"
+                              ? "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) calc(100vw - 48px), (max-width: 1440px) 66vw, 900px"
+                              : "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) calc(100vw - 48px), (max-width: 1440px) 34vw, 520px"
+                        }
+                        loading="lazy"
+                        style={{
+                          objectPosition:
+                            industry.slug === "manufacturing-and-industries"
+                              ? "56% 28%"
+                              : industry.slug === "corporate-organisations"
+                                ? "78% 58%"
+                                : industry.slug === "hospitals"
+                                  ? "42% 55%"
+                                  : industry.slug === "diagnostic-centres"
+                                    ? "34% 50%"
+                                    : "50% 50%",
+                        }}
+                      />
+                    ) : (
+                      <Watermark className={styles.audienceWatermark} aria-hidden="true" />
+                    )}
+                    {imageSrc && <div className={styles.audiencePhotoGradient} aria-hidden="true" />}
                     <span className={styles.audienceTileNumber}>{number}</span>
-                    <div className={styles.audiencePhotoCopy}>
+                    <div className={imageSrc ? styles.audiencePhotoCopy : styles.audienceBrandCopy}>
                       <h3>{industry.name}</h3>
                       <p>{industry.description}</p>
                       <RelatedServices slugs={industry.serviceSlugs} />
@@ -284,12 +310,15 @@ export function HomepageRedesign() {
       <TrustSection />
 
       {site.showDigitalTeaser && (
-        <section className={styles.teaser} aria-label="Coming soon">
+        <section className={styles.teaser} aria-labelledby="teaser-heading">
           <div className={`${styles.container} ${styles.teaserInner}`}>
-            <span className={styles.teaserPill}>Coming soon</span>
+            <div className={styles.teaserHeader}>
+              <span className={styles.teaserPill}>{site.teaser.label}</span>
+              <h2 id="teaser-heading">{site.teaser.heading}</h2>
+            </div>
             <p>{site.teaser.text}</p>
-            <Link className={styles.teaserLink} href="/contact">
-              Ask about updates
+            <Link className={styles.teaserLink} href={site.teaser.href}>
+              {site.teaser.linkLabel}
               <ArrowRight aria-hidden="true" />
             </Link>
           </div>
@@ -313,7 +342,12 @@ export function HomepageRedesign() {
                 <dd>
                   <span>{placeholders.phone}</span>
                   <span className={styles.contactActions}>
-                    <a href={`tel:${placeholders.phone.replace(/[^\d+]/g, "")}`}>Call</a>
+                    <a
+                      href={`tel:${placeholders.phone.replace(/[^\d+]/g, "")}`}
+                      aria-label={`Call ${placeholders.phone}`}
+                    >
+                      Call
+                    </a>
                     {primaryWhatsAppHref && (
                       <a
                         href={primaryWhatsAppHref}
@@ -334,7 +368,12 @@ export function HomepageRedesign() {
                 <dd>
                   <span>{placeholders.secondaryPhone}</span>
                   <span className={styles.contactActions}>
-                    <a href={`tel:${placeholders.secondaryPhone.replace(/[^\d+]/g, "")}`}>Call</a>
+                    <a
+                      href={`tel:${placeholders.secondaryPhone.replace(/[^\d+]/g, "")}`}
+                      aria-label={`Call ${placeholders.secondaryPhone}`}
+                    >
+                      Call
+                    </a>
                     {secondaryWhatsAppHref && (
                       <a
                         href={secondaryWhatsAppHref}

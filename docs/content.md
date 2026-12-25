@@ -11,13 +11,29 @@
 - Business phone numbers: +91 6366931115; +91 9606621233
 - Business email: sunshine1caremark@gmail.com
 - Google Maps location: WF7R+VR Bangaluru, Karnataka
+- Legal company name: SUNSHINE MEDICAL CARE
+- Office hours: Open 24 hours, Monday–Sunday
 
 ## Approved content decisions
 
 - Registration number and certificate intentionally not displayed (client decision)
 - Public business email approved: sunshine1caremark@gmail.com
-- Hospital tie-up names are supplied for public display, but individual publication permission remains pending.
-- Testimonials are supplied with client confirmation of names, wording and publication consent pending.
+- Hospital tie-up names and publication permissions approved.
+- Testimonial names, wording and publication consent approved.
+- Upcoming digital initiative wording approved for publication.
+- Service descriptions and detail content approved for publication.
+- No social media accounts exist; social links are not published.
+- Privacy policy describes the website's current information flows without claiming unverified offline practices or legal review.
+- Contact form endpoint and recipient will be configured by the client after handover; the form remains disabled until then.
+- Canonical production URL: https://www.sunshinemedcare.co
+- The root domain redirects to the canonical www domain.
+
+## Digital initiative teaser — approved
+
+- Pill: “Coming Soon”
+- Heading: “A new digital experience from Sunshine Medical Care”
+- Supporting text: “We're working on a digital platform to make accessing and coordinating our healthcare services simpler. More details coming soon.”
+- Link: “Stay connected” → `/contact`
 
 ## Company story
 
@@ -39,11 +55,12 @@ companies.
 
 ## Homepage
 
-- Hero: “Healthcare that works where your people do”
-- Scope: “Corporate and industrial healthcare for manufacturers, businesses, hospitals, diagnostic centres and institutions.”
+- Hero: “Corporate and industrial healthcare for people at work”
+- Scope: “Healthcare services for manufacturers, corporate organisations, hospitals, diagnostic centres and institutions.”
 - CTA: “Talk to our team”
-- Introduction heading: “One point of contact for organisational healthcare”
-- Introduction body: “From occupational health centres and checkups to training and manpower, discuss your requirements with one team.”
+- Secondary CTA: “Explore services”
+- About heading: “Organisational healthcare, since 2017”
+- About section uses the approved company story in `docs/about-copy.md`.
 
 ## Services
 
@@ -65,14 +82,9 @@ companies.
 - Diagnostic centres — “Staffing and diagnostic coordination.”
 - Institutions — “Preparedness and staff health across a campus.”
 
-## MISSING — client approval required
+## Information and configuration not supplied
 
-- Mission, vision and leadership
-- All service detail copy beyond the nine confirmed one-line descriptions
-- Office hours
-- Legal company name
-- Social URLs
-- Privacy policy
-- Enquiry endpoint
-- Canonical domain and Open Graph image
-- Image sources and licences
+- Mission, vision and verified leadership details are not present in the supplied content.
+- Retention and security practices for direct phone, email and WhatsApp communications are not defined by the website code and are not claimed by the privacy policy.
+- Enquiry endpoint and recipient; intentionally deferred to client handover.
+- Social media accounts: none exist.

@@ -42,8 +42,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     .filter((related): related is typeof services[number] => Boolean(related));
 
   return (
-    <main>
-      <section className="page-hero">
+    <main className="service-detail-page">
+      <section className="page-hero service-detail-hero">
         <Container>
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link> / <Link href="/services">Services</Link> / {service.name}
@@ -53,20 +53,31 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               <p className="eyebrow">Service {service.number}</p>
               <h1><span className="highlight">{service.name}</span></h1>
               <p>{service.description}</p>
+              <p className="service-scope-note">
+                Service information is indicative and subject to confirmation of scope and availability.
+              </p>
               <div className="service-detail-actions">
                 <a className="button button-primary" href="#enquiry">Talk to our team</a>
                 <Link className="button button-outline" href="/services">All services</Link>
               </div>
             </div>
-            <div className="service-hero-visual">
-              <ArchImage image={service.detailImage} label={service.name} priority />
-              <span className="service-number-badge">{service.number}</span>
-            </div>
+            <figure className="service-hero-visual">
+              <ArchImage
+                image={service.detailImage}
+                label={service.name}
+                className="service-detail-image"
+                priority
+              />
+              <figcaption>
+                <strong>{service.imageLabel}</strong>
+                <span>{service.imageDisclosure}</span>
+              </figcaption>
+            </figure>
           </div>
         </Container>
       </section>
 
-      <section className="section" aria-labelledby="overview-heading">
+      <section className="section service-detail-content" aria-labelledby="overview-heading">
         <Container className="two-column">
           <div>
             <h2 className="section-heading" id="overview-heading">{service.overviewHeading}</h2>
@@ -80,16 +91,16 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <h2 className="section-heading">Relevant for</h2>
             <div className="chip-list" aria-label="Relevant industries">
               {relevantIndustries.map((industry) => (
-                <a className="chip" href={`/industries#${industry.slug}`} key={industry.slug}>
+                <Link className="chip" href={`/industries#${industry.slug}`} key={industry.slug}>
                   {industry.name}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
         </Container>
       </section>
 
-      <section className="section" aria-labelledby="involvement-heading">
+      <section className="section service-detail-content" aria-labelledby="involvement-heading">
         <Container>
           <h2 className="section-heading" id="involvement-heading">What it can involve</h2>
           <div className="involvement-grid">
@@ -103,7 +114,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </Container>
       </section>
 
-      <section className="section" aria-labelledby="benefits-heading">
+      <section className="section service-detail-content" aria-labelledby="benefits-heading">
         <Container>
           <h2 className="section-heading" id="benefits-heading">Potential benefits</h2>
           <ul className="benefits-list">
@@ -112,18 +123,30 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </Container>
       </section>
 
-      <section className="section" aria-labelledby="started-heading">
+      <section className="section service-detail-content service-planning" aria-labelledby="planning-heading">
+        <Container>
+          <div className="service-section-intro">
+            <p className="eyebrow">Before getting started</p>
+            <h2 className="section-heading" id="planning-heading">Points to confirm</h2>
+          </div>
+          <ul className="service-planning-list">
+            {service.planningConsiderations.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </Container>
+      </section>
+
+      <section className="section service-detail-content" aria-labelledby="started-heading">
         <Container>
           <h2 className="section-heading" id="started-heading">How to get started</h2>
           <ol className="steps-list">
-            <li><strong>01</strong><span>Send an enquiry</span></li>
-            <li><strong>02</strong><span>Our team gets in touch</span></li>
-            <li><strong>03</strong><span>Discuss your requirements</span></li>
+            {service.processSteps.map((step, index) => (
+              <li key={step}><strong>{String(index + 1).padStart(2, "0")}</strong><span>{step}</span></li>
+            ))}
           </ol>
         </Container>
       </section>
 
-      <section className="section" aria-labelledby="faq-heading">
+      <section className="section service-detail-content" aria-labelledby="faq-heading">
         <Container>
           <h2 className="section-heading" id="faq-heading">Frequently asked questions</h2>
           <div className="faq-list">
@@ -137,17 +160,18 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </Container>
       </section>
 
-      <section className="section" aria-labelledby="related-heading">
+      <section className="section service-detail-content" aria-labelledby="related-heading">
         <Container>
           <h2 className="section-heading" id="related-heading">Related services</h2>
           <div className="related-grid">
             {relatedServices.map((related) => (
               <Link className="card related-card" href={`/services/${related.slug}`} key={related.slug}>
                 <ArchImage
-                  image={related.cardImage}
+                  image={related.overviewImage}
                   label={related.name}
                   className="related-card-image"
                 />
+                <span className="related-image-label">{related.imageLabel}</span>
                 <p className="service-number">{related.number}</p>
                 <h3>{related.name}</h3>
                 <p>{related.description}</p>

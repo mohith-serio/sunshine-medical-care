@@ -5,7 +5,6 @@ import { canonicalOrigin } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const origin = canonicalOrigin();
-  if (!origin) return [];
 
   const paths = [
     "/",

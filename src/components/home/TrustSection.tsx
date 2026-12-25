@@ -1,5 +1,9 @@
 import { Container } from "@/components/ui/Container";
-import { getVisibleHospitalTieUps, getVisibleTestimonials } from "@/data/trust";
+import {
+  credentialText,
+  getVisibleHospitalTieUps,
+  getVisibleTestimonials,
+} from "@/data/trust";
 import { site } from "@/data/site";
 import { Check, Hospital, ShieldCheck } from "lucide-react";
 import styles from "./TrustSection.module.css";
@@ -23,7 +27,7 @@ export function TrustSection() {
             <div className={styles.leftColumn}>
               <article className={styles.credentialCard}>
                 <ShieldCheck aria-hidden="true" />
-                <p>Registered and MSME certified</p>
+                <p>{credentialText}</p>
               </article>
               {visibleHospitals.length > 0 && (
                 <article className={styles.hospitalCard}>

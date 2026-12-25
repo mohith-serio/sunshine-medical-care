@@ -1,37 +1,75 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { primaryNavigation } from "@/data/navigation";
 import { credentials } from "@/data/credentials";
 
-export function Header() {
+type HeaderProps = {
+  services: { slug: string; name: string }[];
+};
+
+export function Header({ services }: HeaderProps) {
   const [open, setOpen] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const pathname = usePathname();
+  const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const servicesButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const closeOnWideScreen = () => {
-      if (window.innerWidth > 760) setOpen(false);
+      if (window.innerWidth > 860) {
+        setOpen(false);
+        setServicesOpen(false);
+      }
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      if (event.key !== "Escape") return;
+
+      if (servicesOpen) {
+        setServicesOpen(false);
+        servicesButtonRef.current?.focus();
+      } else if (open) {
         setOpen(false);
         menuButtonRef.current?.focus();
       }
     };
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      const target = event.target;
+      const header = headerRef.current;
+      if (!(target instanceof Element) || !header) return;
+
+      if (
+        !header.contains(target) ||
+        (!target.closest("#primary-navigation") && !target.closest(".menu-button"))
+      ) {
+        setOpen(false);
+        setServicesOpen(false);
+      }
+    };
+
     window.addEventListener("resize", closeOnWideScreen);
     window.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", closeOnOutsideClick);
     return () => {
       window.removeEventListener("resize", closeOnWideScreen);
       window.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
     };
-  }, []);
+  }, [open, servicesOpen]);
+
+  const closeNavigation = () => {
+    setOpen(false);
+    setServicesOpen(false);
+  };
 
   return (
-    <header className="site-header">
+    <header ref={headerRef} className="site-header">
       <div className="container header-content">
         <Logo />
         <button
@@ -41,7 +79,10 @@ export function Header() {
           aria-expanded={open}
           aria-controls="primary-navigation"
           aria-label={open ? "Close navigation" : "Open navigation"}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => {
+            setOpen((value) => !value);
+            setServicesOpen(false);
+          }}
         >
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
@@ -50,15 +91,92 @@ export function Header() {
           className={open ? "primary-navigation is-open" : "primary-navigation"}
           aria-label="Primary navigation"
         >
-          {primaryNavigation.map((item) => (
-            <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
-              {item.label}
-            </Link>
-          ))}
+          {primaryNavigation.map((item) => {
+            if (item.href === "/services") {
+              const servicesActive = pathname.startsWith("/services");
+              return (
+                <div
+                  className={[
+                    "services-navigation-item",
+                    servicesOpen ? "is-open" : "",
+                  ].filter(Boolean).join(" ")}
+                  key={item.href}
+                >
+                  <button
+                    ref={servicesButtonRef}
+                    className="services-trigger"
+                    type="button"
+                    aria-expanded={servicesOpen}
+                    aria-controls="services-navigation-menu"
+                    aria-current={servicesActive ? "page" : undefined}
+                    onClick={() => setServicesOpen((value) => !value)}
+                  >
+                    {item.label}
+                    <ChevronDown aria-hidden="true" size={16} />
+                  </button>
+                  <div
+                    id="services-navigation-menu"
+                    className="services-dropdown"
+                  >
+                    <Link
+                      className="services-dropdown-link services-all-link"
+                      href="/services"
+                      onClick={closeNavigation}
+                    >
+                      All services
+                    </Link>
+                    {services.map((service) => (
+                      <Link
+                        className="services-dropdown-link"
+                        href={`/services/${service.slug}`}
+                        key={service.slug}
+                        onClick={closeNavigation}
+                      >
+                        {service.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
+
+            const active = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                onClick={closeNavigation}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           {credentials.length > 0 && (
-            <Link href="/credentials" onClick={() => setOpen(false)}>Credentials</Link>
+            <Link
+              href="/credentials"
+              aria-current={pathname === "/credentials" ? "page" : undefined}
+              onClick={closeNavigation}
+            >
+              Credentials
+            </Link>
           )}
-          <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
+          <Link
+            href="/contact"
+            aria-current={pathname === "/contact" ? "page" : undefined}
+            onClick={closeNavigation}
+          >
+            Contact
+          </Link>
+          <div className="mobile-nav-action">
+            <ButtonLink
+              className="mobile-nav-cta"
+              href="/contact"
+              onClick={closeNavigation}
+            >
+              Talk to our team
+            </ButtonLink>
+          </div>
         </nav>
         <ButtonLink className="header-cta" href="/contact">
           Talk to our team

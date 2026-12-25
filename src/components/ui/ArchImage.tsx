@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ImageAsset } from "@/data/images";
 
 type ArchImageProps = {
-  image: ImageAsset;
+  image: ImageAsset | null;
   label: string;
   priority?: boolean;
   className?: string;
@@ -14,7 +14,7 @@ export function ArchImage({
   priority = false,
   className = "",
 }: ArchImageProps) {
-  if (!image.src || !image.width || !image.height) {
+  if (!image?.src || !image.width || !image.height) {
     return (
       <div
         className={`arch-image arch-image-placeholder ${className}`}

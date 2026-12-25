@@ -9,6 +9,15 @@ export type ImageAsset = {
   alt: string;
 };
 
+export function processedImageAsset(
+  expectedPath: string,
+  alt: string,
+  width: number,
+  height: number,
+): ImageAsset {
+  return { src: expectedPath, expectedPath, width, height, alt };
+}
+
 function readWebpDimensions(filePath: string): { width: number; height: number } | null {
   const data = readFileSync(filePath);
   if (data.toString("ascii", 0, 4) !== "RIFF" || data.toString("ascii", 8, 12) !== "WEBP") {

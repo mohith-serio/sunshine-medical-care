@@ -24,7 +24,7 @@ export default function IndustriesPage() {
           <p>Five audience categories shown across the service areas.</p>
         </Container>
       </section>
-      <section className="section">
+      <section className="section industries-section">
         <Container>
           <div className="industries-grid industry-page-grid">
             {industries.map((industry) => (

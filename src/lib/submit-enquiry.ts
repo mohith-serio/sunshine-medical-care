@@ -1,4 +1,4 @@
-import { placeholders } from "@/data/placeholders";
+import { site } from "@/data/site";
 
 export type EnquiryValues = {
   name: string;
@@ -22,8 +22,11 @@ export type EnquiryResult =
 const requestTimeoutMs = 10_000;
 
 export function isFormEndpointConfigured(
-  endpoint: string = placeholders.formEndpoint,
+  endpoint: string,
+  enabled: boolean,
+  recipientConfirmed: boolean,
 ): boolean {
+  if (!enabled || !recipientConfirmed) return false;
   if (!endpoint.trim() || /^\[PLACEHOLDER/i.test(endpoint.trim())) return false;
 
   try {
@@ -34,8 +37,9 @@ export function isFormEndpointConfigured(
 }
 
 export async function submitEnquiry(values: EnquiryValues): Promise<EnquiryResult> {
-  const endpoint = placeholders.formEndpoint.trim();
-  if (!isFormEndpointConfigured(endpoint)) {
+  const { enabled, endpoint: configuredEndpoint, recipientConfirmed } = site.contactForm;
+  const endpoint = configuredEndpoint.trim();
+  if (!isFormEndpointConfigured(endpoint, enabled, recipientConfirmed)) {
     return { status: "not-configured" };
   }
   if (values._gotcha.trim()) {

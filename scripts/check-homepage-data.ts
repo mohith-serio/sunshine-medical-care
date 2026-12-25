@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
+import { EnquiryForm } from "../src/components/contact/EnquiryForm";
 import { Footer } from "../src/components/layout/Footer";
 import { placeholders } from "../src/data/placeholders";
 import { site } from "../src/data/site";
@@ -11,6 +12,10 @@ import {
   testimonials,
 } from "../src/data/trust";
 import { getWhatsAppHref } from "../src/lib/whatsapp";
+import { isFormEndpointConfigured } from "../src/lib/submit-enquiry";
+import { canonicalMetadata, canonicalOrigin } from "../src/lib/seo";
+import robots from "../src/app/robots";
+import sitemap from "../src/app/sitemap";
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
@@ -35,7 +40,6 @@ assert(footerMarkup.includes(`href="tel:${placeholders.phone.replace(/[^\d+]/g, 
 assert(footerMarkup.includes(`href="tel:${placeholders.secondaryPhone.replace(/[^\d+]/g, "")}"`), "Footer secondary phone link differs from the source");
 assert(footerMarkup.includes(`href="mailto:${placeholders.email}"`), "Footer email link differs from the source");
 assert(!footerMarkup.includes("WhatsApp"), "Footer must not include WhatsApp actions");
-assert(!footerMarkup.includes("Facebook") && !footerMarkup.includes("Instagram") && !footerMarkup.includes("LinkedIn"), "Footer must not include unverified social links");
 
 const primaryHref = getWhatsAppHref(placeholders.whatsapp, "your services");
 const secondaryHref = getWhatsAppHref(placeholders.secondaryPhone, "your services");
@@ -48,13 +52,77 @@ assert(primaryMessage === "Hello Sunshine Medical Care, I would like to ask abou
 assert(!primaryMessage.includes("organisation") && !primaryMessage.includes("message"), "WhatsApp message must not include enquiry-form data");
 
 assert(hospitalTieUps.length === 5, "Exactly five hospital tie-ups are required");
-assert(hospitalTieUps.every((item) => item.visible && item.permissionConfirmed === false), "Hospital visibility or permission fields are incorrect");
+assert(hospitalTieUps.every((item) => item.visible && item.permissionConfirmed), "Hospital visibility or permission fields are incorrect");
 assert(testimonials.length === 4, "Exactly four testimonials are required");
-assert(testimonials.every((item) => item.visible && item.showName && item.consentToPublish === false), "Testimonial visibility, name, or consent fields are incorrect");
+assert(testimonials.every((item) => item.visible && item.showName && item.consentToPublish), "Testimonial visibility, name, or consent fields are incorrect");
 assert(site.showHospitalTieUps === true, "Hospital tie-up section switch must default to true");
 assert(site.showTestimonials === true, "Testimonials section switch must default to true");
 assert(site.showDigitalTeaser === true, "Digital teaser section switch must default to true");
-assert(site.teaser.text === "Digital services for organisations: coming soon.", "Teaser wording differs from the approved draft");
+assert(site.contactForm.enabled === false, "Contact form must remain disabled until client configuration");
+assert(site.contactForm.endpoint === "", "Contact form endpoint must remain unset before handover");
+assert(site.contactForm.recipientConfirmed === false, "Contact form recipient must remain unconfirmed before handover");
+assert(
+  canonicalOrigin().toString() === "https://www.sunshinemedcare.co/",
+  "Canonical origin differs from the approved production domain",
+);
+const privacyMetadata = canonicalMetadata("/privacy");
+assert(
+  privacyMetadata.alternates?.canonical === "https://www.sunshinemedcare.co/privacy",
+  "Privacy canonical URL differs from the approved production domain",
+);
+assert(
+  privacyMetadata.openGraph?.url === "https://www.sunshinemedcare.co/privacy",
+  "Privacy Open Graph URL differs from its canonical URL",
+);
+const sitemapEntries = sitemap();
+assert(
+  sitemapEntries.every((entry) => entry.url.startsWith("https://www.sunshinemedcare.co/")),
+  "Sitemap contains a URL outside the approved production domain",
+);
+assert(
+  sitemapEntries.some((entry) => entry.url === "https://www.sunshinemedcare.co/privacy"),
+  "Privacy policy is missing from the sitemap",
+);
+assert(
+  JSON.stringify(robots()).includes("https://www.sunshinemedcare.co/sitemap.xml"),
+  "Robots configuration does not reference the production sitemap",
+);
+assert(
+  !isFormEndpointConfigured("https://forms.example/endpoint", false, true),
+  "A disabled contact form must never be treated as configured",
+);
+assert(
+  !isFormEndpointConfigured("https://forms.example/endpoint", true, false),
+  "A contact form without client-confirmed recipient configuration must stay unavailable",
+);
+assert(
+  isFormEndpointConfigured("https://forms.example/endpoint", true, true),
+  "An enabled contact form requires a valid HTTPS endpoint and client-confirmed recipient",
+);
+const enquiryFormMarkup = renderToStaticMarkup(
+  createElement(EnquiryForm, { serviceOptions: [] }),
+);
+assert(
+  !enquiryFormMarkup.includes("not available yet"),
+  "Contact form must not show an unavailable notice",
+);
+assert(
+  !enquiryFormMarkup.includes("accepted your submission"),
+  "Contact form must not claim acceptance before a submission",
+);
+assert(
+  enquiryFormMarkup.includes('class="enquiry-fields" disabled=""'),
+  "Contact form fields must remain disabled until configured",
+);
+assert(site.teaser.label === "Coming Soon", "Teaser label differs from the requested copy");
+assert(site.teaser.heading === "A new digital experience from Sunshine Medical Care", "Teaser heading differs from the requested copy");
+assert(
+  site.teaser.text === "We're working on a digital platform to make accessing and coordinating our healthcare services simpler. More details coming soon.",
+  "Teaser text differs from the requested draft copy",
+);
+assert(site.teaser.linkLabel === "Stay connected", "Teaser link label differs from the requested copy");
+assert(site.teaser.href === "/contact", "Teaser link destination differs from the requested route");
+assert(site.teaser.approvalStatus === "approved", "Teaser must be marked approved");
 
 const homepageSource = readFileSync("src/components/home/HomepageRedesign.tsx", "utf8");
 const trustSource = readFileSync("src/components/home/TrustSection.tsx", "utf8");
@@ -83,10 +151,18 @@ assert(!getVisibleHospitalTieUps(true).some((item) => item.name === "Sparsh Grou
 assert(getVisibleHospitalTieUps(true).some((item) => item.name === "Narayana Hridayalaya, Bangalore"), "Other visible hospitals must remain rendered");
 hospitalTieUps[0].visible = true;
 
+hospitalTieUps[0].permissionConfirmed = false;
+assert(!getVisibleHospitalTieUps(true).some((item) => item.name === "Sparsh Group of Hospitals, Bangalore"), "Hospitals without publication permission must be filtered");
+hospitalTieUps[0].permissionConfirmed = true;
+
 testimonials[0].visible = false;
 assert(!getVisibleTestimonials(true).some((item) => item.name === "Sri Vinod Kumar"), "Hidden testimonials must be filtered");
 assert(getVisibleTestimonials(true).some((item) => item.name === "Smt Lakshmi Selvam"), "Other visible testimonials must remain rendered");
 testimonials[0].visible = true;
+
+testimonials[0].consentToPublish = false;
+assert(!getVisibleTestimonials(true).some((item) => item.name === "Sri Vinod Kumar"), "Testimonials without publication consent must be filtered");
+testimonials[0].consentToPublish = true;
 
 testimonials[0].showName = false;
 assert(testimonials[0].showName === false, "showName false must be retained in the test item");

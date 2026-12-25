@@ -1,7 +1,5 @@
 import { placeholders } from "./placeholders";
 
-export type PrivacyStatus = "pending-client-approval" | "approved";
-
 export const site = {
   name: "Sunshine Medical Care",
   tagline: "You deserve best care.",
@@ -18,17 +16,23 @@ export const site = {
     officeHours: placeholders.officeHours,
   },
   legalName: placeholders.legalName,
-  social: placeholders.social,
-  privacyPolicyText: placeholders.privacyPolicyText,
-  privacyStatus: "pending-client-approval" as PrivacyStatus,
-  formEndpoint: placeholders.formEndpoint,
-  canonicalDomain: placeholders.canonicalDomain,
-  openGraphImage: placeholders.openGraphImage,
+  openGraphImage: "/images/industries/manufacturing-and-industries.webp",
+  contactForm: {
+    enabled: false,
+    endpoint: "",
+    recipientConfirmed: false,
+  },
+  canonicalDomain: "https://www.sunshinemedcare.co",
   showHospitalTieUps: true,
   showTestimonials: true,
   showDigitalTeaser: true,
   teaser: {
-    text: "Digital services for organisations: coming soon.",
+    label: "Coming Soon",
+    heading: "A new digital experience from Sunshine Medical Care",
+    text: "We're working on a digital platform to make accessing and coordinating our healthcare services simpler. More details coming soon.",
+    linkLabel: "Stay connected",
+    href: "/contact",
+    approvalStatus: "approved" as const,
   },
 } as const;
 

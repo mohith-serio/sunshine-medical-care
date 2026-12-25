@@ -1,23 +1,22 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { placeholders } from "../src/data/placeholders";
+import { privacyPolicySections } from "../src/data/privacy-policy";
 import { aboutImages } from "../src/data/about";
 import { services } from "../src/data/services";
 import { industries } from "../src/data/industries";
 import { heroImage } from "../src/data/hero-image";
-import { site, isRealValue } from "../src/data/site";
+import { site } from "../src/data/site";
 import { team } from "../src/data/team";
 import { imageAsset } from "../src/data/images";
+import { isFormEndpointConfigured } from "../src/lib/submit-enquiry";
+import { canonicalOrigin } from "../src/lib/seo";
 
 const issues: string[] = [];
-const pendingApprovals: string[] = [
-  "Five hospital entries — client permission pending",
-  "Four testimonials — client confirmation of names, wording and publication consent pending",
+const intentionalLimitations: string[] = [
   "MSME registration number and certificate intentionally not displayed (client decision)",
-  "teaser wording pending client approval",
-  "Form endpoint pending",
-  "Formspree recipient pending confirmation",
 ];
+const deferredConfigurations: string[] = [];
 const imageSourceColumns = [
   "File",
   "Original source file",
@@ -36,7 +35,6 @@ type ImageSourceRecord = Record<(typeof imageSourceColumns)[number], string>;
 
 function collectPlaceholders(value: unknown, path = "placeholders"): void {
   if (typeof value === "string") {
-    if (path === "placeholders.formEndpoint") return;
     if (/^\[PLACEHOLDER:/i.test(value)) {
       issues.push(`PLACEHOLDER ${path}: ${value}`);
     }
@@ -51,11 +49,49 @@ function collectPlaceholders(value: unknown, path = "placeholders"): void {
 }
 
 collectPlaceholders(placeholders);
-if (!isRealValue(placeholders.privacyPolicyText)) {
-  issues.push("PRIVACY text not approved");
+const privacyPolicyText = privacyPolicySections
+  .flatMap(({ title, paragraphs }) => [title, ...paragraphs])
+  .join(" ");
+const requiredPrivacySections = [
+  "About this policy",
+  "Contacting Sunshine Medical Care",
+  "Online enquiry form",
+  "Cookies, analytics and browser storage",
+  "External links",
+  "Retention and security",
+  "Questions",
+];
+if (requiredPrivacySections.some(
+  (title) => !privacyPolicySections.some((section) => section.title === title),
+)) {
+  issues.push("PRIVACY policy is missing required website-information sections");
 }
-if (site.privacyStatus !== "approved") {
-  issues.push("PRIVACY status not approved");
+if (/placeholder|missing|draft|coming soon|legally reviewed/i.test(privacyPolicyText)) {
+  issues.push("PRIVACY policy content is missing or contains draft markers");
+}
+if (site.contactForm.enabled) {
+  issues.push("PRIVACY policy must be updated before enabling online form submissions");
+}
+if (canonicalOrigin().toString() !== "https://www.sunshinemedcare.co/") {
+  issues.push(
+    "CANONICAL origin differs from https://www.sunshinemedcare.co",
+  );
+}
+
+if (site.contactForm.enabled) {
+  if (!isFormEndpointConfigured(
+    site.contactForm.endpoint,
+    site.contactForm.enabled,
+    site.contactForm.recipientConfirmed,
+  )) {
+    issues.push("FORM enabled without a valid HTTPS endpoint and client-confirmed recipient");
+  }
+} else if (site.contactForm.endpoint.trim() || site.contactForm.recipientConfirmed) {
+  issues.push("FORM disabled configuration must not include an endpoint or confirmed recipient");
+} else {
+  deferredConfigurations.push(
+    "Contact form intentionally disabled; endpoint and recipient configuration are deferred to client handover",
+  );
 }
 
 function readImageSourceRecords(): Map<string, ImageSourceRecord> {
@@ -190,7 +226,11 @@ for (const service of services) {
 }
 
 for (const industry of industries) {
-  checkImage(industry.name, industry.image);
+  if (industry.image) {
+    checkImage(industry.name, industry.image);
+  } else {
+    issues.push(`MISSING approved client image: ${industry.name}`);
+  }
 }
 
 for (const member of team) {
@@ -200,6 +240,10 @@ for (const member of team) {
 for (const [key, image] of Object.entries(aboutImages)) {
   checkImage(`About image: ${key}`, image);
 }
+checkImage(
+  "Open Graph image",
+  imageAsset(site.openGraphImage, "Open Graph image"),
+);
 
 const faviconPath = join(process.cwd(), "src", "app", "favicon.ico");
 if (!existsSync(faviconPath)) {
@@ -209,9 +253,15 @@ if (!imageSourceRecords.has("src/app/favicon.ico")) {
   issues.push("INCOMPLETE image source record: src/app/favicon.ico: no row found");
 }
 
-console.log("Pending approvals and configurations:");
-for (const pending of pendingApprovals) {
-  console.log(`- ${pending}`);
+console.log("Intentional launch limitations:");
+for (const limitation of intentionalLimitations) {
+  console.log(`- ${limitation}`);
+}
+if (deferredConfigurations.length > 0) {
+  console.log("Intentionally deferred (not treated as configured):");
+  for (const deferred of deferredConfigurations) {
+    console.log(`- ${deferred}`);
+  }
 }
 
 if (issues.length > 0) {

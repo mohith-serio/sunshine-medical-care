@@ -26,7 +26,7 @@ export default function CredentialsPage() {
           <p>Verified credentials recorded for Sunshine Medical Care.</p>
         </Container>
       </section>
-      <section className="section">
+      <section className="section credentials-section">
         <Container className="trust-grid">
           {verifiedCredentials.map((credential) => (
             <article className="card trust-card" key={credential.name}>
