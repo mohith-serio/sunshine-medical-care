@@ -1,0 +1,49 @@
+import { Logo } from "@/components/ui/Logo";
+import Link from "next/link";
+import { site } from "@/data/site";
+import { services } from "@/data/services";
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container footer-content">
+        <div className="footer-brand">
+          <Logo footer />
+          <p>Based in Bangalore. Operating since {site.established}.</p>
+        </div>
+        <div>
+          <h2>Quick links</h2>
+          <nav aria-label="Footer quick links">
+            <Link href="/about">About</Link>
+            <Link href="/services">Services</Link>
+            <Link href="/industries">Industries</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/privacy">Privacy</Link>
+          </nav>
+        </div>
+        <div>
+          <h2>Our services</h2>
+          <nav className="footer-services" aria-label="Footer services">
+            {services.map((service) => (
+              <Link key={service.slug} href={`/services/${service.slug}`}>
+                {service.name}
+              </Link>
+            ))}
+          </nav>
+        </div>
+        <div className="footer-contact">
+          <h2>Contact</h2>
+          {site.contact.phones.map((phone) => (
+            <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} key={phone}>{phone}</a>
+          ))}
+          <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          <p>{site.contact.address}</p>
+        </div>
+        <div className="copyright">
+          <span>© 2026 {site.name}</span>
+          <Link href="/privacy">Privacy</Link>
+        </div>
+      </div>
+    </footer>
+  );
+}

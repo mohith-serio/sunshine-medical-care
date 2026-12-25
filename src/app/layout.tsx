@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { canonicalOrigin, canonicalMetadata } from "@/lib/seo";
+import { site } from "@/data/site";
+import { services } from "@/data/services";
 import "./globals.css";
+
+const origin = canonicalOrigin();
+const headerServices = services.map(({ slug, name }) => ({ slug, name }));
 
 const inter = Inter({
   variable: "--font-inter",
@@ -13,15 +21,33 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Sunshine Medical Care | Coming Soon",
+  metadataBase: origin,
+  ...canonicalMetadata("/"),
+  title: {
+    default: "Sunshine Medical Care",
+    template: "%s | Sunshine Medical Care",
+  },
   description:
-    "Comprehensive corporate and industrial healthcare solutions. Sunshine Medical Care has been your trusted healthcare partner since 2016.",
+    "Comprehensive corporate and industrial healthcare solutions for industries, corporates and healthcare institutions.",
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    url: new URL("/", origin).toString(),
+    images: [new URL(site.openGraphImage, origin).toString()],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a className="skip-link" href="#main-content">Skip to main content</a>
+        <Header services={headerServices} />
+        <div id="main-content">{children}</div>
+        <Footer />
+      </body>
     </html>
   );
 }

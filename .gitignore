@@ -19,6 +19,9 @@
 
 # production
 /build
+/assets/source/*
+!/assets/source/services/
+!/assets/source/services/**
 
 # misc
 .DS_Store
