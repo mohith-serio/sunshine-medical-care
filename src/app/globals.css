@@ -2062,16 +2062,47 @@ p { margin: 0; text-wrap: pretty; }
 
   .service-card {
     min-height: 0;
+    padding: 16px;
+  }
+
+  .services-overview-list {
+    padding-block: 40px;
+  }
+
+  .services-grid {
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .service-card h2,
+  .service-card h3,
+  .industry-card h3 {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+
+  .service-card > p:not(.service-number),
+  .industry-card p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .service-card-media figcaption {
+    font-size: 12px;
+    line-height: 1.4;
   }
 
   .industries-grid {
     grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 24px;
   }
 
   .industry-card:nth-child(n) { grid-column: auto; }
 
   .industry-card {
-    min-height: 220px;
+    min-height: 0;
+    padding: 16px;
   }
 
   .trust-grid,

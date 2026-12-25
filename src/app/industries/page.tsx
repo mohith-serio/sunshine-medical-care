@@ -29,7 +29,7 @@ export default function IndustriesPage() {
           <div className="industries-grid industry-page-grid">
             {industries.map((industry) => (
               <article className="industry-card" id={industry.slug} key={industry.slug}>
-                <ArchImage image={industry.image} label={industry.name} className="industry-card-image" />
+                <ArchImage image={industry.image} className="industry-card-image" />
                 <h2>{industry.name}</h2>
                 <p>{industry.description}</p>
                 <div className="industry-service-links">

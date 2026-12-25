@@ -64,7 +64,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <figure className="service-hero-visual">
               <ArchImage
                 image={service.detailImage}
-                label={service.name}
                 className="service-detail-image"
                 priority
               />
@@ -168,7 +167,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               <Link className="card related-card" href={`/services/${related.slug}`} key={related.slug}>
                 <ArchImage
                   image={related.overviewImage}
-                  label={related.name}
                   className="related-card-image"
                 />
                 <span className="related-image-label">{related.imageLabel}</span>

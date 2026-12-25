@@ -13,7 +13,6 @@ export function IndustriesGrid() {
             <article className="industry-card" key={industry.slug}>
               <ArchImage
                 image={industry.image}
-                label={industry.name}
                 className="industry-card-image"
               />
               <h3>{industry.name}</h3>

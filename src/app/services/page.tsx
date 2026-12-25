@@ -38,7 +38,6 @@ export default function ServicesPage() {
           </div>
           <ArchImage
             image={heroImage}
-            label="A workplace health talk led by a presenter for an audience."
             className="services-hero-image"
             priority
           />
@@ -55,14 +54,17 @@ export default function ServicesPage() {
           <div className="services-grid">
             {services.map((service) => (
               <article className="service-card" key={service.slug}>
-                <figure className="service-card-media">
-                  <ArchImage
-                    image={service.overviewImage}
-                    label={service.name}
-                    className="service-card-image"
-                  />
-                  <figcaption>{service.imageLabel}</figcaption>
-                </figure>
+                {service.overviewImage.src &&
+                  service.overviewImage.width &&
+                  service.overviewImage.height && (
+                    <figure className="service-card-media">
+                      <ArchImage
+                        image={service.overviewImage}
+                        className="service-card-image"
+                      />
+                      <figcaption>{service.imageLabel}</figcaption>
+                    </figure>
+                  )}
                 <p className="service-number">Service {service.number}</p>
                 <h2>{service.name}</h2>
                 <p>{service.description}</p>
