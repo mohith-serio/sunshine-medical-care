@@ -63,6 +63,19 @@ export function Header({ services }: HeaderProps) {
     };
   }, [open, servicesOpen]);
 
+  useEffect(() => {
+    const updateScrollState = () => {
+      const header = headerRef.current;
+      if (header) {
+        header.toggleAttribute("data-scrolled", window.scrollY > 8);
+      }
+    };
+
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
+
   const closeNavigation = () => {
     setOpen(false);
     setServicesOpen(false);

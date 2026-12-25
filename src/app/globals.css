@@ -91,7 +91,12 @@ p { margin: 0; text-wrap: pretty; }
   z-index: 50;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
-  box-shadow: 0 4px 16px rgb(20 37 58 / 0.045);
+  box-shadow: none;
+  transition: box-shadow 180ms ease;
+}
+
+.site-header[data-scrolled] {
+  box-shadow: 0 6px 20px rgb(20 37 58 / 0.075);
 }
 
 .header-content {
@@ -1882,6 +1887,30 @@ p { margin: 0; text-wrap: pretty; }
   color: var(--muted);
 }
 
+@supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+  .faq-list details {
+    interpolate-size: allow-keywords;
+  }
+
+  .faq-list details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transform: translateY(-4px);
+    opacity: 0;
+    transition:
+      block-size 220ms ease,
+      transform 180ms ease,
+      opacity 180ms ease,
+      content-visibility 220ms allow-discrete;
+  }
+
+  .faq-list details[open]::details-content {
+    block-size: auto;
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
 .related-card {
   display: flex;
   min-width: 0;
@@ -2288,6 +2317,11 @@ p { margin: 0; text-wrap: pretty; }
   .industry-card:has(.chip:hover, .chip:focus-visible) .industry-card-image img,
   .related-card:is(:hover, :focus-visible) .related-card-image img {
     transform: none;
+  }
+
+  .faq-list details::details-content {
+    transform: none;
+    transition: none;
   }
 }
 
