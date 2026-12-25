@@ -162,9 +162,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       <section className="section service-detail-content" aria-labelledby="related-heading">
         <Container>
           <h2 className="section-heading" id="related-heading">Related services</h2>
-          <div className="related-grid">
+          <div className="related-grid" data-entrance-group>
             {relatedServices.map((related) => (
-              <Link className="card related-card" href={`/services/${related.slug}`} key={related.slug}>
+              <Link
+                className="card related-card"
+                data-entrance="card"
+                href={`/services/${related.slug}`}
+                key={related.slug}
+              >
                 <ArchImage
                   image={related.overviewImage}
                   className="related-card-image"
@@ -182,7 +187,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       <section className="final-cta-section" id="enquiry" aria-labelledby="service-enquiry-heading">
         <Container className="final-cta-layout">
           <div>
-            <h2 id="service-enquiry-heading">Discuss {service.name}</h2>
+            <h2 id="service-enquiry-heading" data-entrance="heading">Discuss {service.name}</h2>
             <p>Share your requirements with our team.</p>
           </div>
           <div className="service-enquiry-methods">

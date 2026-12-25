@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { EntranceObserver } from "@/components/ui/EntranceObserver";
 import { canonicalOrigin, canonicalMetadata } from "@/lib/seo";
 import { site } from "@/data/site";
 import { services } from "@/data/services";
@@ -49,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <Header services={headerServices} />
-        <div id="main-content">{children}</div>
+        <EntranceObserver>{children}</EntranceObserver>
         <Footer />
       </body>
     </html>

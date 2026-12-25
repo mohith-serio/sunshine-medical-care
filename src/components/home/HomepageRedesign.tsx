@@ -89,17 +89,17 @@ export function HomepageRedesign() {
       <section className={styles.hero} id="hero" aria-labelledby="hero-heading">
         <div className={styles.container}>
           <div className={styles.heroGrid}>
-            <div className={styles.heroCopy}>
-              <h1 id="hero-heading">
+            <div className={styles.heroCopy} data-entrance-group>
+              <h1 id="hero-heading" data-entrance="hero">
                 Corporate and industrial{" "}
                 <span className={styles.heroAccent}>healthcare</span> for{" "}
                 <span className={styles.heroAccent}>people at work</span>
               </h1>
-              <p className={styles.heroDescription}>
+              <p className={styles.heroDescription} data-entrance="hero">
                 Healthcare services for manufacturers, corporate organisations,
                 hospitals, diagnostic centres and institutions.
               </p>
-              <div className={styles.heroActions}>
+              <div className={styles.heroActions} data-entrance="hero">
                 <ButtonLink href="/contact">Talk to our team</ButtonLink>
                 <ButtonLink href="/services" variant="outline">Explore services</ButtonLink>
               </div>
@@ -151,7 +151,7 @@ export function HomepageRedesign() {
           )}
           <div className={styles.companyCopy}>
             <p className={styles.sectionLabel}>{aboutCopy.homepage.eyebrow}</p>
-            <h2 id="company-heading">
+            <h2 id="company-heading" data-entrance="heading">
               {aboutCopy.story.heading.lead}
               {aboutCopy.story.heading.accent}
             </h2>
@@ -169,9 +169,9 @@ export function HomepageRedesign() {
       <section className={styles.services} aria-labelledby="services-heading">
         <div className={styles.container}>
           <div className={styles.sectionHeading}>
-            <h2 id="services-heading">Our services</h2>
+            <h2 id="services-heading" data-entrance="heading">Our services</h2>
           </div>
-          <div className={styles.servicesGrid}>
+          <div className={styles.servicesGrid} data-entrance-group>
             {services.map((service) => {
               const featured = service.slug === "ohc-management-services";
               const photoFeature = service.slug === "ambulance-subscription";
@@ -190,6 +190,7 @@ export function HomepageRedesign() {
                   href={`/services/${service.slug}`}
                   key={service.slug}
                   prefetch={false}
+                  data-entrance="card"
                 >
                   {cardImage.src && (
                     <Photo
@@ -217,7 +218,7 @@ export function HomepageRedesign() {
         <div className={styles.container}>
           <div className={styles.audienceHeadingRow}>
             <div>
-              <h2 id="audiences-heading">Who we work with</h2>
+              <h2 id="audiences-heading" data-entrance="heading">Who we work with</h2>
               <p className={styles.audienceSubtitle}>
                 Healthcare support for organisations, facilities and institutions.
               </p>
@@ -227,7 +228,7 @@ export function HomepageRedesign() {
             </Link>
           </div>
 
-          <div className={styles.audienceBento}>
+          <div className={styles.audienceBento} data-entrance-group>
             {industries.map((industry) => {
                 const imageSrc = industry.image?.src?.trim() || null;
                 const number =
@@ -262,6 +263,7 @@ export function HomepageRedesign() {
                       ? `${styles.audienceTile} ${styles.audiencePhotoTile}`
                       : `${styles.audienceTile} ${styles.audienceBrandTile} ${brandTone}`}
                     data-industry={industry.slug}
+                    data-entrance="card"
                     key={industry.slug}
                   >
                     {imageSrc ? (
@@ -318,7 +320,7 @@ export function HomepageRedesign() {
           <div className={`${styles.container} ${styles.teaserInner}`}>
             <div className={styles.teaserHeader}>
               <span className={styles.teaserPill}>{site.teaser.label}</span>
-              <h2 id="teaser-heading">{site.teaser.heading}</h2>
+              <h2 id="teaser-heading" data-entrance="heading">{site.teaser.heading}</h2>
             </div>
             <p>{site.teaser.text}</p>
             <Link className={styles.teaserLink} href={site.teaser.href}>
@@ -333,7 +335,7 @@ export function HomepageRedesign() {
         <div className={`${styles.container} ${styles.contactGrid}`}>
           <div className={styles.contactCopy}>
             <p className={styles.sectionLabel}>Contact</p>
-            <h2 id="contact-heading">Start a conversation about your organisation’s needs</h2>
+            <h2 id="contact-heading" data-entrance="heading">Start a conversation about your organisation’s needs</h2>
             <p>
               Share a little about your organisation and the service you would
               like to discuss.

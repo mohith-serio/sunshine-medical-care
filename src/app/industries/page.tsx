@@ -26,9 +26,14 @@ export default function IndustriesPage() {
       </section>
       <section className="section industries-section">
         <Container>
-          <div className="industries-grid industry-page-grid">
+          <div className="industries-grid industry-page-grid" data-entrance-group>
             {industries.map((industry) => (
-              <article className="industry-card" id={industry.slug} key={industry.slug}>
+              <article
+                className="industry-card"
+                data-entrance="card"
+                id={industry.slug}
+                key={industry.slug}
+              >
                 <ArchImage image={industry.image} className="industry-card-image" />
                 <h2>{industry.name}</h2>
                 <p>{industry.description}</p>

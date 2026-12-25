@@ -88,11 +88,6 @@
   min-height: 52px;
   border-radius: 999px;
   padding-inline: 24px;
-  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
-}
-
-.heroActions :global(.button:active) {
-  transform: scale(0.98);
 }
 
 .photo {
@@ -265,8 +260,10 @@
   margin-top: 24px;
   color: var(--blue);
   font-weight: 700;
-  text-decoration-thickness: 1px;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
   text-underline-offset: 4px;
+  transition: text-decoration-color 180ms ease;
 }
 
 .textLink svg,
@@ -274,12 +271,7 @@
   width: 18px;
   height: 18px;
   flex: 0 0 auto;
-  transition: transform 150ms ease;
-}
-
-.textLink:hover svg,
-.serviceCard:hover .serviceAction svg {
-  transform: translateX(3px);
+  transition: transform 180ms ease;
 }
 
 .services {
@@ -312,7 +304,6 @@
 }
 
 .serviceCard {
-  --home-border-angle: 0deg;
   position: relative;
   display: flex;
   min-width: 0;
@@ -323,29 +314,7 @@
   background: var(--surface);
   color: inherit;
   text-decoration: none;
-  transition: box-shadow 180ms ease, transform 180ms ease, background-color 150ms ease;
-}
-
-.serviceCard::before {
-  position: absolute;
-  z-index: 2;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  background: conic-gradient(
-    from var(--home-border-angle),
-    transparent 0deg 248deg,
-    var(--blue) 282deg,
-    var(--orange) 316deg,
-    transparent 350deg 360deg
-  );
-  content: "";
-  opacity: 0;
-  pointer-events: none;
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
+  transition: box-shadow 200ms ease, transform 200ms ease;
 }
 
 .serviceCard:focus-visible {
@@ -361,7 +330,7 @@
 }
 
 .servicePhoto img {
-  transition: transform 450ms cubic-bezier(0.32, 0.72, 0, 1);
+  transition: transform 200ms ease-out;
 }
 
 .serviceCopy {
@@ -513,7 +482,10 @@
   color: var(--blue);
   font-size: 15px;
   font-weight: 800;
-  text-decoration: none;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
   white-space: nowrap;
 }
 
@@ -536,6 +508,7 @@
   border: 0;
   border-radius: 24px;
   box-shadow: 0 12px 32px rgba(22, 74, 120, 0.14);
+  transition: box-shadow 200ms ease, transform 200ms ease;
 }
 
 .audiencePhotoTile {
@@ -579,7 +552,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 400ms cubic-bezier(0.32, 0.72, 0, 1);
+  transition: transform 200ms ease-out;
 }
 
 .audiencePhotoGradient {
@@ -731,7 +704,14 @@
   line-height: 1.15;
   text-align: left;
   text-decoration: none;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.relatedServices a:active {
+  transform: scale(0.98);
 }
 
 .audienceBrandLight .relatedServices a {
@@ -836,6 +816,7 @@
   color: var(--blue-deep);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  transition: text-decoration-color 180ms ease, text-decoration-thickness 180ms ease;
 }
 
 .contactActions {
@@ -854,6 +835,7 @@
   color: #b8500a;
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: text-decoration-thickness 180ms ease;
 }
 
 .whatsappIcon {
@@ -920,8 +902,10 @@
   gap: 6px;
   color: #b8500a;
   font-weight: 800;
-  text-decoration: underline;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
   text-underline-offset: 3px;
+  transition: text-decoration-color 180ms ease;
 }
 
 .teaserLink svg {
@@ -957,30 +941,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-@property --home-border-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@keyframes border-travel {
-  to {
-    --home-border-angle: 360deg;
-  }
-}
-
-@keyframes hero-photo-arrive {
-  from {
-    opacity: 0.82;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (hover: hover) and (pointer: fine) {
   .serviceTicker:hover .serviceTickerTrack,
   .serviceTickerViewport:focus-visible .serviceTickerTrack {
@@ -988,20 +948,20 @@
   }
 
   .serviceCard:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: 0 8px 20px rgb(20 37 58 / 0.1);
   }
 
-  .serviceCard:hover::before {
-    animation: border-travel 3.2s linear infinite;
-    opacity: 1;
-  }
-
   .serviceCard:hover .servicePhoto img {
-    transform: scale(1.025);
+    transform: scale(1.03);
   }
 
-  .audiencePhotoTile:hover .audienceImage {
+  .audienceTile:has(.relatedServices a:hover, .relatedServices a:focus-visible) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 34px rgb(22 74 120 / 0.16);
+  }
+
+  .audiencePhotoTile:has(.relatedServices a:hover, .relatedServices a:focus-visible) .audienceImage {
     transform: scale(1.03);
   }
 
@@ -1013,18 +973,37 @@
   .audienceSeeAll:hover,
   .textLink:hover {
     color: var(--blue-deep);
+    text-decoration-color: currentColor;
+  }
+
+  .teaserLink:hover,
+  .contactDetails dd > a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .contactActions a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .textLink:hover svg,
+  .serviceCard:hover .serviceAction svg {
+    transform: translateX(3px);
   }
 }
 
-.serviceCard:focus-visible::before {
-  animation: border-travel 3.2s linear infinite;
-  opacity: 1;
+.audienceSeeAll:focus-visible,
+.textLink:focus-visible {
+  color: var(--blue-deep);
+  text-decoration-color: currentColor;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .heroPhoto {
-    animation: hero-photo-arrive 420ms cubic-bezier(0.32, 0.72, 0, 1) both;
-  }
+.teaserLink:focus-visible,
+.contactDetails dd > a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.contactActions a:focus-visible {
+  text-decoration-thickness: 2px;
 }
 
 @media (max-width: 1100px) {
@@ -1359,10 +1338,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .heroPhoto {
-    animation: none;
-  }
-
   .serviceTickerViewport {
     overflow-x: auto;
     scrollbar-width: none;
@@ -1381,8 +1356,8 @@
   }
 
   .serviceCard,
-  .serviceCard::before,
   .servicePhoto img,
+  .audienceTile,
   .audienceImage,
   .relatedServices a,
   .textLink svg,
@@ -1394,9 +1369,17 @@
 
   .serviceCard:hover,
   .servicePhoto img,
+  .audienceTile:has(.relatedServices a:hover, .relatedServices a:focus-visible),
   .textLink:hover svg,
+  .textLink:focus-visible svg,
   .serviceCard:hover .serviceAction svg,
+  .serviceCard:focus-visible .serviceAction svg,
+  .relatedServices a:active,
   .heroActions :global(.button:active) {
+    transform: none;
+  }
+
+  .audiencePhotoTile:has(.relatedServices a:hover, .relatedServices a:focus-visible) .audienceImage {
     transform: none;
   }
 }

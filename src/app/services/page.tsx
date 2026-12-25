@@ -51,9 +51,9 @@ export default function ServicesPage() {
             <h2 className="section-heading" id="service-list-heading">Support for different workplace health needs</h2>
             <p>Review the service areas and choose what you would like to discuss.</p>
           </div>
-          <div className="services-grid">
+          <div className="services-grid" data-entrance-group>
             {services.map((service) => (
-              <article className="service-card" key={service.slug}>
+              <article className="service-card" data-entrance="card" key={service.slug}>
                 {service.overviewImage.src &&
                   service.overviewImage.width &&
                   service.overviewImage.height && (
@@ -84,9 +84,14 @@ export default function ServicesPage() {
             <h2 className="section-heading" id="services-audiences-heading">Service areas for organisations and institutions</h2>
             <p>Explore the sectors connected to the services above.</p>
           </div>
-          <div className="service-audience-grid">
+          <div className="service-audience-grid" data-entrance-group>
             {industries.map((industry) => (
-              <Link className="service-audience-card" href={`/industries#${industry.slug}`} key={industry.slug}>
+              <Link
+                className="service-audience-card"
+                data-entrance="card"
+                href={`/industries#${industry.slug}`}
+                key={industry.slug}
+              >
                 <h3>{industry.name}</h3>
                 <p>{industry.description}</p>
                 <span>Explore industry <ArrowRight size={16} aria-hidden="true" /></span>
@@ -125,7 +130,7 @@ export default function ServicesPage() {
       <section className="final-cta-section services-final-cta" aria-labelledby="services-cta-heading">
         <Container className="final-cta-layout">
           <div>
-            <h2 id="services-cta-heading">Start a conversation about your organisation</h2>
+            <h2 id="services-cta-heading" data-entrance="heading">Start a conversation about your organisation</h2>
             <p>Share the service area you would like to discuss with our team.</p>
           </div>
           <Link className="button button-primary" href="/contact">Talk to our team</Link>

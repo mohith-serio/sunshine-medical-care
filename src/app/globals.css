@@ -47,6 +47,7 @@ a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
+textarea:focus-visible,
 summary:focus-visible {
   outline: 3px solid #0b6fa4;
   outline-offset: 3px;
@@ -184,7 +185,7 @@ p { margin: 0; text-wrap: pretty; }
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 160ms ease;
+  transition: color 180ms ease, transform 180ms ease;
 }
 
 .primary-navigation > a::after,
@@ -199,7 +200,7 @@ p { margin: 0; text-wrap: pretty; }
   border-radius: 2px;
   background: var(--orange);
   content: "";
-  transition: transform 160ms ease;
+  transition: transform 180ms ease;
 }
 
 .primary-navigation > a[aria-current="page"],
@@ -212,8 +213,8 @@ p { margin: 0; text-wrap: pretty; }
   transform: scaleX(1);
 }
 
-.primary-navigation > a:hover,
-.services-trigger:hover {
+.primary-navigation > a:focus-visible,
+.services-trigger:focus-visible {
   color: var(--blue);
 }
 
@@ -222,12 +223,14 @@ p { margin: 0; text-wrap: pretty; }
 }
 
 .services-trigger svg {
-  transition: transform 160ms ease;
+  transition: transform 180ms ease;
 }
 
 .services-navigation-item.is-open .services-trigger svg {
   transform: rotate(180deg);
 }
+
+.services-trigger:active { transform: scale(0.98); }
 
 .services-dropdown {
   position: absolute;
@@ -275,12 +278,7 @@ p { margin: 0; text-wrap: pretty; }
   font-weight: 600;
   line-height: 1.35;
   text-decoration: none;
-  transition: background-color 140ms ease, color 140ms ease;
-}
-
-.services-dropdown-link:hover {
-  background: var(--pale-blue);
-  color: var(--blue-deep);
+  transition: background-color 180ms ease, color 180ms ease;
 }
 
 .services-all-link {
@@ -292,7 +290,12 @@ p { margin: 0; text-wrap: pretty; }
 }
 
 .mobile-nav-action { display: none; }
-.menu-button { display: none; }
+.menu-button {
+  display: none;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.menu-button:active { transform: scale(0.96); }
 
 .button {
   display: inline-flex;
@@ -307,8 +310,10 @@ p { margin: 0; text-wrap: pretty; }
   line-height: 1.25;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
+
+.button:active:not(:disabled) { transform: scale(0.98); }
 
 .button-primary {
   background: var(--orange);
@@ -648,6 +653,7 @@ p { margin: 0; text-wrap: pretty; }
   border-radius: 14px;
   padding: 12px;
   background: var(--surface);
+  transition: box-shadow 200ms ease, transform 200ms ease;
 }
 
 .service-card-media {
@@ -660,6 +666,12 @@ p { margin: 0; text-wrap: pretty; }
   aspect-ratio: 16 / 9;
   border-radius: 8px;
   box-shadow: none;
+}
+
+.service-card-image img,
+.industry-card-image img,
+.related-card-image img {
+  transition: transform 200ms ease-out;
 }
 
 .service-card-media figcaption {
@@ -730,6 +742,7 @@ p { margin: 0; text-wrap: pretty; }
   padding: 16px;
   background: var(--surface);
   text-decoration: none;
+  transition: box-shadow 200ms ease, transform 200ms ease;
 }
 
 .service-audience-card h3 {
@@ -807,6 +820,7 @@ p { margin: 0; text-wrap: pretty; }
   border-radius: 12px;
   padding: 14px;
   background: var(--surface);
+  transition: box-shadow 200ms ease, transform 200ms ease;
 }
 
 .industry-card h3 {
@@ -1039,7 +1053,10 @@ p { margin: 0; text-wrap: pretty; }
   font-weight: 800;
   text-decoration: none;
   box-shadow: var(--shadow);
+  transition: background-color 180ms ease, transform 180ms ease;
 }
+
+.sticky-mobile-cta:active { transform: scale(0.98); }
 
 .site-footer {
   border-top: 4px solid #e56b24;
@@ -1076,13 +1093,14 @@ p { margin: 0; text-wrap: pretty; }
 .footer-content a {
   width: fit-content;
   color: rgb(255 255 255 / 0.86);
-  text-decoration: none;
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
   text-underline-offset: 3px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
 }
 
-.footer-content a:hover {
-  color: white;
-  text-decoration: underline;
+.site-footer a:focus-visible {
+  outline-color: var(--orange-on-blue);
 }
 
 .footer-brand .brand-name,
@@ -1824,7 +1842,13 @@ p { margin: 0; text-wrap: pretty; }
   font-size: 13px;
   font-weight: 800;
   text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
 }
+
+.chip:active { transform: scale(0.98); }
 
 .steps-list {
   display: grid;
@@ -1864,6 +1888,7 @@ p { margin: 0; text-wrap: pretty; }
   flex-direction: column;
   padding: 18px;
   text-decoration: none;
+  transition: box-shadow 200ms ease, transform 200ms ease;
 }
 
 .related-image-label {
@@ -1940,14 +1965,107 @@ p { margin: 0; text-wrap: pretty; }
   text-align: center;
 }
 
+.intro-layout a,
+.services-text-link,
+.service-card > a,
+.industry-card > a,
+.trust-card a,
+.consent-field a,
+.breadcrumb a,
+.contact-list a,
+.footer-content nav a,
+.footer-contact > a,
+.copyright > a {
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.intro-layout a:focus-visible,
+.services-text-link:focus-visible,
+.service-card > a:focus-visible,
+.industry-card > a:focus-visible,
+.trust-card a:focus-visible,
+.consent-field a:focus-visible,
+.breadcrumb a:focus-visible,
+.contact-list a:focus-visible,
+.footer-content nav a:focus-visible,
+.footer-contact > a:focus-visible,
+.copyright > a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .button-primary:hover { background: #dc782a; }
   .button-secondary:hover { background: var(--blue-deep); }
   .button-outline:hover { background: var(--pale-blue); }
-  .service-card:hover,
-  .industry-card:hover {
+  .menu-button:hover { background: var(--pale-blue); }
+
+  .primary-navigation > a:hover,
+  .services-trigger:hover {
+    color: var(--blue);
+  }
+
+  .primary-navigation > a:hover::after,
+  .services-trigger:hover::after {
+    transform: scaleX(1);
+  }
+
+  .services-dropdown-link:hover {
+    background: var(--pale-blue);
+    color: var(--blue-deep);
+  }
+
+  .footer-content a:hover {
+    color: white;
+    text-decoration-color: currentColor;
+  }
+
+  .chip:hover {
+    background: var(--pale-blue);
+    color: var(--blue-deep);
+  }
+
+  .service-audience-card:is(:hover, :focus-visible) {
     transform: translateY(-2px);
-    box-shadow: 0 14px 34px rgb(20 37 58 / 0.12);
+    box-shadow: 0 10px 24px rgb(20 37 58 / 0.1);
+  }
+
+  .sticky-mobile-cta:hover { background: #dc782a; }
+
+  .intro-layout a:hover,
+  .services-text-link:hover,
+  .service-card > a:hover,
+  .industry-card > a:hover,
+  .trust-card a:hover,
+  .consent-field a:hover,
+  .breadcrumb a:hover,
+  .contact-list a:hover,
+  .footer-content nav a:hover,
+  .footer-contact > a:hover,
+  .copyright > a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .service-card:has(> a:hover, > a:focus-visible),
+  .industry-card:has(.chip:hover, .chip:focus-visible),
+  .related-card:is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgb(20 37 58 / 0.1);
+  }
+
+  .service-card:has(> a:hover, > a:focus-visible) .service-card-image img,
+  .industry-card:has(.chip:hover, .chip:focus-visible) .industry-card-image img,
+  .related-card:is(:hover, :focus-visible) .related-card-image img {
+    transform: scale(1.03);
+  }
+}
+
+@media (min-width: 861px) {
+  .primary-navigation > a:focus-visible::after,
+  .services-trigger:focus-visible::after {
+    transform: scaleX(1);
   }
 }
 
@@ -2153,6 +2271,24 @@ p { margin: 0; text-wrap: pretty; }
   }
 
   .ticker-track { animation: none; }
+
+  .button:active:not(:disabled),
+  .chip:active,
+  .menu-button:active,
+  .services-trigger:active,
+  .service-audience-card:is(:hover, :focus-visible),
+  .sticky-mobile-cta:active,
+  .service-card:has(> a:hover, > a:focus-visible),
+  .industry-card:has(.chip:hover, .chip:focus-visible),
+  .related-card:is(:hover, :focus-visible) {
+    transform: none;
+  }
+
+  .service-card:has(> a:hover, > a:focus-visible) .service-card-image img,
+  .industry-card:has(.chip:hover, .chip:focus-visible) .industry-card-image img,
+  .related-card:is(:hover, :focus-visible) .related-card-image img {
+    transform: none;
+  }
 }
 
 @media (max-width: 860px) {
@@ -2333,6 +2469,42 @@ p { margin: 0; text-wrap: pretty; }
   .site-header .primary-navigation,
   .site-header .services-dropdown {
     transition: none;
+  }
+}
+
+@keyframes entrance-reveal {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+#main-content[data-entrance-ready="true"] [data-entrance],
+#main-content[data-entrance-ready="true"] .section-heading {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+#main-content[data-entrance-ready="true"]
+  [data-entrance]:focus-within,
+#main-content[data-entrance-ready="true"]
+  .section-heading:focus-within {
+  opacity: 1;
+  translate: none !important;
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main-content[data-entrance-ready="true"] [data-entrance],
+  #main-content[data-entrance-ready="true"] .section-heading {
+    opacity: 1;
+    translate: none !important;
+    animation: none !important;
   }
 }
 
