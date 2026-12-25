@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { createElement } from "react";
 import { EnquiryForm } from "../src/components/contact/EnquiryForm";
 import { Footer } from "../src/components/layout/Footer";
+import { ArchImage } from "../src/components/ui/ArchImage";
 import { placeholders } from "../src/data/placeholders";
 import { site } from "../src/data/site";
 import {
@@ -113,6 +114,10 @@ assert(
 assert(
   enquiryFormMarkup.includes('class="enquiry-fields" disabled=""'),
   "Contact form fields must remain disabled until configured",
+);
+assert(
+  renderToStaticMarkup(createElement(ArchImage, { image: null })) === "",
+  "An unassigned image must not create an empty placeholder container",
 );
 assert(site.teaser.label === "Coming Soon", "Teaser label differs from the requested copy");
 assert(site.teaser.heading === "A new digital experience from Sunshine Medical Care", "Teaser heading differs from the requested copy");

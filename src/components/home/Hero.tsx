@@ -23,7 +23,6 @@ export function Hero() {
         </div>
         <ArchImage
           image={heroImage}
-          label="Hero healthcare professional"
           priority
           className="hero-arch"
         />

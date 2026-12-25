@@ -19,11 +19,18 @@ import { getService, services } from "@/data/services";
 import { industries } from "@/data/industries";
 import { team } from "@/data/team";
 import { aboutCopy } from "@/data/about";
-import type { ImageAsset } from "@/data/images";
+import { processedImageAsset, type ImageAsset } from "@/data/images";
 import { placeholders } from "@/data/placeholders";
 import { site } from "@/data/site";
 import { getWhatsAppHref } from "@/lib/whatsapp";
 import styles from "./HomepageRedesign.module.css";
+
+const heroDirectorImage = processedImageAsset(
+  "/images/team/dr-surekha-hero-clinical.png",
+  "Dr. Surekha in a clinical setting wearing a stethoscope.",
+  768,
+  882,
+);
 
 type PhotoProps = {
   image: ImageAsset;
@@ -74,7 +81,6 @@ function RelatedServices({ slugs }: { slugs: string[] }) {
 
 export function HomepageRedesign() {
   const founder = team.find((member) => member.slug === "dr-vageesh");
-  const director = team.find((member) => member.slug === "dr-surekha");
   const primaryWhatsAppHref = getWhatsAppHref(placeholders.whatsapp, "your services");
   const secondaryWhatsAppHref = getWhatsAppHref(placeholders.secondaryPhone, "your services");
 
@@ -98,14 +104,12 @@ export function HomepageRedesign() {
                 <ButtonLink href="/services" variant="outline">Explore services</ButtonLink>
               </div>
             </div>
-            {director && (
-              <Photo
-                image={director.image}
-                className={styles.heroPhoto}
-                sizes="(max-width: 760px) calc(91vw - 29px), (max-width: 1100px) 38vw, (max-width: 1200px) 44vw, 555px"
-                priority
-              />
-            )}
+            <Photo
+              image={heroDirectorImage}
+              className={styles.heroPhoto}
+              sizes="(max-width: 360px) calc(100vw - 24px), (max-width: 760px) calc(100vw - 36px), (max-width: 1100px) 44vw, (max-width: 1600px) 42vw, 600px"
+              priority
+            />
           </div>
         </div>
       </section>

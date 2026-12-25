@@ -12,7 +12,6 @@ export function ServicesGrid() {
             <article className="service-card" key={service.slug}>
               <ArchImage
                 image={service.cardImage}
-                label={service.name}
                 className="service-card-image"
               />
               <p className="service-number">{service.number}</p>
