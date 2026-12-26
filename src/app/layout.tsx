@@ -3,13 +3,19 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { EntranceObserver } from "@/components/ui/EntranceObserver";
-import { canonicalOrigin, canonicalMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { canonicalOrigin, canonicalMetadata, canonicalUrl } from "@/lib/seo";
 import { site } from "@/data/site";
 import { services } from "@/data/services";
 import "./globals.css";
 
 const origin = canonicalOrigin();
 const headerServices = services.map(({ slug, name }) => ({ slug, name }));
+const homeTitle = "Corporate and Industrial Healthcare";
+const homeDescription =
+  "Based in Bangalore, Sunshine Medical Care supports workplaces, organisations, hospitals and institutions with occupational health centres, workforce checkups, diagnostics, ambulance support and training.";
+const organizationId = new URL("/#organization", origin).toString();
+const websiteId = new URL("/#website", origin).toString();
 
 const inter = Inter({
   variable: "--font-inter",
@@ -23,21 +29,49 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: origin,
-  ...canonicalMetadata("/"),
+  ...canonicalMetadata("/", homeTitle, homeDescription),
   title: {
-    default: "Sunshine Medical Care",
+    default: `${homeTitle} | Sunshine Medical Care`,
     template: "%s | Sunshine Medical Care",
   },
-  description:
-    "Comprehensive corporate and industrial healthcare solutions for industries, corporates and healthcare institutions.",
+  description: homeDescription,
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
-  openGraph: {
-    url: new URL("/", origin).toString(),
-    images: [new URL(site.openGraphImage, origin).toString()],
-  },
+};
+
+const siteStructuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": organizationId,
+      name: site.name,
+      url: canonicalUrl("/"),
+      foundingDate: site.established,
+      logo: {
+        "@type": "ImageObject",
+        url: new URL("/images/sunshine-medical-care-logo.webp", origin).toString(),
+        width: 512,
+        height: 512,
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": websiteId,
+      url: canonicalUrl("/"),
+      name: site.name,
+      inLanguage: "en",
+      publisher: { "@id": organizationId },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -48,6 +82,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
     >
       <body>
+        <JsonLd data={siteStructuredData} />
         <a className="skip-link" href="#main-content">Skip to main content</a>
         <Header services={headerServices} />
         <EntranceObserver>{children}</EntranceObserver>

@@ -3,20 +3,34 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ArchImage } from "@/components/ui/ArchImage";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { heroImage } from "@/data/hero-image";
 import { industries } from "@/data/industries";
 import { services } from "@/data/services";
-import { canonicalMetadata } from "@/lib/seo";
+import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
+import { getContactEnquiryHref } from "@/lib/enquiry";
+
+const pageDescription =
+  "Explore workplace healthcare services for organisations, including occupational health centres, workforce checkups, diagnostics, ambulance support, staffing, training and senior care.";
 
 export const metadata: Metadata = {
-  title: "Services",
-  description: "Explore Sunshine Medical Care service areas.",
-  ...canonicalMetadata("/services"),
+  title: "Workplace Healthcare Services",
+  description: pageDescription,
+  ...canonicalMetadata("/services", "Workplace Healthcare Services", pageDescription),
 };
 
 export default function ServicesPage() {
   return (
     <main className="services-overview">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          ...breadcrumbStructuredData([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+        }}
+      />
       <section className="page-hero services-hero" aria-labelledby="services-hero-heading">
         <Container className="services-hero-layout">
           <div className="services-hero-copy">
@@ -30,7 +44,7 @@ export default function ServicesPage() {
               compliance, training and senior care service areas.
             </p>
             <div className="services-hero-actions">
-              <Link className="button button-primary" href="/contact">Talk to our team</Link>
+              <Link className="button button-primary" href={getContactEnquiryHref()}>Talk to our team</Link>
               <Link className="services-text-link" href="#service-list">
                 View service areas <ArrowRight size={18} aria-hidden="true" />
               </Link>
@@ -133,7 +147,7 @@ export default function ServicesPage() {
             <h2 id="services-cta-heading" data-entrance="heading">Start a conversation about your organisation</h2>
             <p>Share the service area you would like to discuss with our team.</p>
           </div>
-          <Link className="button button-primary" href="/contact">Talk to our team</Link>
+          <Link className="button button-primary" href={getContactEnquiryHref()}>Talk to our team</Link>
         </Container>
       </section>
     </main>

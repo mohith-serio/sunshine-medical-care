@@ -1,321 +1,339 @@
 "use client";
 
 import Link from "next/link";
-import {
-  useState,
-  useSyncExternalStore,
-  type ChangeEvent,
-  type FormEvent,
-  type FocusEvent,
-} from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type FocusEvent } from "react";
 import { site } from "@/data/site";
 import {
-  isFormEndpointConfigured,
-  submitEnquiry,
-  type EnquiryValues,
-} from "@/lib/submit-enquiry";
+  getEmailEnquiryHref,
+  getWhatsAppEnquiryHref,
+  MAX_EXTERNAL_ENQUIRY_HREF_LENGTH,
+  type EnquiryDetails,
+} from "@/lib/enquiry";
 
 type EnquiryFormProps = {
-  compact?: boolean;
   preselectedService?: string;
   serviceOptions: Array<{ slug: string; name: string }>;
 };
 
-const fieldNames = ["name", "organisation", "phone", "service", "message", "consent"] as const;
+const fieldNames = ["name", "phone", "email", "service", "message"] as const;
 type FieldName = (typeof fieldNames)[number];
 type FieldErrors = Partial<Record<FieldName, string>>;
-const fieldNameSet: ReadonlySet<string> = new Set(fieldNames);
+type EnquiryMethod = "whatsapp" | "email";
+
+const fieldMaxLengths: Partial<Record<FieldName, number>> = {
+  name: 100,
+  phone: 20,
+  email: 254,
+  message: 2000,
+};
+
+const fieldLabels: Record<FieldName, string> = {
+  name: "Full name",
+  phone: "Phone number",
+  email: "Email address",
+  service: "Service interested in",
+  message: "Enquiry message",
+};
 
 function isFieldName(value: string): value is FieldName {
-  return fieldNameSet.has(value);
+  return fieldNames.some((field) => field === value);
 }
 
-function validateField(name: FieldName, value: string): string | undefined {
-  if (!value.trim()) {
-    return name === "consent"
-      ? "Please agree to be contacted about your enquiry."
-      : "This field is required.";
+function validateField(
+  name: FieldName,
+  value: string,
+  serviceOptions: EnquiryFormProps["serviceOptions"],
+): string | undefined {
+  const maxLength = fieldMaxLengths[name];
+  if (maxLength !== undefined && value.length > maxLength) {
+    return `${fieldLabels[name]} must be ${maxLength} characters or fewer.`;
   }
-  if (name === "phone" && value.replace(/\D/g, "").length < 7) {
-    return "Enter a valid phone number.";
+
+  const normalizedValue = value.trim();
+  if (!normalizedValue) return "This field is required.";
+
+  if (name === "phone") {
+    const digits = normalizedValue.replace(/\D/g, "");
+    if (!/^\+?[0-9\s().-]+$/.test(normalizedValue) || digits.length < 7 || digits.length > 15) {
+      return "Enter a valid phone number with 7 to 15 digits.";
+    }
   }
+
+  if (name === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedValue)) {
+    return "Enter a valid email address.";
+  }
+
+  if (name === "service" && !serviceOptions.some(({ slug }) => slug === normalizedValue)) {
+    return "Choose a service from the list.";
+  }
+
   return undefined;
 }
 
-function formValue(data: FormData, name: string): string {
+function formValue(data: FormData, name: FieldName): string {
   const value = data.get(name);
   return typeof value === "string" ? value : "";
 }
 
-const notSubmittedMessage =
-  "Your enquiry was not submitted. Please contact us by phone or email.";
-
-function subscribeToHydration() {
-  return () => {};
-}
-
-function getHydratedSnapshot() {
-  return true;
-}
-
-function getServerHydrationSnapshot() {
-  return false;
-}
-
 export function EnquiryForm({
-  compact = false,
   preselectedService,
   serviceOptions,
 }: EnquiryFormProps) {
-  const endpointConfigured = isFormEndpointConfigured(
-    site.contactForm.endpoint,
-    site.contactForm.enabled,
-    site.contactForm.recipientConfirmed,
-  );
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState("");
-  const [submitting, setSubmitting] = useState(false);
-  const hydrated = useSyncExternalStore(
-    subscribeToHydration,
-    getHydratedSnapshot,
-    getServerHydrationSnapshot,
-  );
+  const [statusError, setStatusError] = useState(false);
+  const [openingMethod, setOpeningMethod] = useState<EnquiryMethod | null>(null);
+  const openingRef = useRef(false);
+  const openingTimerRef = useRef<number | null>(null);
+
+  useEffect(() => () => {
+    if (openingTimerRef.current !== null) {
+      window.clearTimeout(openingTimerRef.current);
+    }
+  }, []);
 
   function handleBlur(
     event: FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
   ) {
     const field = event.currentTarget.name;
     if (!isFieldName(field)) return;
-    const value = field === "consent" && event.currentTarget instanceof HTMLInputElement
-      ? event.currentTarget.checked ? "yes" : ""
-      : event.currentTarget.value;
-    setErrors((current) => ({ ...current, [field]: validateField(field, value) }));
+    const value = event.currentTarget.value;
+    setErrors((current) => ({
+      ...current,
+      [field]: validateField(field, value, serviceOptions),
+    }));
   }
 
   function handleChange(
     event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
   ) {
     const field = event.currentTarget.name;
+    const value = event.currentTarget.value;
     if (isFieldName(field) && errors[field]) {
-      const value = field === "consent" && event.currentTarget instanceof HTMLInputElement
-        ? event.currentTarget.checked ? "yes" : ""
-        : event.currentTarget.value;
-      setErrors((current) => ({ ...current, [field]: validateField(field, value) }));
+      setErrors((current) => ({
+        ...current,
+        [field]: validateField(field, value, serviceOptions),
+      }));
     }
-    if (status && endpointConfigured) setStatus("");
+    if (status) {
+      setStatus("");
+      setStatusError(false);
+    }
+    if (isFieldName(field)) {
+      const maxLength = fieldMaxLengths[field];
+      if (maxLength !== undefined && value.length === maxLength) {
+        setStatus(`${fieldLabels[field]} reached the ${maxLength}-character limit.`);
+        setStatusError(false);
+      }
+    }
   }
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    if (!endpointConfigured) {
-      setStatus(notSubmittedMessage);
+  function handleAction(method: EnquiryMethod, form: HTMLFormElement | null) {
+    if (openingRef.current) return;
+    if (!form) {
+      setStatus("Unable to read your enquiry. Please refresh the page and try again.");
+      setStatusError(true);
       return;
     }
 
     const data = new FormData(form);
-    if (formValue(data, "_gotcha").trim()) {
-      setStatus(notSubmittedMessage);
-      form.reset();
-      setErrors({});
-      return;
-    }
-
     const nextErrors: FieldErrors = {};
+
     for (const field of fieldNames) {
-      const value = field === "consent"
-        ? formValue(data, "consent") === "yes" ? "yes" : ""
-        : formValue(data, field);
-      const error = validateField(field, value);
+      const error = validateField(field, formValue(data, field), serviceOptions);
       if (error) nextErrors[field] = error;
     }
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
-      setStatus("Please correct the highlighted fields.");
+      setStatus("Please correct the highlighted fields before continuing.");
+      setStatusError(true);
       const firstInvalid = fieldNames.find((field) => nextErrors[field]);
-      if (firstInvalid) {
-        const control = form.elements.namedItem(firstInvalid);
-        if (control instanceof HTMLElement) control.focus();
-      }
+      const control = firstInvalid && form.elements.namedItem(firstInvalid);
+      if (control instanceof HTMLElement) control.focus();
       return;
     }
 
-    const selectedService = formValue(data, "service");
-    const values: EnquiryValues = {
-      name: formValue(data, "name"),
-      organisation: formValue(data, "organisation"),
-      phone: formValue(data, "phone"),
-      service: serviceOptions.find(({ slug }) => slug === selectedService)?.name ?? selectedService,
-      message: formValue(data, "message"),
-      consent: "yes",
-      page: window.location.pathname,
-      _gotcha: formValue(data, "_gotcha"),
-    };
-
-    setSubmitting(true);
-    setStatus("Sending your enquiry…");
-    const result = await submitEnquiry(values);
-    setSubmitting(false);
-
-    switch (result.status) {
-      case "success":
-        setStatus("The enquiry service accepted your submission.");
-        form.reset();
-        setErrors({});
-        break;
-      case "honeypot":
-        setStatus(notSubmittedMessage);
-        break;
-      case "not-configured":
-        setStatus(notSubmittedMessage);
-        break;
-      case "server-error":
-        setStatus("We could not confirm that your enquiry was sent. Please try again.");
-        break;
-      case "network-error":
-        setStatus("We could not connect to the enquiry service. Your enquiry was not confirmed.");
-        break;
-      case "timeout":
-        setStatus("The enquiry request timed out. Your enquiry was not confirmed.");
-        break;
+    const serviceSlug = formValue(data, "service");
+    const service = serviceOptions.find(({ slug }) => slug === serviceSlug);
+    if (!service) {
+      setErrors((current) => ({
+        ...current,
+        service: "Choose a service from the list.",
+      }));
+      setStatus("Please choose a service before continuing.");
+      setStatusError(true);
+      return;
     }
+
+    const details: EnquiryDetails = {
+      name: formValue(data, "name").trim(),
+      phone: formValue(data, "phone").trim(),
+      email: formValue(data, "email").trim(),
+      service: service.name,
+      message: formValue(data, "message").trim(),
+    };
+    const href = method === "email"
+      ? getEmailEnquiryHref(details)
+      : getWhatsAppEnquiryHref(site.contact.whatsapp, details);
+
+    if (!href) {
+      setStatus("WhatsApp is unavailable. Please continue with Email or contact us by phone.");
+      setStatusError(true);
+      return;
+    }
+
+    if (href.length > MAX_EXTERNAL_ENQUIRY_HREF_LENGTH) {
+      setStatus("This enquiry is too long to open in a message. Please shorten it and try again.");
+      setStatusError(true);
+      return;
+    }
+
+    const destination = window.open(href, "_blank");
+    if (!destination) {
+      setStatus("Your browser blocked the new window. Allow pop-ups and try again.");
+      setStatusError(true);
+      return;
+    }
+
+    destination.opener = null;
+    openingRef.current = true;
+    setOpeningMethod(method);
+    setStatus(
+      method === "whatsapp"
+        ? "WhatsApp has opened with your enquiry details. Please press Send to complete your enquiry."
+        : "Your email application has opened with your enquiry details. Please press Send to complete your enquiry.",
+    );
+    setStatusError(false);
+    openingTimerRef.current = window.setTimeout(() => {
+      openingRef.current = false;
+      openingTimerRef.current = null;
+      setOpeningMethod(null);
+    }, 1200);
   }
 
   return (
     <form
-      className={compact ? "enquiry-form compact-form" : "enquiry-form"}
-      method="post"
-      onSubmit={handleSubmit}
+      className="enquiry-form"
+      onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
       noValidate
     >
-      <div className="honeypot" aria-hidden="true">
-        <label htmlFor="enquiry-gotcha">Leave this field empty</label>
-        <input
-          id="enquiry-gotcha"
-          name="_gotcha"
-          type="text"
-          autoComplete="off"
-          tabIndex={-1}
-          disabled={!endpointConfigured}
-        />
-      </div>
       {status && (
         <p
-          className={endpointConfigured ? "form-status" : "form-status form-status-error"}
+          className={statusError ? "form-status form-status-error" : "form-status"}
           role="status"
           aria-live="polite"
         >
           {status}
         </p>
       )}
-      <fieldset className="enquiry-fields" disabled={!endpointConfigured}>
-      <div className="form-grid">
-        <label>
-          Name
-          <input
-            name="name"
-            type="text"
-            autoComplete="name"
-            required
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? "name-error" : undefined}
-            onBlur={handleBlur}
-            onChange={handleChange}
-          />
-          {errors.name && <span className="field-error" id="name-error">{errors.name}</span>}
-        </label>
-        <label>
-          Organisation
-          <input
-            name="organisation"
-            type="text"
-            autoComplete="organization"
-            required
-            aria-invalid={Boolean(errors.organisation)}
-            aria-describedby={errors.organisation ? "organisation-error" : undefined}
-            onBlur={handleBlur}
-            onChange={handleChange}
-          />
-          {errors.organisation && (
-            <span className="field-error" id="organisation-error">{errors.organisation}</span>
-          )}
-        </label>
-        <label>
-          Phone
-          <input
-            name="phone"
-            type="tel"
-            autoComplete="tel"
-            required
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? "phone-error" : undefined}
-            onBlur={handleBlur}
-            onChange={handleChange}
-          />
-          {errors.phone && <span className="field-error" id="phone-error">{errors.phone}</span>}
-        </label>
-        <label>
-          Service
-          <select
-            name="service"
-            defaultValue={preselectedService ?? ""}
-            required
-            aria-invalid={Boolean(errors.service)}
-            aria-describedby={errors.service ? "service-error" : undefined}
-            onBlur={handleBlur}
-            onChange={handleChange}
+      <fieldset className="enquiry-fields">
+        <legend className="sr-only">Enquiry details</legend>
+        <div className="form-grid">
+          <label>
+            Full name
+            <input
+              name="name"
+              type="text"
+              autoComplete="name"
+              maxLength={fieldMaxLengths.name}
+              required
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "name-error" : undefined}
+              onBlur={handleBlur}
+              onChange={handleChange}
+            />
+            {errors.name && <span className="field-error" id="name-error">{errors.name}</span>}
+          </label>
+          <label>
+            Phone number
+            <input
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              maxLength={fieldMaxLengths.phone}
+              required
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? "phone-error" : undefined}
+              onBlur={handleBlur}
+              onChange={handleChange}
+            />
+            {errors.phone && <span className="field-error" id="phone-error">{errors.phone}</span>}
+          </label>
+          <label>
+            Email address
+            <input
+              name="email"
+              type="email"
+              autoComplete="email"
+              inputMode="email"
+              maxLength={fieldMaxLengths.email}
+              required
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby={errors.email ? "email-error" : undefined}
+              onBlur={handleBlur}
+              onChange={handleChange}
+            />
+            {errors.email && <span className="field-error" id="email-error">{errors.email}</span>}
+          </label>
+          <label>
+            Service interested in
+            <select
+              name="service"
+              defaultValue={preselectedService ?? ""}
+              required
+              aria-invalid={Boolean(errors.service)}
+              aria-describedby={errors.service ? "service-error" : undefined}
+              onBlur={handleBlur}
+              onChange={handleChange}
+            >
+              <option value="" disabled>Select a service</option>
+              {serviceOptions.map((service) => (
+                <option value={service.slug} key={service.slug}>
+                  {service.name}
+                </option>
+              ))}
+            </select>
+            {errors.service && <span className="field-error" id="service-error">{errors.service}</span>}
+          </label>
+          <label className="form-message-field">
+            Enquiry message
+            <textarea
+              name="message"
+              rows={4}
+              maxLength={fieldMaxLengths.message}
+              required
+              aria-invalid={Boolean(errors.message)}
+              aria-describedby={errors.message ? "message-error" : undefined}
+              onBlur={handleBlur}
+              onChange={handleChange}
+            />
+            {errors.message && <span className="field-error" id="message-error">{errors.message}</span>}
+          </label>
+        </div>
+        <div className="enquiry-actions">
+          <button
+            className="button button-primary"
+            type="button"
+            disabled={openingMethod !== null}
+            onClick={(event) => handleAction("whatsapp", event.currentTarget.form)}
           >
-            <option value="" disabled>Select a service</option>
-            {serviceOptions.map((service) => (
-              <option value={service.slug} key={service.slug}>
-                {service.name}
-              </option>
-            ))}
-          </select>
-          {errors.service && <span className="field-error" id="service-error">{errors.service}</span>}
-        </label>
-        <label className="form-message-field">
-          Message
-          <textarea
-            name="message"
-            rows={4}
-            required
-            aria-invalid={Boolean(errors.message)}
-            aria-describedby={errors.message ? "message-error" : undefined}
-            onBlur={handleBlur}
-            onChange={handleChange}
-          />
-          {errors.message && <span className="field-error" id="message-error">{errors.message}</span>}
-        </label>
-      </div>
-      <div className="consent-field">
-        <input
-          id="enquiry-consent"
-          name="consent"
-          type="checkbox"
-          value="yes"
-          required
-          aria-invalid={Boolean(errors.consent)}
-          aria-describedby={errors.consent ? "consent-error" : undefined}
-          onBlur={handleBlur}
-          onChange={handleChange}
-        />
-        <label htmlFor="enquiry-consent">
-          I agree to be contacted about my enquiry and have read the{" "}
-          <Link href="/privacy">privacy notice</Link>.
-        </label>
-      </div>
-      {errors.consent && (
-        <span className="field-error" id="consent-error">{errors.consent}</span>
-      )}
-      <button
-        className="button button-primary"
-        type="submit"
-        disabled={!endpointConfigured || submitting || !hydrated}
-      >
-        {submitting ? "Sending…" : "Send enquiry"}
-      </button>
+            {openingMethod === "whatsapp" ? "Opening WhatsApp…" : "Continue with WhatsApp"}
+          </button>
+          <button
+            className="button button-outline"
+            type="button"
+            disabled={openingMethod !== null}
+            onClick={(event) => handleAction("email", event.currentTarget.form)}
+          >
+            {openingMethod === "email" ? "Opening Email…" : "Continue with Email"}
+          </button>
+        </div>
+        <p className="enquiry-help">
+          Nothing is sent until you press Send in WhatsApp or your email application. Email requires a
+          configured email application. See our <Link href="/privacy">privacy notice</Link>.
+        </p>
       </fieldset>
     </form>
   );

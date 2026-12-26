@@ -2,21 +2,47 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { credentials } from "@/data/credentials";
-import { canonicalMetadata } from "@/lib/seo";
+import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Credentials",
-  description: "Verified credentials for Sunshine Medical Care.",
-  ...canonicalMetadata("/credentials"),
-};
+const hasVerifiedCredentials = credentials.some(
+  (credential) => credential.status === "verified",
+);
+
+export function generateMetadata(): Metadata {
+  if (!hasVerifiedCredentials) {
+    return {
+      title: "Credentials",
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const description = "Verified credentials recorded for Sunshine Medical Care.";
+  return {
+    title: "Credentials",
+    description,
+    ...canonicalMetadata("/credentials", "Credentials", description),
+  };
+}
 
 export default function CredentialsPage() {
-  const verifiedCredentials = credentials.filter((credential) => credential.status === "verified");
+  const verifiedCredentials = credentials.filter(
+    (credential) => credential.status === "verified",
+  );
   if (verifiedCredentials.length === 0) notFound();
 
   return (
     <main>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          ...breadcrumbStructuredData([
+            { name: "Home", path: "/" },
+            { name: "Credentials", path: "/credentials" },
+          ]),
+        }}
+      />
       <section className="page-hero">
         <Container>
           <nav className="breadcrumb" aria-label="Breadcrumb">

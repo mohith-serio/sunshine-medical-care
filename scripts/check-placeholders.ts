@@ -66,7 +66,7 @@ if (requiredPrivacySections.some(
 )) {
   issues.push("PRIVACY policy is missing required website-information sections");
 }
-if (/placeholder|missing|draft|coming soon|legally reviewed/i.test(privacyPolicyText)) {
+if (/\[PLACEHOLDER:|\b(?:missing|coming soon|legally reviewed|draft copy|draft policy)\b/i.test(privacyPolicyText)) {
   issues.push("PRIVACY policy content is missing or contains draft markers");
 }
 if (site.contactForm.enabled) {
@@ -90,7 +90,7 @@ if (site.contactForm.enabled) {
   issues.push("FORM disabled configuration must not include an endpoint or confirmed recipient");
 } else {
   deferredConfigurations.push(
-    "Contact form intentionally disabled; endpoint and recipient configuration are deferred to client handover",
+    "Legacy backend submission remains disabled; browser-only WhatsApp and email enquiry drafts are active",
   );
 }
 

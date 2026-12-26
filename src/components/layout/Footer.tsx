@@ -2,6 +2,7 @@ import { Logo } from "@/components/ui/Logo";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { services } from "@/data/services";
+import { getContactEnquiryHref } from "@/lib/enquiry";
 
 export function Footer() {
   return (
@@ -17,7 +18,7 @@ export function Footer() {
             <Link href="/about">About</Link>
             <Link href="/services">Services</Link>
             <Link href="/industries">Industries</Link>
-            <Link href="/contact">Contact</Link>
+            <Link href={getContactEnquiryHref()}>Contact</Link>
             <Link href="/privacy">Privacy</Link>
           </nav>
         </div>
@@ -40,7 +41,17 @@ export function Footer() {
           <p>{site.contact.address}</p>
         </div>
         <div className="copyright">
-          <span>© 2026 {site.name}</span>
+          <span>
+            © 2026 {site.name}
+            {" · "}
+            <a
+              href="https://www.serio.social/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Developed by Serio Social
+            </a>
+          </span>
           <Link href="/privacy">Privacy</Link>
         </div>
       </div>

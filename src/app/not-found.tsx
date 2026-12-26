@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+
+export const metadata: Metadata = {
+  title: "Page Not Found",
+  description: "The page you requested could not be found.",
+};
 
 export default function NotFound() {
   return (

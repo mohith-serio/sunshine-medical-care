@@ -838,13 +838,6 @@
   transition: text-decoration-thickness 180ms ease;
 }
 
-.whatsappIcon {
-  width: 17px;
-  height: 17px;
-  flex: 0 0 auto;
-  color: #168a4a;
-}
-
 .teaser {
   min-height: 122px;
   border-block: 1px solid #dbe6ef;
@@ -915,21 +908,37 @@
 
 .contactForm {
   min-width: 0;
-}
-
-.contactForm :global(.enquiry-form) {
   border-radius: 16px;
   padding: clamp(20px, 3vw, 32px);
   background: var(--surface);
   box-shadow: 0 12px 32px rgb(10 37 64 / 10%);
+  color: var(--ink);
 }
 
-.contactForm :global(.button) {
+.contactForm :global(.enquiry-form) {
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.contactForm :global(.enquiry-fields) {
+  margin-top: 16px;
+}
+
+.contactForm h3 {
+  color: var(--blue-deep);
+  font-size: 24px;
+}
+
+.contactForm :global(.enquiry-help) {
+  margin-top: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.contactForm :global(.enquiry-actions .button) {
+  margin: 0;
   min-height: 48px;
-}
-
-.contactForm :global(.form-status) {
-  overflow-wrap: break-word;
 }
 
 .home :global(.trust-section) {
@@ -1062,6 +1071,11 @@
 @media (max-width: 900px) {
   .audiencePhotoTile .audienceTileNumber {
     display: none;
+  }
+
+  .contactGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
   }
 }
 
@@ -1286,11 +1300,6 @@
 
   .audienceSeeAll {
     margin-top: 4px;
-  }
-
-  .contactGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
   }
 
   .contact {

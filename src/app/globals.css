@@ -935,46 +935,6 @@ p { margin: 0; text-wrap: pretty; }
 
 .form-message-field { grid-column: 1 / -1; }
 
-.consent-field {
-  display: grid;
-  grid-template-columns: 20px minmax(0, 1fr);
-  align-items: start;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.consent-field input {
-  width: 18px;
-  min-height: 18px;
-  margin: 3px 0 0;
-  border-radius: 4px;
-  padding: 0;
-  accent-color: var(--blue);
-}
-
-.consent-field label {
-  display: block;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.consent-field a { color: var(--blue); }
-
-.consent-field + .field-error {
-  display: block;
-  margin-top: 6px;
-}
-
-.honeypot {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-}
-
 .field-error {
   color: #8a251f;
   font-size: 13px;
@@ -985,16 +945,29 @@ p { margin: 0; text-wrap: pretty; }
   border-color: #a33b32;
 }
 
-.enquiry-fields > .button { margin-top: 12px; }
-.enquiry-fields > .button:disabled { cursor: not-allowed; }
+.enquiry-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
 
-.whatsapp-button { margin-top: 12px; }
+.enquiry-actions .button {
+  width: 100%;
+  margin: 0;
+}
 
-.whatsapp-button svg {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 auto;
-  color: #168a4a;
+.enquiry-actions .button:disabled {
+  cursor: wait;
+}
+
+.enquiry-help {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.enquiry-help a {
+  color: var(--blue);
 }
 
 .contact-enquiry {
@@ -2272,6 +2245,7 @@ p { margin: 0; text-wrap: pretty; }
 
   .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .form-grid { grid-template-columns: 1fr; }
+  .enquiry-actions { grid-template-columns: 1fr; }
   .footer-content { grid-template-columns: 1fr; }
   .footer-services { grid-template-columns: 1fr; }
   .copyright { grid-column: auto; flex-direction: column; }

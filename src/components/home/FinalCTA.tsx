@@ -1,6 +1,6 @@
 import { Container } from "@/components/ui/Container";
-import { EnquiryForm } from "@/components/contact/EnquiryForm";
-import { services } from "@/data/services";
+import { ButtonLink } from "@/components/ui/Button";
+import { getContactEnquiryHref } from "@/lib/enquiry";
 
 export function FinalCTA() {
   return (
@@ -13,10 +13,7 @@ export function FinalCTA() {
             let&apos;s discuss the support that fits your people and sites.
           </p>
         </div>
-        <EnquiryForm
-          compact
-          serviceOptions={services.map(({ slug, name }) => ({ slug, name }))}
-        />
+        <ButtonLink href={getContactEnquiryHref()}>Start an enquiry</ButtonLink>
       </Container>
     </section>
   );

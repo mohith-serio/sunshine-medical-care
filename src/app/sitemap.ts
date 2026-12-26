@@ -1,11 +1,9 @@
 import type { MetadataRoute } from "next";
 import { credentials } from "@/data/credentials";
 import { services } from "@/data/services";
-import { canonicalOrigin } from "@/lib/seo";
+import { canonicalUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const origin = canonicalOrigin();
-
   const paths = [
     "/",
     "/about",
@@ -20,6 +18,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   return paths.map((path) => ({
-    url: new URL(path, origin).toString(),
+    url: canonicalUrl(path),
   }));
 }

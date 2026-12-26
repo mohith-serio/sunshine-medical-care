@@ -3,11 +3,16 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchImage } from "@/components/ui/ArchImage";
 import { Container } from "@/components/ui/Container";
-import { EnquiryForm } from "@/components/contact/EnquiryForm";
-import { WhatsAppButton } from "@/components/contact/WhatsAppButton";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { industries } from "@/data/industries";
 import { getService, services } from "@/data/services";
-import { canonicalMetadata } from "@/lib/seo";
+import { getContactEnquiryHref } from "@/lib/enquiry";
+import {
+  breadcrumbStructuredData,
+  canonicalMetadata,
+  canonicalOrigin,
+  canonicalUrl,
+} from "@/lib/seo";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -24,8 +29,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   return {
     title: service.name,
-    description: service.description,
-    ...canonicalMetadata(`/services/${service.slug}`),
+    description: service.overviewParagraphs[0],
+    ...canonicalMetadata(
+      `/services/${service.slug}`,
+      service.name,
+      service.overviewParagraphs[0],
+    ),
   };
 }
 
@@ -40,9 +49,32 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const relatedServices = service.relatedServiceSlugs
     .map((relatedSlug) => getService(relatedSlug))
     .filter((related): related is typeof services[number] => Boolean(related));
+  const pageUrl = canonicalUrl(`/services/${service.slug}`);
+  const organizationId = new URL("/#organization", canonicalOrigin()).toString();
 
   return (
     <main className="service-detail-page">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "Service",
+              "@id": `${pageUrl}#service`,
+              name: service.name,
+              description: service.overviewParagraphs[0],
+              serviceType: service.name,
+              url: pageUrl,
+              provider: { "@id": organizationId },
+            },
+            breadcrumbStructuredData([
+              { name: "Home", path: "/" },
+              { name: "Services", path: "/services" },
+              { name: service.name, path: `/services/${service.slug}` },
+            ]),
+          ],
+        }}
+      />
       <section className="page-hero service-detail-hero">
         <Container>
           <nav className="breadcrumb" aria-label="Breadcrumb">
@@ -57,7 +89,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 Service information is indicative and subject to confirmation of scope and availability.
               </p>
               <div className="service-detail-actions">
-                <a className="button button-primary" href="#enquiry">Talk to our team</a>
+                <Link className="button button-primary" href={getContactEnquiryHref(service.slug)}>
+                  Talk to our team
+                </Link>
                 <Link className="button button-outline" href="/services">All services</Link>
               </div>
             </div>
@@ -184,19 +218,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </Container>
       </section>
 
-      <section className="final-cta-section" id="enquiry" aria-labelledby="service-enquiry-heading">
+      <section className="final-cta-section" aria-labelledby="service-enquiry-heading">
         <Container className="final-cta-layout">
           <div>
             <h2 id="service-enquiry-heading" data-entrance="heading">Discuss {service.name}</h2>
             <p>Share your requirements with our team.</p>
           </div>
-          <div className="service-enquiry-methods">
-            <EnquiryForm
-              preselectedService={service.slug}
-              serviceOptions={services.map(({ slug, name }) => ({ slug, name }))}
-            />
-            <WhatsAppButton serviceName={service.name} />
-          </div>
+          <Link className="button button-primary" href={getContactEnquiryHref(service.slug)}>
+            Enquire about this service
+          </Link>
         </Container>
       </section>
     </main>

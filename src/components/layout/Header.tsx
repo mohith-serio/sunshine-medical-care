@@ -8,6 +8,7 @@ import { Logo } from "@/components/ui/Logo";
 import { ButtonLink } from "@/components/ui/Button";
 import { primaryNavigation } from "@/data/navigation";
 import { credentials } from "@/data/credentials";
+import { getContactEnquiryHref } from "@/lib/enquiry";
 
 type HeaderProps = {
   services: { slug: string; name: string }[];
@@ -175,7 +176,7 @@ export function Header({ services }: HeaderProps) {
             </Link>
           )}
           <Link
-            href="/contact"
+            href={getContactEnquiryHref()}
             aria-current={pathname === "/contact" ? "page" : undefined}
             onClick={closeNavigation}
           >
@@ -184,14 +185,14 @@ export function Header({ services }: HeaderProps) {
           <div className="mobile-nav-action">
             <ButtonLink
               className="mobile-nav-cta"
-              href="/contact"
+              href={getContactEnquiryHref()}
               onClick={closeNavigation}
             >
               Talk to our team
             </ButtonLink>
           </div>
         </nav>
-        <ButtonLink className="header-cta" href="/contact">
+        <ButtonLink className="header-cta" href={getContactEnquiryHref()}>
           Talk to our team
         </ButtonLink>
       </div>

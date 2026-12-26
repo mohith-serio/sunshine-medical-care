@@ -1,18 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { privacyPolicySections } from "@/data/privacy-policy";
-import { canonicalMetadata } from "@/lib/seo";
+import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
+
+const pageDescription =
+  "Read how the Sunshine Medical Care website handles enquiry details, WhatsApp and email handoffs, cookies, analytics and external services.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "How the Sunshine Medical Care website currently handles information.",
-  ...canonicalMetadata("/privacy"),
+  description: pageDescription,
+  ...canonicalMetadata("/privacy", "Privacy Policy", pageDescription),
 };
 
 export default function PrivacyPage() {
   return (
     <main className="privacy-page">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          ...breadcrumbStructuredData([
+            { name: "Home", path: "/" },
+            { name: "Privacy Policy", path: "/privacy" },
+          ]),
+        }}
+      />
       <section className="page-hero">
         <Container>
           <nav className="breadcrumb" aria-label="Breadcrumb">

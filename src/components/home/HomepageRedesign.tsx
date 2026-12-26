@@ -10,9 +10,8 @@ import {
   Phone,
   School,
 } from "lucide-react";
-import { EnquiryForm } from "@/components/contact/EnquiryForm";
-import { WhatsAppIcon } from "@/components/contact/WhatsAppIcon";
 import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
+import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { TrustSection } from "@/components/home/TrustSection";
 import { ButtonLink } from "@/components/ui/Button";
@@ -21,9 +20,8 @@ import { industries } from "@/data/industries";
 import { team } from "@/data/team";
 import { aboutCopy } from "@/data/about";
 import { processedImageAsset, type ImageAsset } from "@/data/images";
-import { placeholders } from "@/data/placeholders";
 import { site } from "@/data/site";
-import { getWhatsAppHref } from "@/lib/whatsapp";
+import { getContactEnquiryHref } from "@/lib/enquiry";
 import styles from "./HomepageRedesign.module.css";
 
 const heroDirectorImage = processedImageAsset(
@@ -82,7 +80,6 @@ function RelatedServices({ slugs }: { slugs: string[] }) {
 
 export function HomepageRedesign() {
   const founder = team.find((member) => member.slug === "dr-vageesh");
-  const secondaryWhatsAppHref = getWhatsAppHref(placeholders.whatsapp, "your services");
 
   return (
     <main className={styles.home}>
@@ -100,7 +97,7 @@ export function HomepageRedesign() {
                 hospitals, diagnostic centres and institutions.
               </p>
               <div className={styles.heroActions} data-entrance="hero">
-                <ButtonLink href="/contact">Talk to our team</ButtonLink>
+                <ButtonLink href={getContactEnquiryHref()}>Talk to our team</ButtonLink>
                 <ButtonLink href="/services" variant="outline">Explore services</ButtonLink>
               </div>
             </div>
@@ -346,11 +343,11 @@ export function HomepageRedesign() {
                   <Phone />
                 </span>
                 <dd>
-                  <span>{placeholders.phone}</span>
+                  <span>{site.contact.phones[0]}</span>
                   <span className={styles.contactActions}>
                     <a
-                      href={`tel:${placeholders.phone.replace(/[^\d+]/g, "")}`}
-                      aria-label={`Call ${placeholders.phone}`}
+                      href={`tel:${site.contact.phones[0].replace(/[^\d+]/g, "")}`}
+                      aria-label={`Call ${site.contact.phones[0]}`}
                     >
                       Call
                     </a>
@@ -362,25 +359,20 @@ export function HomepageRedesign() {
                   <MessageCircle />
                 </span>
                 <dd>
-                  <span>{placeholders.secondaryPhone}</span>
+                  <span>{site.contact.phones[1]}</span>
                   <span className={styles.contactActions}>
                     <a
-                      href={`tel:${placeholders.secondaryPhone.replace(/[^\d+]/g, "")}`}
-                      aria-label={`Call ${placeholders.secondaryPhone}`}
+                      href={`tel:${site.contact.phones[1].replace(/[^\d+]/g, "")}`}
+                      aria-label={`Call ${site.contact.phones[1]}`}
                     >
                       Call
                     </a>
-                    {secondaryWhatsAppHref && (
-                      <a
-                        href={secondaryWhatsAppHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Chat on WhatsApp with ${placeholders.secondaryPhone} (opens in a new tab)`}
-                      >
-                        <WhatsAppIcon className={styles.whatsappIcon} />
-                        WhatsApp
-                      </a>
-                    )}
+                    <Link
+                      href={getContactEnquiryHref()}
+                      aria-label="Start an enquiry using WhatsApp or email"
+                    >
+                      Enquire
+                    </Link>
                   </span>
                 </dd>
               </div>
@@ -389,20 +381,20 @@ export function HomepageRedesign() {
                   <Mail />
                 </span>
                 <dd>
-                  <a href={`mailto:${placeholders.email}`}>{placeholders.email}</a>
+                  <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
                 </dd>
               </div>
               <div>
                 <span className={styles.contactIcon} aria-hidden="true">
                   <MapPin />
                 </span>
-                <dd>{placeholders.address}</dd>
+                <dd>{site.contact.address}</dd>
               </div>
             </dl>
           </div>
           <div className={styles.contactForm}>
+            <h3>Send an enquiry</h3>
             <EnquiryForm
-              compact
               serviceOptions={services.map(({ slug, name }) => ({ slug, name }))}
             />
           </div>
