@@ -124,6 +124,9 @@ p { margin: 0; text-wrap: pretty; }
 .site-header .brand {
   min-height: 60px;
   gap: 10px;
+  position: relative;
+  z-index: 52;
+  pointer-events: auto;
 }
 
 .brand-mark {
@@ -635,6 +638,32 @@ p { margin: 0; text-wrap: pretty; }
   max-width: 720px;
 }
 
+.services-section-intro .eyebrow {
+  color: var(--orange-text);
+  letter-spacing: 0.16em;
+}
+
+.services-section-intro .section-heading {
+  position: relative;
+  color: var(--blue-deep);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  padding-bottom: 18px;
+}
+
+.services-section-intro .section-heading::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--orange);
+  content: "";
+}
+
 .services-section-intro > p:last-child {
   margin-top: 8px;
   color: var(--muted);
@@ -658,7 +687,7 @@ p { margin: 0; text-wrap: pretty; }
   border-radius: 14px;
   padding: 12px;
   background: var(--surface);
-  transition: box-shadow 200ms ease, transform 200ms ease;
+  transition: box-shadow 320ms ease, transform 320ms ease;
 }
 
 .service-card-media {
@@ -676,7 +705,11 @@ p { margin: 0; text-wrap: pretty; }
 .service-card-image img,
 .industry-card-image img,
 .related-card-image img {
-  transition: transform 200ms ease-out;
+  transition: transform 320ms ease-out;
+}
+
+.service-card > a svg {
+  transition: transform 320ms ease;
 }
 
 .service-card-media figcaption {
@@ -956,6 +989,34 @@ p { margin: 0; text-wrap: pretty; }
   margin: 0;
 }
 
+.button-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 1px solid #25d366;
+  background: #25d366;
+  color: #072b16;
+  font-weight: 800;
+}
+
+.button-whatsapp .whatsapp-icon {
+  width: 21px;
+  height: 21px;
+  flex: 0 0 auto;
+}
+
+.button-whatsapp:focus-visible {
+  outline: 3px solid #0b6fa4;
+  outline-offset: 3px;
+}
+
+.button-whatsapp:disabled {
+  border-color: #d4dde5;
+  background: #d4dde5;
+  color: #64727f;
+}
+
 .enquiry-actions .button:disabled {
   cursor: wait;
 }
@@ -1052,7 +1113,7 @@ p { margin: 0; text-wrap: pretty; }
 
 .footer-content h2 {
   margin-bottom: 16px;
-  color: white;
+  color: #f28a38;
   font-size: 15px;
   font-weight: 600;
 }
@@ -2000,6 +2061,7 @@ p { margin: 0; text-wrap: pretty; }
 
 @media (hover: hover) and (pointer: fine) {
   .button-primary:hover { background: #dc782a; }
+  .button-whatsapp:hover { background: #1ebe5b; border-color: #1ebe5b; }
   .button-secondary:hover { background: var(--blue-deep); }
   .button-outline:hover { background: var(--pale-blue); }
   .menu-button:hover { background: var(--pale-blue); }
@@ -2061,6 +2123,10 @@ p { margin: 0; text-wrap: pretty; }
   .industry-card:has(.chip:hover, .chip:focus-visible) .industry-card-image img,
   .related-card:is(:hover, :focus-visible) .related-card-image img {
     transform: scale(1.03);
+  }
+
+  .service-card:has(> a:hover, > a:focus-visible) > a svg {
+    transform: translateX(4px);
   }
 }
 

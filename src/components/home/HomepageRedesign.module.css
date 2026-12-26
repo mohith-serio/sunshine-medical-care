@@ -271,7 +271,7 @@
   width: 18px;
   height: 18px;
   flex: 0 0 auto;
-  transition: transform 180ms ease;
+  transition: transform 320ms ease;
 }
 
 .services {
@@ -295,11 +295,17 @@
   font-size: clamp(34px, 4vw, 54px);
 }
 
+.sectionHeading > div > p:not(.sectionLabel) {
+  max-width: 62ch;
+  margin-top: 10px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
 .servicesGrid {
   display: grid;
-  grid-auto-flow: row;
-  grid-auto-rows: minmax(218px, auto);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
   gap: 16px;
 }
 
@@ -314,7 +320,7 @@
   background: var(--surface);
   color: inherit;
   text-decoration: none;
-  transition: box-shadow 200ms ease, transform 200ms ease;
+  transition: box-shadow 320ms ease, transform 320ms ease;
 }
 
 .serviceCard:focus-visible {
@@ -330,7 +336,7 @@
 }
 
 .servicePhoto img {
-  transition: transform 200ms ease-out;
+  transition: transform 320ms ease-out;
 }
 
 .serviceCopy {
@@ -378,14 +384,14 @@
 }
 
 .featuredService {
-  grid-column: span 2;
-  grid-row: span 2;
+  grid-column: auto;
+  grid-row: auto;
   background: var(--pale-blue);
 }
 
 .featuredService .serviceCopy {
-  justify-content: center;
-  padding: clamp(24px, 4vw, 44px);
+  justify-content: flex-start;
+  padding: 20px;
 }
 
 .featuredService .serviceNumber {
@@ -393,19 +399,19 @@
 }
 
 .featuredService .serviceCopy h3 {
-  max-width: 16ch;
-  font-size: clamp(28px, 3vw, 42px);
-  line-height: 1.1;
+  max-width: none;
+  font-size: clamp(18px, 1.45vw, 22px);
+  line-height: 1.25;
 }
 
 .featuredService .serviceCopy p {
-  max-width: 44ch;
-  font-size: 16px;
+  max-width: none;
+  font-size: 14px;
 }
 
 .featuredPhotoService {
-  grid-column: span 2;
-  grid-row: span 2;
+  grid-column: auto;
+  grid-row: auto;
   flex-direction: column;
 }
 
@@ -425,11 +431,11 @@
 .featuredPhotoService .serviceCopy {
   min-width: 0;
   flex: 1;
-  padding: 24px 28px;
+  padding: 20px;
 }
 
 .featuredPhotoService .serviceCopy h3 {
-  font-size: clamp(24px, 2.2vw, 32px);
+  font-size: clamp(18px, 1.45vw, 22px);
 }
 
 .audiences {
@@ -461,8 +467,9 @@
 
 .audienceHeadingRow h2 {
   color: var(--blue-deep);
-  font-size: clamp(34px, 3.5vw, 48px);
-  line-height: 1.05;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 600;
+  line-height: 1.1;
   letter-spacing: -0.035em;
 }
 
@@ -747,7 +754,10 @@
 
 .contactCopy h2 {
   color: var(--blue-deep);
-  font-size: clamp(32px, 3.2vw, 44px);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   position: relative;
   width: fit-content;
 }
@@ -1034,13 +1044,9 @@
 
   .featuredService,
   .featuredPhotoService {
-    grid-column: span 2;
+    grid-column: auto;
     grid-row: auto;
-    min-height: 300px;
-  }
-
-  .featuredService {
-    min-height: 300px;
+    min-height: 0;
   }
 
   .audienceBento {
@@ -1068,7 +1074,22 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (min-width: 768px) and (max-width: 900px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .heroCopy {
+    max-width: none;
+  }
+
+  .heroPhoto {
+    width: min(100%, 520px);
+    justify-self: center;
+    mask-image: none;
+  }
+
   .audiencePhotoTile .audienceTileNumber {
     display: none;
   }
@@ -1098,7 +1119,7 @@
 
   .heroGrid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+    gap: 12px;
     min-height: 0;
   }
 
@@ -1123,16 +1144,7 @@
     margin-top: 24px;
   }
 
-  .heroPhoto {
-    position: relative;
-    inset: auto;
-    width: min(100%, 382px);
-    height: auto;
-    aspect-ratio: 128 / 147;
-    align-self: center;
-    justify-self: center;
-    mask-image: none;
-  }
+
 
   .serviceTickerViewport {
     padding-block: 16px;
@@ -1343,6 +1355,74 @@
   .container,
   .hero > .container {
     width: calc(100% - 24px);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 32px 0 0;
+    background: var(--pale-blue);
+    background-image: none;
+  }
+
+  .hero > .container {
+    width: 100%;
+  }
+
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .heroCopy {
+    position: relative;
+    z-index: 2;
+    width: calc(100% - 36px);
+    margin-inline: auto;
+  }
+
+  .heroActions {
+    position: relative;
+    z-index: 2;
+  }
+
+  .heroGrid > .heroPhoto {
+    position: relative;
+    z-index: 1;
+    width: 100vw;
+    max-width: none;
+    height: 460px;
+    margin-top: -40px;
+    margin-right: 0;
+    margin-left: 0;
+    transform: none;
+    left: auto;
+    right: auto;
+    align-self: auto;
+    justify-self: start;
+    aspect-ratio: auto;
+    inset: auto;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    isolation: auto;
+    mask-image: linear-gradient(to bottom, transparent 0%, black 12%);
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 12%);
+  }
+
+  .heroGrid > .heroPhoto img {
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .heroGrid > .heroPhoto::after {
+    display: none;
   }
 }
 
