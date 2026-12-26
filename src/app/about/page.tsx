@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
 import { AboutFieldSection } from "@/components/about/AboutFieldSection";
 import { AboutPhoto } from "@/components/about/AboutPhoto";
@@ -8,17 +9,26 @@ import { LeadershipSection } from "@/components/about/LeadershipSection";
 import { TeamSection } from "@/components/about/TeamSection";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { aboutCopy, aboutImages } from "@/data/about";
-import { canonicalMetadata } from "@/lib/seo";
+import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "About",
   description: aboutCopy.metadataDescription,
-  ...canonicalMetadata("/about"),
+  ...canonicalMetadata("/about", "About", aboutCopy.metadataDescription),
 };
 
 export default function AboutPage() {
   return (
     <main>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          ...breadcrumbStructuredData([
+            { name: "Home", path: "/" },
+            { name: "About", path: "/about" },
+          ]),
+        }}
+      />
       <section className="about-hero" aria-labelledby="about-page-heading">
         <Container className="about-hero-layout">
           <div className="about-hero-copy">

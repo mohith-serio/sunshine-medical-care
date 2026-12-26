@@ -3,20 +3,34 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ArchImage } from "@/components/ui/ArchImage";
 import { Container } from "@/components/ui/Container";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { heroImage } from "@/data/hero-image";
 import { industries } from "@/data/industries";
 import { services } from "@/data/services";
-import { canonicalMetadata } from "@/lib/seo";
+import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
+import { getContactEnquiryHref } from "@/lib/enquiry";
+
+const pageDescription =
+  "Explore workplace healthcare services for organisations, including occupational health centres, workforce checkups, diagnostics, ambulance support, staffing, training and senior care.";
 
 export const metadata: Metadata = {
-  title: "Services",
-  description: "Explore Sunshine Medical Care service areas.",
-  ...canonicalMetadata("/services"),
+  title: "Workplace Healthcare Services",
+  description: pageDescription,
+  ...canonicalMetadata("/services", "Workplace Healthcare Services", pageDescription),
 };
 
 export default function ServicesPage() {
   return (
     <main className="services-overview">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          ...breadcrumbStructuredData([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+        }}
+      />
       <section className="page-hero services-hero" aria-labelledby="services-hero-heading">
         <Container className="services-hero-layout">
           <div className="services-hero-copy">
@@ -30,7 +44,7 @@ export default function ServicesPage() {
               compliance, training and senior care service areas.
             </p>
             <div className="services-hero-actions">
-              <Link className="button button-primary" href="/contact">Talk to our team</Link>
+              <Link className="button button-primary" href={getContactEnquiryHref()}>Talk to our team</Link>
               <Link className="services-text-link" href="#service-list">
                 View service areas <ArrowRight size={18} aria-hidden="true" />
               </Link>
@@ -51,9 +65,9 @@ export default function ServicesPage() {
             <h2 className="section-heading" id="service-list-heading">Support for different workplace health needs</h2>
             <p>Review the service areas and choose what you would like to discuss.</p>
           </div>
-          <div className="services-grid">
+          <div className="services-grid" data-entrance-group>
             {services.map((service) => (
-              <article className="service-card" key={service.slug}>
+              <article className="service-card" data-entrance="card" key={service.slug}>
                 {service.overviewImage.src &&
                   service.overviewImage.width &&
                   service.overviewImage.height && (
@@ -84,9 +98,14 @@ export default function ServicesPage() {
             <h2 className="section-heading" id="services-audiences-heading">Service areas for organisations and institutions</h2>
             <p>Explore the sectors connected to the services above.</p>
           </div>
-          <div className="service-audience-grid">
+          <div className="service-audience-grid" data-entrance-group>
             {industries.map((industry) => (
-              <Link className="service-audience-card" href={`/industries#${industry.slug}`} key={industry.slug}>
+              <Link
+                className="service-audience-card"
+                data-entrance="card"
+                href={`/industries#${industry.slug}`}
+                key={industry.slug}
+              >
                 <h3>{industry.name}</h3>
                 <p>{industry.description}</p>
                 <span>Explore industry <ArrowRight size={16} aria-hidden="true" /></span>
@@ -125,10 +144,10 @@ export default function ServicesPage() {
       <section className="final-cta-section services-final-cta" aria-labelledby="services-cta-heading">
         <Container className="final-cta-layout">
           <div>
-            <h2 id="services-cta-heading">Start a conversation about your organisation</h2>
+            <h2 id="services-cta-heading" data-entrance="heading">Start a conversation about your organisation</h2>
             <p>Share the service area you would like to discuss with our team.</p>
           </div>
-          <Link className="button button-primary" href="/contact">Talk to our team</Link>
+          <Link className="button button-primary" href={getContactEnquiryHref()}>Talk to our team</Link>
         </Container>
       </section>
     </main>

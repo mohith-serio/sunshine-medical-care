@@ -8,14 +8,14 @@ export const privacyPolicySections = [
   {
     title: "Contacting Sunshine Medical Care",
     paragraphs: [
-      "The website provides phone, email and WhatsApp contact links. If you choose to use one, you decide what information to share. Sunshine Medical Care may use the information you send directly to respond to your communication.",
+      "The website provides phone contact details and an enquiry form. The form can open a prefilled WhatsApp draft for +91 9606621233 or an email draft addressed to sunshine1caremark@gmail.com. You choose whether to send the draft and what information to share.",
       "Phone, email and WhatsApp communications are handled through the device or service you choose. This website does not control those services or describe their separate privacy practices.",
     ],
   },
   {
     title: "Online enquiry form",
     paragraphs: [
-      "An enquiry form is displayed on the website, but its fields and submit button are disabled. The website does not send form entries to Sunshine Medical Care or to a submission service. Do not enter information expecting it to reach the company through this form.",
+      "The contact form validates details in the browser and does not submit them to this website or store them. Choosing WhatsApp or Email opens a prefilled draft addressed to the contacts listed above. The visitor must press Send in that external service for the enquiry to be sent.",
     ],
   },
   {
@@ -27,13 +27,13 @@ export const privacyPolicySections = [
   {
     title: "External links",
     paragraphs: [
-      "The contact page links to WhatsApp and Google Maps. Opening an external link takes you to a service outside this website; its provider's own privacy information applies. This website does not control those services.",
+      "The contact form can open WhatsApp or the visitor's configured email application with a prefilled draft. Google Maps is also linked from the contact page. These services are outside this website; their own privacy information applies. This website does not control them.",
     ],
   },
   {
     title: "Retention and security",
     paragraphs: [
-      "Because the online enquiry form is disabled, the website does not store form submissions. The website code does not define retention periods or document security practices for information shared through phone, email or WhatsApp. This policy makes no claims about those separate processes.",
+      "The website does not store form entries or confirm whether a visitor sends an enquiry. Information sent through phone, email or WhatsApp is handled by the service the visitor chooses; this website does not define retention periods or document those services' security practices.",
     ],
   },
   {

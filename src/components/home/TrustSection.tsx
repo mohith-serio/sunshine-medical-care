@@ -19,7 +19,7 @@ export function TrustSection() {
   return (
     <section className={styles.trustSection} aria-labelledby="trust-heading">
       <Container>
-        <h2 className={styles.heading} id="trust-heading">
+        <h2 className={styles.heading} id="trust-heading" data-entrance="heading">
           Credentials and client feedback
         </h2>
         <div className={styles.grid}>
@@ -48,9 +48,9 @@ export function TrustSection() {
             </div>
           )}
           {visibleTestimonials.length > 0 && (
-            <div className={styles.testimonials}>
+            <div className={styles.testimonials} data-entrance-group>
               {visibleTestimonials[0] && (
-                <article className={styles.featuredTestimonial}>
+                <article className={styles.featuredTestimonial} data-entrance="card">
                   <span className={styles.quoteMark} aria-hidden="true">“</span>
                   <blockquote>{visibleTestimonials[0].quote}</blockquote>
                   <footer>
@@ -62,7 +62,11 @@ export function TrustSection() {
               {visibleTestimonials.length > 1 && (
                 <div className={styles.smallTestimonials}>
                   {visibleTestimonials.slice(1).map((testimonial) => (
-                    <article className={styles.smallTestimonial} key={testimonial.name}>
+                    <article
+                      className={styles.smallTestimonial}
+                      data-entrance="card"
+                      key={testimonial.name}
+                    >
                       <span className={styles.smallQuoteMark} aria-hidden="true">“</span>
                       <blockquote>{testimonial.quote}</blockquote>
                       <footer>

@@ -13,12 +13,14 @@ import {
   testimonials,
 } from "../src/data/trust";
 import {
-  getWhatsAppContactHref,
-  getWhatsAppHref,
-  whatsappContactMessage,
-} from "../src/lib/whatsapp";
+  enquiryEmailRecipient,
+  formatEnquiryMessage,
+  getContactEnquiryHref,
+  getEmailEnquiryHref,
+  getWhatsAppEnquiryHref,
+} from "../src/lib/enquiry";
 import { isFormEndpointConfigured } from "../src/lib/submit-enquiry";
-import { canonicalMetadata, canonicalOrigin } from "../src/lib/seo";
+import { canonicalMetadata, canonicalOrigin, canonicalUrl } from "../src/lib/seo";
 import robots from "../src/app/robots";
 import sitemap from "../src/app/sitemap";
 
@@ -44,24 +46,42 @@ assert(footerMarkup.includes(placeholders.email), "Footer does not render the ap
 assert(footerMarkup.includes(placeholders.address), "Footer does not render the approved address");
 assert(footerMarkup.includes(`href="tel:${placeholders.phone.replace(/[^\d+]/g, "")}"`), "Footer primary phone link differs from the source");
 assert(footerMarkup.includes(`href="tel:${placeholders.secondaryPhone.replace(/[^\d+]/g, "")}"`), "Footer secondary phone link differs from the source");
-assert(footerMarkup.includes(`href="mailto:${placeholders.email}"`), "Footer email link differs from the source");
+assert(
+  footerMarkup.includes(`href="mailto:${placeholders.email}"`),
+  "Footer email must be clickable with the approved address",
+);
 assert(!footerMarkup.includes("WhatsApp"), "Footer must not include WhatsApp actions");
 
-const whatsappHref = getWhatsAppHref(placeholders.whatsapp, "your services");
+const enquiryDetails = {
+  name: "A&B + C",
+  phone: "+91 96066 21233",
+  email: "customer+care@example.com",
+  service: "Health Checkups",
+  message: "Please call after 3pm & ask about tests.\nI can visit on Friday.",
+};
+const whatsappHref = getWhatsAppEnquiryHref(placeholders.whatsapp, enquiryDetails);
 assert(whatsappHref?.startsWith("https://wa.me/919606621233?text="), "WhatsApp URL must use the confirmed WhatsApp number");
-assert(whatsappHref, "The confirmed WhatsApp link must be generated");
+assert(whatsappHref, "The confirmed WhatsApp enquiry link must be generated");
+assert(
+  new URL(whatsappHref).searchParams.get("text") === formatEnquiryMessage(enquiryDetails),
+  "WhatsApp message must contain all enquiry fields and preserve special characters and line breaks",
+);
 const phoneCallOnlyDigits = placeholders.phone.replace(/\D/g, "");
 assert(
   !whatsappHref.startsWith(`https://wa.me/${phoneCallOnlyDigits}?`),
   "The phone-only number must not be used for WhatsApp",
 );
-const contactHref = getWhatsAppContactHref(placeholders.whatsapp);
-assert(contactHref?.startsWith("https://wa.me/919606621233?text="), "Enquiry WhatsApp URL is incorrect");
-assert(contactHref, "The enquiry WhatsApp link must be generated");
 assert(
-  decodeURIComponent(contactHref.split("?text=")[1]) === whatsappContactMessage,
-  "Contact WhatsApp message differs from the approved message",
+  enquiryEmailRecipient === "sunshine1caremark@gmail.com",
+  "The enquiry email recipient differs from the approved address",
 );
+const emailHref = getEmailEnquiryHref(enquiryDetails);
+assert(emailHref.startsWith("mailto:sunshine1caremark@gmail.com?"), "Email enquiry must address the approved recipient");
+const emailUrl = new URL(emailHref);
+assert(emailUrl.searchParams.get("subject") === "Website Enquiry — Sunshine Medical Care", "Email subject differs from the approved subject");
+assert(emailUrl.searchParams.get("body") === formatEnquiryMessage(enquiryDetails), "Email body must contain all enquiry fields and preserve special characters and line breaks");
+assert(getContactEnquiryHref() === "/contact#enquiry", "Generic enquiry links must lead to the unified form");
+assert(getContactEnquiryHref("health checkups & tests") === "/contact?service=health%20checkups%20%26%20tests#enquiry", "Service enquiry links must encode and preserve their service context");
 
 assert(hospitalTieUps.length === 5, "Exactly five hospital tie-ups are required");
 assert(hospitalTieUps.every((item) => item.visible && item.permissionConfirmed), "Hospital visibility or permission fields are incorrect");
@@ -70,14 +90,22 @@ assert(testimonials.every((item) => item.visible && item.showName && item.consen
 assert(site.showHospitalTieUps === true, "Hospital tie-up section switch must default to true");
 assert(site.showTestimonials === true, "Testimonials section switch must default to true");
 assert(site.showDigitalTeaser === true, "Digital teaser section switch must default to true");
-assert(site.contactForm.enabled === false, "Contact form must remain disabled until client configuration");
+assert(site.contactForm.enabled === false, "The legacy backend form must remain disabled");
 assert(site.contactForm.endpoint === "", "Contact form endpoint must remain unset before handover");
 assert(site.contactForm.recipientConfirmed === false, "Contact form recipient must remain unconfirmed before handover");
 assert(
   canonicalOrigin().toString() === "https://www.sunshinemedcare.co/",
   "Canonical origin differs from the approved production domain",
 );
-const privacyMetadata = canonicalMetadata("/privacy");
+assert(
+  canonicalUrl("/") === "https://www.sunshinemedcare.co",
+  "Homepage canonical URL must use the normalized production root",
+);
+const privacyMetadata = canonicalMetadata(
+  "/privacy",
+  "Privacy Policy",
+  "Privacy policy information.",
+);
 assert(
   privacyMetadata.alternates?.canonical === "https://www.sunshinemedcare.co/privacy",
   "Privacy canonical URL differs from the approved production domain",
@@ -86,9 +114,29 @@ assert(
   privacyMetadata.openGraph?.url === "https://www.sunshinemedcare.co/privacy",
   "Privacy Open Graph URL differs from its canonical URL",
 );
+assert(
+  Array.isArray(privacyMetadata.openGraph?.images)
+    ? privacyMetadata.openGraph.images.length > 0
+    : Boolean(privacyMetadata.openGraph?.images),
+  "Open Graph metadata must include a share image",
+);
+const twitterMetadata = privacyMetadata.twitter;
+assert(
+  Boolean(
+    twitterMetadata &&
+      typeof twitterMetadata === "object" &&
+      "card" in twitterMetadata &&
+      twitterMetadata.card === "summary_large_image",
+  ),
+  "Twitter metadata must use a large image card",
+);
 const sitemapEntries = sitemap();
 assert(
-  sitemapEntries.every((entry) => entry.url.startsWith("https://www.sunshinemedcare.co/")),
+  sitemapEntries.every(
+    (entry) =>
+      entry.url === canonicalOrigin().origin ||
+      entry.url.startsWith(`${canonicalOrigin().origin}/`),
+  ),
   "Sitemap contains a URL outside the approved production domain",
 );
 assert(
@@ -96,47 +144,58 @@ assert(
   "Privacy policy is missing from the sitemap",
 );
 assert(
-  JSON.stringify(robots()).includes("https://www.sunshinemedcare.co/sitemap.xml"),
+  sitemapEntries.some((entry) => entry.url === canonicalUrl("/")),
+  "Sitemap homepage URL must match its canonical URL",
+);
+assert(
+  sitemapEntries.every((entry) => !/[?#]/.test(entry.url)),
+  "Sitemap must not include query strings or fragments",
+);
+assert(
+  !sitemapEntries.some((entry) => entry.url.endsWith("/credentials")),
+  "Credentials page must stay out of the sitemap while it has no verified records",
+);
+const robotsConfig = robots();
+assert(
+  robotsConfig.sitemap === "https://www.sunshinemedcare.co/sitemap.xml",
   "Robots configuration does not reference the production sitemap",
 );
 assert(
+  JSON.stringify(robotsConfig.rules).includes("OAI-SearchBot") &&
+    JSON.stringify(robotsConfig.rules).includes("GPTBot"),
+  "Robots must distinguish OpenAI search and training crawlers",
+);
+assert(
   !isFormEndpointConfigured("https://forms.example/endpoint", false, true),
-  "A disabled contact form must never be treated as configured",
+  "A disabled legacy backend form must never be treated as configured",
 );
 assert(
   !isFormEndpointConfigured("https://forms.example/endpoint", true, false),
-  "A contact form without client-confirmed recipient configuration must stay unavailable",
+  "A legacy backend form without client-confirmed recipient configuration must stay unavailable",
 );
 assert(
   isFormEndpointConfigured("https://forms.example/endpoint", true, true),
-  "An enabled contact form requires a valid HTTPS endpoint and client-confirmed recipient",
+  "A legacy backend form requires a valid HTTPS endpoint and client-confirmed recipient",
 );
 const enquiryFormMarkup = renderToStaticMarkup(
-  createElement(EnquiryForm, { serviceOptions: [] }),
+  createElement(EnquiryForm, {
+    preselectedService: "health-checkups",
+    serviceOptions: [{ slug: "health-checkups", name: "Health Checkups" }],
+  }),
 );
 assert(
-  !enquiryFormMarkup.includes("accepted your submission"),
-  "Contact form must not claim acceptance before a submission",
+  enquiryFormMarkup.includes("Continue with WhatsApp") &&
+    enquiryFormMarkup.includes("Continue with Email"),
+  "The unified form must provide WhatsApp and Email actions",
 );
 assert(
-  enquiryFormMarkup.includes('class="enquiry-fields" disabled=""'),
-  "Contact form fields must remain disabled until configured",
-);
-const whatsappOptionSource = readFileSync(
-  "src/components/contact/WhatsAppEnquiryOption.tsx",
-  "utf8",
-);
-assert(
-  whatsappOptionSource.includes("Prefer WhatsApp?") &&
-    whatsappOptionSource.includes("Have a quick enquiry? Contact our team directly through WhatsApp.") &&
-    whatsappOptionSource.includes("Enquire on WhatsApp") &&
-    whatsappOptionSource.includes("getWhatsAppContactHref(placeholders.whatsapp)"),
-  "WhatsApp enquiry option copy is incorrect",
-);
-assert(
-  whatsappOptionSource.includes('target="_blank"') &&
-    whatsappOptionSource.includes('rel="noopener noreferrer"'),
-  "WhatsApp enquiry must open securely in a new tab",
+  enquiryFormMarkup.includes('name="name"') &&
+    enquiryFormMarkup.includes('name="phone"') &&
+    enquiryFormMarkup.includes('name="email"') &&
+    enquiryFormMarkup.includes('name="service"') &&
+    enquiryFormMarkup.includes('name="message"') &&
+    !enquiryFormMarkup.includes('name="name" type="text" required="" disabled=""'),
+  "The unified form must render its required fields enabled",
 );
 assert(
   renderToStaticMarkup(createElement(ArchImage, { image: null })) === "",
@@ -154,10 +213,10 @@ assert(site.teaser.approvalStatus === "approved", "Teaser must be marked approve
 
 const homepageSource = readFileSync("src/components/home/HomepageRedesign.tsx", "utf8");
 const trustSource = readFileSync("src/components/home/TrustSection.tsx", "utf8");
-assert(homepageSource.includes("placeholders.phone"), "Homepage phone 1 must come from placeholders");
-assert(homepageSource.includes("placeholders.secondaryPhone"), "Homepage phone 2 must come from placeholders");
-assert(homepageSource.includes("placeholders.email"), "Homepage email must come from placeholders");
-assert(homepageSource.includes("placeholders.address"), "Homepage address must come from placeholders");
+assert(homepageSource.includes("site.contact.phones[0]"), "Homepage phone 1 must use central site contact data");
+assert(homepageSource.includes("site.contact.phones[1]"), "Homepage phone 2 must use central site contact data");
+assert(homepageSource.includes("site.contact.email"), "Homepage email must use central site contact data");
+assert(homepageSource.includes("site.contact.address"), "Homepage address must use central site contact data");
 assert(trustSource.includes("getVisibleTestimonials"), "Trust must render testimonials from central data");
 assert(trustSource.includes("getVisibleHospitalTieUps"), "Trust must render hospitals from central data");
 

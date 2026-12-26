@@ -2,6 +2,7 @@ import { ArchImage } from "@/components/ui/ArchImage";
 import { ButtonLink } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { heroImage } from "@/data/hero-image";
+import { getContactEnquiryHref } from "@/lib/enquiry";
 
 export function Hero() {
   return (
@@ -17,7 +18,7 @@ export function Hero() {
             hospitals, diagnostic centres and institutions.
           </p>
           <div className="hero-actions">
-            <ButtonLink href="/contact">Talk to our team</ButtonLink>
+            <ButtonLink href={getContactEnquiryHref()}>Talk to our team</ButtonLink>
             <ButtonLink href="/services" variant="outline">Explore our services</ButtonLink>
           </div>
         </div>

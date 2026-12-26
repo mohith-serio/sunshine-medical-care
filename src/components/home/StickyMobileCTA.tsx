@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getContactEnquiryHref } from "@/lib/enquiry";
 
 export function StickyMobileCTA() {
   const [visible, setVisible] = useState(false);
@@ -20,7 +21,7 @@ export function StickyMobileCTA() {
   return (
     <a
       className={visible ? "sticky-mobile-cta is-visible" : "sticky-mobile-cta"}
-      href="/contact"
+      href={getContactEnquiryHref()}
     >
       Talk to our team
     </a>
