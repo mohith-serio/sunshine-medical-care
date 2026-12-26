@@ -11,7 +11,7 @@ import "./globals.css";
 
 const origin = canonicalOrigin();
 const headerServices = services.map(({ slug, name }) => ({ slug, name }));
-const homeTitle = "Corporate and Industrial Healthcare";
+const homeTitle = "Corporate & Industrial Healthcare";
 const homeDescription =
   "Based in Bangalore, Sunshine Medical Care supports workplaces, organisations, hospitals and institutions with occupational health centres, workforce checkups, diagnostics, ambulance support and training.";
 const organizationId = new URL("/#organization", origin).toString();
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   metadataBase: origin,
   ...canonicalMetadata("/", homeTitle, homeDescription),
   title: {
-    default: `${homeTitle} | Sunshine Medical Care`,
-    template: "%s | Sunshine Medical Care",
+    default: `${site.name} | ${homeTitle}`,
+    template: `${site.name} | %s`,
   },
   description: homeDescription,
   robots: {
