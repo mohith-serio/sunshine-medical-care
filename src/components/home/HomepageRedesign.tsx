@@ -166,7 +166,11 @@ export function HomepageRedesign() {
       <section className={styles.services} aria-labelledby="services-heading">
         <div className={styles.container}>
           <div className={styles.sectionHeading}>
-            <h2 id="services-heading" data-entrance="heading">Our services</h2>
+            <div>
+              <p className={styles.sectionLabel}>What We Do</p>
+              <h2 id="services-heading" data-entrance="heading">Our Services</h2>
+              <p>Comprehensive healthcare solutions designed around your organisation&apos;s needs.</p>
+            </div>
           </div>
           <div className={styles.servicesGrid} data-entrance-group>
             {services.map((service) => {

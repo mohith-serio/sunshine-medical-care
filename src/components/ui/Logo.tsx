@@ -1,10 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { MouseEventHandler } from "react";
 import { site } from "@/data/site";
 
-export function Logo({ footer = false }: { footer?: boolean }) {
+export function Logo({
+  footer = false,
+  onNavigate,
+}: {
+  footer?: boolean;
+  onNavigate?: MouseEventHandler<HTMLAnchorElement>;
+}) {
   return (
-    <Link className="brand" href="/" aria-label={`${site.name} home`}>
+    <Link
+      className="brand"
+      href="/"
+      aria-label={`Go to ${site.name} homepage`}
+      onClick={onNavigate}
+    >
       <Image
         className="brand-mark"
         src="/images/sunshine-medical-care-logo.webp"

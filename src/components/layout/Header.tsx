@@ -85,7 +85,23 @@ export function Header({ services }: HeaderProps) {
   return (
     <header ref={headerRef} className="site-header">
       <div className="container header-content">
-        <Logo />
+        <Logo
+          onNavigate={(event) => {
+            closeNavigation();
+            if (pathname === "/") {
+              event.preventDefault();
+              const root = document.documentElement;
+              const previousScrollBehavior = root.style.scrollBehavior;
+              root.style.scrollBehavior = "auto";
+              document.documentElement.scrollTop = 0;
+              document.body.scrollTop = 0;
+              window.scrollTo(0, 0);
+              window.setTimeout(() => {
+                root.style.scrollBehavior = previousScrollBehavior;
+              }, 50);
+            }
+          }}
+        />
         <button
           ref={menuButtonRef}
           className="menu-button"
@@ -160,7 +176,21 @@ export function Header({ services }: HeaderProps) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                onClick={closeNavigation}
+                onClick={(event) => {
+                  closeNavigation();
+                  if (item.href === "/" && pathname === "/") {
+                    event.preventDefault();
+                    const root = document.documentElement;
+                    const previousScrollBehavior = root.style.scrollBehavior;
+                    root.style.scrollBehavior = "auto";
+                    document.documentElement.scrollTop = 0;
+                    document.body.scrollTop = 0;
+                    window.scrollTo(0, 0);
+                    window.setTimeout(() => {
+                      root.style.scrollBehavior = previousScrollBehavior;
+                    }, 50);
+                  }
+                }}
               >
                 {item.label}
               </Link>
