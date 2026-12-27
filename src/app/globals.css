@@ -1029,6 +1029,9 @@ p { margin: 0; text-wrap: pretty; }
 
 .enquiry-help a {
   color: var(--blue);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .contact-enquiry {
@@ -1207,7 +1210,7 @@ p { margin: 0; text-wrap: pretty; }
   min-width: 0;
   margin: 0;
   color: var(--muted);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .contact-phone-list {
@@ -1253,6 +1256,7 @@ p { margin: 0; text-wrap: pretty; }
 
 .phone-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   align-items: center;
   font-size: 16px;
@@ -1262,6 +1266,7 @@ p { margin: 0; text-wrap: pretty; }
 .phone-actions .phone-action {
   min-width: 44px;
   min-height: 44px;
+  flex: 0 0 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1269,9 +1274,10 @@ p { margin: 0; text-wrap: pretty; }
   border: 1px solid var(--blue);
   border-radius: 999px;
   padding: 8px 12px;
-  color: #b8500a;
+  color: var(--orange-text);
   font-size: 16px;
   font-weight: 700;
+  white-space: nowrap;
   text-decoration: none;
 }
 
@@ -1287,7 +1293,7 @@ p { margin: 0; text-wrap: pretty; }
 
 .contact-email {
   font-size: 16px;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   word-break: normal;
 }
 
@@ -1890,10 +1896,18 @@ p { margin: 0; text-wrap: pretty; }
   gap: 48px;
 }
 
-.contact-grid {
+.contact-layout {
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 48px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 6vw, 80px);
+  }
 }
 
 .placeholder-list {
@@ -2343,7 +2357,6 @@ p { margin: 0; text-wrap: pretty; }
 
   .intro-layout,
   .two-column,
-  .contact-grid,
   .service-detail-layout {
     grid-template-columns: 1fr;
   }
@@ -2437,11 +2450,6 @@ p { margin: 0; text-wrap: pretty; }
     width: calc(100% - 40px);
   }
 
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
   .page-hero .container {
     width: calc(100% - 40px);
   }
@@ -2455,8 +2463,7 @@ p { margin: 0; text-wrap: pretty; }
   }
 
   .contact-details,
-  .contact-enquiry,
-  .contact-grid {
+  .contact-enquiry {
     min-width: 0;
   }
 

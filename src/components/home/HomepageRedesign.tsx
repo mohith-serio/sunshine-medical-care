@@ -334,7 +334,7 @@ export function HomepageRedesign() {
       )}
 
       <section id="contact" className={styles.contact} aria-labelledby="contact-heading">
-        <div className={`${styles.container} ${styles.contactGrid}`}>
+        <div className={`${styles.container} contact-layout`}>
           <div className={styles.contactCopy}>
             <p className={styles.sectionLabel}>Contact</p>
             <h2 id="contact-heading" data-entrance="heading">Start a conversation about your organisation’s needs</h2>
