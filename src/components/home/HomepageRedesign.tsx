@@ -5,13 +5,14 @@ import {
   Building2,
   Mail,
   MapPin,
-  MessageCircle,
   Microscope,
   Phone,
   School,
 } from "lucide-react";
 import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
+import { MapLink } from "@/components/contact/MapLink";
+import { PhoneActions } from "@/components/contact/PhoneActions";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { TrustSection } from "@/components/home/TrustSection";
 import { ButtonLink } from "@/components/ui/Button";
@@ -332,7 +333,7 @@ export function HomepageRedesign() {
         </section>
       )}
 
-      <section className={styles.contact} aria-labelledby="contact-heading">
+      <section id="contact" className={styles.contact} aria-labelledby="contact-heading">
         <div className={`${styles.container} ${styles.contactGrid}`}>
           <div className={styles.contactCopy}>
             <p className={styles.sectionLabel}>Contact</p>
@@ -342,57 +343,36 @@ export function HomepageRedesign() {
               like to discuss.
             </p>
             <dl className={styles.contactDetails}>
-              <div>
-                <span className={styles.contactIcon} aria-hidden="true">
-                  <Phone />
-                </span>
-                <dd>
-                  <span>{site.contact.phones[0]}</span>
-                  <span className={styles.contactActions}>
-                    <a
-                      href={`tel:${site.contact.phones[0].replace(/[^\d+]/g, "")}`}
-                      aria-label={`Call ${site.contact.phones[0]}`}
-                    >
-                      Call
-                    </a>
+              {site.contact.phoneActions.map(({ phone, whatsappNumber }) => (
+                <div key={phone}>
+                  <span className={styles.contactIcon} aria-hidden="true">
+                    <Phone />
                   </span>
-                </dd>
-              </div>
-              <div>
-                <span className={styles.contactIcon} aria-hidden="true">
-                  <MessageCircle />
-                </span>
-                <dd>
-                  <span>{site.contact.phones[1]}</span>
-                  <span className={styles.contactActions}>
-                    <a
-                      href={`tel:${site.contact.phones[1].replace(/[^\d+]/g, "")}`}
-                      aria-label={`Call ${site.contact.phones[1]}`}
-                    >
-                      Call
-                    </a>
-                    <Link
-                      href={getContactEnquiryHref()}
-                      aria-label="Start an enquiry using WhatsApp or email"
-                    >
-                      Enquire
-                    </Link>
-                  </span>
-                </dd>
-              </div>
+                  <dd>
+                    <span className={styles.phoneNumber}>{phone}</span>
+                    <PhoneActions phone={phone} whatsappNumber={whatsappNumber} />
+                  </dd>
+                </div>
+              ))}
               <div>
                 <span className={styles.contactIcon} aria-hidden="true">
                   <Mail />
                 </span>
                 <dd>
-                  <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+                  <a className={styles.emailLink} href={`mailto:${site.contact.email}`}>
+                    {site.contact.email.slice(0, site.contact.email.indexOf("@"))}
+                    <wbr />@{site.contact.email.slice(site.contact.email.indexOf("@") + 1)}
+                  </a>
                 </dd>
               </div>
               <div>
                 <span className={styles.contactIcon} aria-hidden="true">
                   <MapPin />
                 </span>
-                <dd>{site.contact.address}</dd>
+                <dd className={styles.addressText}>
+                  {site.contact.address}
+                  <MapLink />
+                </dd>
               </div>
             </dl>
           </div>

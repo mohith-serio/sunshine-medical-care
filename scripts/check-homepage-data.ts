@@ -34,8 +34,14 @@ assert(placeholders.email === "sunshine1caremark@gmail.com", "Business email dif
 assert(placeholders.address === "103/1, Vijayashree Layout, Mylasandra, Bangalore-560059, Karnataka", "Address differs from the approved value");
 assert(placeholders.whatsapp === "919606621233", "WhatsApp number differs from the approved value");
 assert(
-  placeholders.whatsappNumbers.join(",") === "919606621233",
-  "Only the confirmed WhatsApp number must be configured",
+  site.contact.phoneActions[0].phone === placeholders.phone &&
+    site.contact.phoneActions[0].whatsappNumber === undefined,
+  "Primary phone must be call-only",
+);
+assert(
+  site.contact.phoneActions[1].phone === placeholders.secondaryPhone &&
+    site.contact.phoneActions[1].whatsappNumber === placeholders.whatsapp,
+  "WhatsApp must be associated only with the secondary phone",
 );
 assert(site.contact.whatsapp === placeholders.whatsapp, "Contact WhatsApp number must use central data");
 
@@ -213,8 +219,7 @@ assert(site.teaser.approvalStatus === "approved", "Teaser must be marked approve
 
 const homepageSource = readFileSync("src/components/home/HomepageRedesign.tsx", "utf8");
 const trustSource = readFileSync("src/components/home/TrustSection.tsx", "utf8");
-assert(homepageSource.includes("site.contact.phones[0]"), "Homepage phone 1 must use central site contact data");
-assert(homepageSource.includes("site.contact.phones[1]"), "Homepage phone 2 must use central site contact data");
+assert(homepageSource.includes("site.contact.phoneActions.map"), "Homepage phones must use central associated phone actions");
 assert(homepageSource.includes("site.contact.email"), "Homepage email must use central site contact data");
 assert(homepageSource.includes("site.contact.address"), "Homepage address must use central site contact data");
 assert(trustSource.includes("getVisibleTestimonials"), "Trust must render testimonials from central data");

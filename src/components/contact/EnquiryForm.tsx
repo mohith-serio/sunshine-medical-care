@@ -342,8 +342,8 @@ export function EnquiryForm({
           </button>
         </div>
         <p className="enquiry-help">
-          Nothing is sent until you press Send in WhatsApp or your email application. Email requires a
-          configured email application. See our <Link href="/privacy">privacy notice</Link>.
+          Your message opens in WhatsApp or your email app. Nothing is sent until you press Send there.{" "}
+          See our <Link href="/privacy">privacy notice</Link>.
         </p>
       </fieldset>
     </form>

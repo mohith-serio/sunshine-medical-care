@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
+import { MapLink } from "@/components/contact/MapLink";
+import { PhoneActions } from "@/components/contact/PhoneActions";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { services } from "@/data/services";
-import { isRealValue, site } from "@/data/site";
+import { site } from "@/data/site";
 import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
 
 type ContactPageProps = {
@@ -38,9 +41,6 @@ async function ServiceAwareEnquiryForm({ searchParams }: ContactPageProps) {
 }
 
 export default function ContactPage({ searchParams }: ContactPageProps) {
-  const mapHref = isRealValue(site.contact.mapQuery)
-    ? `https://maps.google.com/?q=${encodeURIComponent(site.contact.mapQuery)}`
-    : null;
   const serviceOptions = services.map(({ slug, name }) => ({ slug, name }));
 
   return (
@@ -68,25 +68,39 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
           <div className="contact-details">
             <h2 className="section-heading">Contact details</h2>
             <dl className="contact-list">
-              <div>
-                <dt>Phone</dt>
-                <dd className="contact-phone-list">
-                  {site.contact.phones.map((phone) => isRealValue(phone) ? (
-                    <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} key={phone}>{phone}</a>
-                  ) : (
-                    <span key={phone}>{phone}</span>
-                  ))}
-                </dd>
+              {site.contact.phoneActions.map(({ phone, whatsappNumber }) => (
+                <div className="contact-detail-row" key={phone}>
+                  <span className="contact-detail-icon" aria-hidden="true"><Phone /></span>
+                  <div className="contact-detail-content">
+                    <dt>Phone</dt>
+                    <dd className="contact-phone-list">
+                      <span className="contact-phone-number">{phone}</span>
+                      <PhoneActions phone={phone} whatsappNumber={whatsappNumber} />
+                    </dd>
+                  </div>
+                </div>
+              ))}
+              <div className="contact-detail-row">
+                <span className="contact-detail-icon" aria-hidden="true"><Mail /></span>
+                <div className="contact-detail-content">
+                  <dt>Email</dt>
+                  <dd>
+                    <a className="contact-email" href={`mailto:${site.contact.email}`}>
+                      {site.contact.email.slice(0, site.contact.email.indexOf("@"))}
+                      <wbr />@{site.contact.email.slice(site.contact.email.indexOf("@") + 1)}
+                    </a>
+                  </dd>
+                </div>
               </div>
-              <div>
-                <dt>Email</dt>
-                <dd>{site.contact.email}</dd>
-              </div>
-              <div>
-                <dt>Address</dt>
-                <dd>{mapHref
-                  ? <><span>{site.contact.address}</span> <a href={mapHref} target="_blank" rel="noopener noreferrer">View map</a></>
-                  : site.contact.address}</dd>
+              <div className="contact-detail-row">
+                <span className="contact-detail-icon" aria-hidden="true"><MapPin /></span>
+                <div className="contact-detail-content">
+                  <dt>Address</dt>
+                  <dd className="contact-address">
+                    {site.contact.address}
+                    <MapLink />
+                  </dd>
+                </div>
               </div>
               <div><dt>Office hours</dt><dd>{site.contact.officeHours}</dd></div>
               <div><dt>Legal name</dt><dd>{site.legalName}</dd></div>

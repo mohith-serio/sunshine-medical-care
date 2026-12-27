@@ -10,9 +10,15 @@ export const site = {
   contact: {
     phones: [placeholders.phone, placeholders.secondaryPhone],
     whatsapp: placeholders.whatsapp,
+    phoneActions: [
+      { phone: placeholders.phone, whatsappNumber: undefined },
+      { phone: placeholders.secondaryPhone, whatsappNumber: placeholders.whatsapp },
+    ],
     email: placeholders.email,
     address: placeholders.address,
     mapQuery: placeholders.mapQuery,
+    mapUrl: placeholders.mapUrl,
+    mapConfirmed: placeholders.mapConfirmed,
     officeHours: placeholders.officeHours,
   },
   legalName: placeholders.legalName,

@@ -6,7 +6,7 @@ import { getContactEnquiryHref } from "@/lib/enquiry";
 
 export function Footer() {
   return (
-    <footer className="site-footer">
+    <footer id="footer" className="site-footer">
       <div className="container footer-content">
         <div className="footer-brand">
           <Logo footer />

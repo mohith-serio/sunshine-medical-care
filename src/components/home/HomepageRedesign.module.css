@@ -818,8 +818,34 @@
   margin: 0;
   color: var(--blue-deep);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+.phoneNumber {
+  white-space: nowrap;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.emailLink {
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.addressText {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 600;
+  display: block !important;
+}
+
+.addressText :global(.map-link) {
+  display: flex;
+  width: fit-content;
+  margin-top: 4px;
 }
 
 .contactDetails dd > a {
@@ -1094,9 +1120,47 @@
     display: none;
   }
 
+  .contact > .container {
+    width: calc(100% - 40px);
+  }
+
   .contactGrid {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
+  }
+
+  .contactCopy {
+    max-width: none;
+  }
+
+  .contactCopy h2 {
+    width: auto;
+    font-size: clamp(28px, 7vw, 36px);
+    letter-spacing: normal;
+    word-spacing: normal;
+  }
+
+  .contactForm {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .contactForm :global(.enquiry-fields),
+  .contactForm :global(.form-grid),
+  .contactForm :global(.enquiry-actions) {
+    grid-template-columns: 1fr;
+  }
+
+  .contactForm :global(.enquiry-form label) {
+    gap: 8px;
+  }
+
+  .contactForm :global(.enquiry-form input),
+  .contactForm :global(.enquiry-form select),
+  .contactForm :global(.enquiry-form textarea) {
+    min-height: 48px;
+    font-size: 16px;
+    font-weight: 400;
   }
 }
 
@@ -1319,7 +1383,7 @@
   }
 
   .contactCopy h2 {
-    font-size: clamp(32px, 8vw, 44px);
+    font-size: clamp(28px, 7vw, 36px);
   }
 
   .home :global(.trust-grid) {
