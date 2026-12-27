@@ -10,7 +10,10 @@ export const site = {
   contact: {
     phones: [placeholders.phone, placeholders.secondaryPhone],
     whatsapp: placeholders.whatsapp,
-    whatsappNumbers: placeholders.whatsappNumbers,
+    phoneActions: [
+      { phone: placeholders.phone, whatsappNumber: undefined },
+      { phone: placeholders.secondaryPhone, whatsappNumber: placeholders.whatsapp },
+    ],
     email: placeholders.email,
     address: placeholders.address,
     mapQuery: placeholders.mapQuery,

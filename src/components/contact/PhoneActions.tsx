@@ -24,7 +24,7 @@ const genericWhatsAppMessage =
 
 type PhoneActionsProps = {
   phone: string;
-  whatsappNumber: string;
+  whatsappNumber?: string;
 };
 
 export function PhoneActions({ phone, whatsappNumber }: PhoneActionsProps) {

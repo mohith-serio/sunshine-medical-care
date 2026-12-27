@@ -68,14 +68,14 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
           <div className="contact-details">
             <h2 className="section-heading">Contact details</h2>
             <dl className="contact-list">
-              {site.contact.phones.map((phone, index) => (
+              {site.contact.phoneActions.map(({ phone, whatsappNumber }) => (
                 <div className="contact-detail-row" key={phone}>
                   <span className="contact-detail-icon" aria-hidden="true"><Phone /></span>
                   <div className="contact-detail-content">
                     <dt>Phone</dt>
                     <dd className="contact-phone-list">
                       <span className="contact-phone-number">{phone}</span>
-                      <PhoneActions phone={phone} whatsappNumber={site.contact.whatsappNumbers[index]} />
+                      <PhoneActions phone={phone} whatsappNumber={whatsappNumber} />
                     </dd>
                   </div>
                 </div>

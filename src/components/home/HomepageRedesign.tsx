@@ -339,24 +339,17 @@ export function HomepageRedesign() {
               like to discuss.
             </p>
             <dl className={styles.contactDetails}>
-              <div>
-                <span className={styles.contactIcon} aria-hidden="true">
-                  <Phone />
-                </span>
-                <dd>
-                  <span className={styles.phoneNumber}>{site.contact.phones[0]}</span>
-                  <PhoneActions phone={site.contact.phones[0]} whatsappNumber={site.contact.whatsappNumbers[0]} />
-                </dd>
-              </div>
-              <div>
-                <span className={styles.contactIcon} aria-hidden="true">
-                  <Phone />
-                </span>
-                <dd>
-                  <span className={styles.phoneNumber}>{site.contact.phones[1]}</span>
-                  <PhoneActions phone={site.contact.phones[1]} whatsappNumber={site.contact.whatsappNumbers[1]} />
-                </dd>
-              </div>
+              {site.contact.phoneActions.map(({ phone, whatsappNumber }) => (
+                <div key={phone}>
+                  <span className={styles.contactIcon} aria-hidden="true">
+                    <Phone />
+                  </span>
+                  <dd>
+                    <span className={styles.phoneNumber}>{phone}</span>
+                    <PhoneActions phone={phone} whatsappNumber={whatsappNumber} />
+                  </dd>
+                </div>
+              ))}
               <div>
                 <span className={styles.contactIcon} aria-hidden="true">
                   <Mail />
