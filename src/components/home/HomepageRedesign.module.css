@@ -808,19 +808,19 @@
   margin: 0;
   color: var(--blue-deep);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 .phoneNumber {
   white-space: nowrap;
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .emailLink {
   font-size: 16px;
-  font-weight: 400;
+  font-weight: 600;
   overflow-wrap: normal;
   word-break: normal;
 }
@@ -828,7 +828,7 @@
 .addressText {
   font-size: 16px;
   line-height: 1.5;
-  font-weight: 400;
+  font-weight: 600;
   display: block !important;
 }
 

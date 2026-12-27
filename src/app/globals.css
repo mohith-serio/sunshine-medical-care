@@ -1187,7 +1187,7 @@ p { margin: 0; text-wrap: pretty; }
   white-space: nowrap;
   color: var(--blue-deep);
   font-size: 18px;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .phone-actions {
@@ -1198,13 +1198,30 @@ p { margin: 0; text-wrap: pretty; }
   font-weight: 800;
 }
 
-.phone-actions a {
+.phone-actions .phone-action {
+  min-width: 44px;
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--blue);
+  border-radius: 999px;
+  padding: 8px 12px;
   color: #b8500a;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.phone-actions .phone-action svg {
+  width: 16px;
+  height: 16px;
+}
+
+.phone-actions .phone-action:focus-visible {
+  outline: 3px solid #e56b24;
+  outline-offset: 3px;
 }
 
 .contact-email {
@@ -1217,8 +1234,16 @@ p { margin: 0; text-wrap: pretty; }
   display: block;
   font-size: 16px;
   line-height: 1.5;
-  font-weight: 400;
+  font-weight: 600;
 }
+
+.contact-list dd,
+.contact-detail-content dd,
+.contact-detail-content dt {
+  font-weight: 600;
+}
+
+
 
 .contact-address .map-link {
   display: flex;

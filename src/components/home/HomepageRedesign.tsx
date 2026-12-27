@@ -5,7 +5,6 @@ import {
   Building2,
   Mail,
   MapPin,
-  MessageCircle,
   Microscope,
   Phone,
   School,
@@ -351,7 +350,7 @@ export function HomepageRedesign() {
               </div>
               <div>
                 <span className={styles.contactIcon} aria-hidden="true">
-                  <MessageCircle />
+                  <Phone />
                 </span>
                 <dd>
                   <span className={styles.phoneNumber}>{site.contact.phones[1]}</span>
