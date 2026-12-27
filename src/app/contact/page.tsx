@@ -64,7 +64,7 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
         </Container>
       </section>
       <section className="section contact-page-section">
-        <Container className="contact-grid">
+        <Container className="contact-grid contact-layout">
           <div className="contact-details">
             <h2 className="section-heading">Contact details</h2>
             <dl className="contact-list">

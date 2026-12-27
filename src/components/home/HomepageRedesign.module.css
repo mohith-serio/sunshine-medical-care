@@ -730,19 +730,12 @@
   color: var(--blue-deep);
 }
 
-.contactGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  align-items: center;
-  gap: clamp(32px, 6vw, 80px);
-}
-
 .contactCopy {
   max-width: 520px;
 }
 
 .contactCopy .sectionLabel {
-  color: #b8500a;
+  color: var(--orange-text);
 }
 
 .contactCopy h2 {
@@ -762,7 +755,7 @@
   background: #e56b24;
 }
 
-.contactCopy > p:last-child {
+.contactCopy > p:not(.sectionLabel) {
   max-width: 48ch;
   margin-top: 20px;
   color: var(--muted);
@@ -809,7 +802,7 @@
   color: var(--blue-deep);
   font-size: 16px;
   font-weight: 600;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
 .phoneNumber {
@@ -821,7 +814,7 @@
 .emailLink {
   font-size: 16px;
   font-weight: 600;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   word-break: normal;
 }
 
@@ -858,7 +851,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: #b8500a;
+  color: var(--orange-text);
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: text-decoration-thickness 180ms ease;
@@ -919,7 +912,7 @@
   min-height: 44px;
   align-items: center;
   gap: 6px;
-  color: #b8500a;
+  color: var(--orange-text);
   font-weight: 800;
   text-decoration-line: underline;
   text-decoration-color: transparent;
@@ -1101,11 +1094,6 @@
 
   .contact > .container {
     width: calc(100% - 40px);
-  }
-
-  .contactGrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
   }
 
   .contactCopy {
