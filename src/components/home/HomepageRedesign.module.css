@@ -35,7 +35,7 @@
 
 .heroMedia img,
 .heroImage {
-  object-fit: cover;
+  object-fit: contain;
   object-position: 62% 50%;
 }
 
@@ -1454,23 +1454,37 @@
   }
 }
 
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .heroHeading {
+    font-size: clamp(32px, 3.2vw, 40px);
+  }
+}
+
+@media (min-width: 1600px) {
+  .heroHeading {
+    font-size: clamp(56px, 3.1vw, 60px);
+  }
+}
+
 @media (max-width: 767px) {
   .hero {
     display: flex;
     flex-direction: column;
     min-height: 0;
     padding: 0;
-    background: #edf5fb;
+    background: linear-gradient(180deg, #edf6fc 0%, #ffffff 58%, #edf5fb 100%);
   }
 
   .heroMedia {
     order: 2;
     position: relative;
     inset: auto;
+    width: 100%;
     height: auto;
     aspect-ratio: 4 / 5;
-    margin-top: -28px;
-    mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 0.72) 34px, #000 64px);
+    margin-top: -72px;
+    background: #edf5fb;
+    mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 0.2) 36px, #000 92px);
   }
 
   .heroMedia img,
@@ -1478,6 +1492,7 @@
     position: relative;
     inset: auto;
     height: 100%;
+    object-fit: cover;
     object-position: 62% 50%;
   }
 
@@ -1488,9 +1503,10 @@
   .heroInner {
     order: 1;
     display: block;
+    width: 100% !important;
     min-height: 0;
-    padding-block: 38px 56px;
-    background: linear-gradient(135deg, #edf6fc 0%, #ffffff 100%);
+    padding: 38px 24px 96px;
+    background: linear-gradient(180deg, #edf6fc 0%, #edf6fc 72%, rgb(237 246 252 / 0.92) 88%, rgb(255 255 255 / 0) 100%);
   }
 
   .heroCopy {

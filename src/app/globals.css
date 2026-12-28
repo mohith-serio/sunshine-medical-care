@@ -242,8 +242,8 @@ p { margin: 0; text-wrap: pretty; }
   bottom: 20px;
   z-index: 60;
   display: grid;
-  width: 60px;
-  height: 60px;
+  width: 54px;
+  height: 54px;
   place-items: center;
   border: 3px solid #fff;
   border-radius: 999px;
@@ -254,14 +254,14 @@ p { margin: 0; text-wrap: pretty; }
 
 .floating-whatsapp svg {
   display: block;
-  width: 30px;
-  height: 34px;
+  width: 27px;
+  height: 31px;
 }
 
 .floating-whatsapp::before {
   position: absolute;
-  inset: -5px;
-  border: 2px solid rgb(37 211 102 / 0.42);
+  inset: -3px;
+  border: 1px solid rgb(37 211 102 / 0.32);
   border-radius: inherit;
   content: "";
   animation: whatsapp-pulse 4s ease-out infinite;
@@ -2570,8 +2570,8 @@ p { margin: 0; text-wrap: pretty; }
   }
 
   .mobile-action-bar-whatsapp svg {
-    width: 28px;
-    height: 32px;
+    width: 26px;
+    height: 30px;
     color: #fff;
   }
 }
