@@ -51,6 +51,7 @@ export function Footer() {
             >
               Developed by Serio Social
             </a>
+            {" · "}Some images are illustrative.
           </span>
           <Link href="/privacy">Privacy</Link>
         </div>

@@ -8,6 +8,7 @@ import {
   Microscope,
   Phone,
   School,
+  Users,
 } from "lucide-react";
 import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
@@ -109,15 +110,19 @@ export function HomepageRedesign() {
         <div className={styles.heroScrim} aria-hidden="true" />
         <div className={`${styles.container} ${styles.heroInner}`}>
           <div className={styles.heroCopy} data-entrance-group>
-            <h1 id="hero-heading" data-entrance="hero">
-              Corporate and industrial healthcare
+            <h1 id="hero-heading" className={styles.heroHeading}>
+              <span className={styles.heroHeadingLine}>Corporate and industrial</span>{" "}
+              <span className={styles.heroHeadingLine}>healthcare</span>
             </h1>
             <p className={styles.heroDescription} data-entrance="hero">
               Healthcare services for manufacturers, corporate organisations,
               hospitals, diagnostic centres and institutions.
             </p>
             <div className={styles.heroActions} data-entrance="hero">
-              <ButtonLink href={getContactEnquiryHref()}>Talk to our team</ButtonLink>
+              <ButtonLink href={getContactEnquiryHref()}>
+                <Users aria-hidden="true" size={18} />
+                Talk to our team
+              </ButtonLink>
               <ButtonLink href="#services" variant="outline">Explore services</ButtonLink>
             </div>
           </div>

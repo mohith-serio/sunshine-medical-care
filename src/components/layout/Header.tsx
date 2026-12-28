@@ -203,6 +203,7 @@ export function Header({ services }: HeaderProps) {
               href={getContactEnquiryHref()}
               onClick={closeNavigation}
             >
+              <Users aria-hidden="true" size={18} />
               Talk to our team
             </ButtonLink>
           </div>

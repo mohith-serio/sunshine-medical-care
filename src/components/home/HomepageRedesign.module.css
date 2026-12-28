@@ -56,7 +56,7 @@
 
 .heroCopy {
   width: 46%;
-  max-width: 680px;
+  max-width: 720px;
   padding-bottom: clamp(50px, 7vw, 90px);
 }
 
@@ -68,14 +68,31 @@
   line-height: 1.4;
 }
 
-.heroCopy h1 {
-  max-width: 12ch;
+.heroHeading {
+  max-width: 12em;
   color: var(--blue-deep);
-  font-size: clamp(38px, 5vw, 88px);
+  font-size: clamp(48px, 3.6vw, 68px);
   font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 0.98;
-  text-wrap: balance;
+  letter-spacing: -0.022em;
+  line-height: 1.02;
+}
+
+.heroHeadingLine {
+  display: block;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: hero-heading-reveal 560ms cubic-bezier(0.2, 0.75, 0.25, 1) forwards;
+}
+
+.heroHeadingLine:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+@keyframes hero-heading-reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .heroDescription {
@@ -1180,8 +1197,8 @@
     padding-block: 0;
   }
 
-  .heroCopy h1 {
-    max-width: 14ch;
+  .heroHeading {
+    max-width: 12em;
     font-size: clamp(40px, 10vw, 56px);
   }
 
@@ -1396,7 +1413,7 @@
     width: calc(100% - 36px);
   }
 
-  .heroCopy h1 {
+  .heroHeading {
     font-size: clamp(38px, 10.2vw, 42px);
   }
 
@@ -1427,7 +1444,7 @@
     width: 58%;
   }
 
-  .heroCopy h1 {
+  .heroHeading {
     font-size: clamp(38px, 6vw, 58px);
   }
 
@@ -1452,6 +1469,8 @@
     inset: auto;
     height: auto;
     aspect-ratio: 4 / 5;
+    margin-top: -28px;
+    mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 0.72) 34px, #000 64px);
   }
 
   .heroMedia img,
@@ -1470,7 +1489,7 @@
     order: 1;
     display: block;
     min-height: 0;
-    padding-block: 38px 32px;
+    padding-block: 38px 56px;
     background: linear-gradient(135deg, #edf6fc 0%, #ffffff 100%);
   }
 
@@ -1480,8 +1499,8 @@
     padding: 0;
   }
 
-  .heroCopy h1 {
-    max-width: 12ch;
+  .heroHeading {
+    max-width: 12em;
     font-size: clamp(38px, 10vw, 52px);
   }
 
@@ -1505,7 +1524,24 @@
   }
 }
 
+@media (max-width: 479px) {
+  .heroActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .heroActions :global(.button) {
+    width: 100%;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .heroHeadingLine {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
   .serviceTickerViewport {
     overflow-x: auto;
     scrollbar-width: none;
