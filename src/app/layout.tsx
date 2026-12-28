@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { EntranceObserver } from "@/components/ui/EntranceObserver";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { canonicalOrigin, canonicalMetadata, canonicalUrl } from "@/lib/seo";
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header services={headerServices} />
         <EntranceObserver>{children}</EntranceObserver>
         <Footer />
+        <FloatingWhatsApp />
       </body>
     </html>
   );

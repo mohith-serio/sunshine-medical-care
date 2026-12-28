@@ -36,6 +36,7 @@ type ImageJob = {
 };
 
 const sourceDirectory = join("assets", "source");
+const heroSourceDirectory = join(sourceDirectory, "hero");
 const aboutSourceDirectory = join(sourceDirectory, "about");
 const industrySourceDirectory = join(sourceDirectory, "industries");
 const serviceSourceDirectory = join(sourceDirectory, "services");
@@ -131,6 +132,21 @@ const serviceJobs: ImageJob[] = serviceVisuals.flatMap(({ slug, ...visual }) => 
 ]);
 
 const jobs: ImageJob[] = [
+  {
+    source: join(heroSourceDirectory, "hero-photograph.png"),
+    output: join("public", "images", "hero-consultation-desktop.webp"),
+    width: 1200,
+    height: 675,
+    focal: { x: 0.5, y: 0.5 },
+  },
+  {
+    source: join(heroSourceDirectory, "hero-photograph.png"),
+    output: join("public", "images", "hero-consultation-mobile.webp"),
+    width: 540,
+    height: 675,
+    focal: { x: 0.5, y: 0.5 },
+    sourceRegion: { left: 660, top: 0, width: 540, height: 675 },
+  },
   {
     source: join(aboutSourceDirectory, "Health talk.jpg"),
     output: join("public", "images", "hero-home.webp"),

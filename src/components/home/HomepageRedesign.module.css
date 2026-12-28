@@ -14,29 +14,50 @@
 
 .hero {
   position: relative;
+  min-height: clamp(560px, calc(100svh - var(--site-header-height)), 780px);
+  overflow: hidden;
   padding-block: 0;
-  background-color: var(--pale-blue);
-  background-image:
-    radial-gradient(circle, rgb(31 93 150 / 0.075) 1px, transparent 1.5px),
-    linear-gradient(106deg, #edf6fb 0%, #f2f8fc 68%, #f9f1e7 100%);
-  background-position: 0 0, center;
-  background-size: 24px 24px, cover;
+  background: #edf5fb;
 }
 
-.heroGrid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+.heroMedia,
+.heroMedia img,
+.heroImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heroMedia {
+  z-index: 0;
+}
+
+.heroMedia img,
+.heroImage {
+  object-fit: cover;
+  object-position: 62% 50%;
+}
+
+.heroScrim {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.96) 0%, rgb(255 255 255 / 0.88) 31%, rgb(255 255 255 / 0.18) 58%, transparent 72%);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: inherit;
   align-items: center;
-  gap: clamp(28px, 4vw, 64px);
-  min-height: clamp(480px, 48vw, 690px);
 }
 
 .heroCopy {
-  align-self: center;
-  position: relative;
-  z-index: 2;
+  width: 46%;
   max-width: 680px;
-  padding-block: 48px;
+  padding-bottom: clamp(50px, 7vw, 90px);
 }
 
 .sectionLabel {
@@ -48,33 +69,21 @@
 }
 
 .heroCopy h1 {
-  max-width: 15ch;
+  max-width: 12ch;
   color: var(--blue-deep);
-  font-size: clamp(44px, 4.6vw, 76px);
+  font-size: clamp(38px, 5vw, 88px);
   font-weight: 800;
   letter-spacing: -0.05em;
-  line-height: 1.12;
-}
-
-.heroAccent {
-  color: #0b78a5;
-  background-image: linear-gradient(
-    to top,
-    rgb(242 138 56 / 0.44) 0 0.18em,
-    transparent 0.18em
-  );
-  background-position: left bottom;
-  background-repeat: no-repeat;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  line-height: 0.98;
+  text-wrap: balance;
 }
 
 .heroDescription {
-  max-width: 52ch;
+  max-width: 62ch;
   margin-top: 22px;
   color: var(--muted);
-  font-size: clamp(17px, 1.25vw, 20px);
-  line-height: 1.55;
+  font-size: clamp(18px, 1.35vw, 24px);
+  line-height: 1.45;
 }
 
 .heroActions {
@@ -88,6 +97,17 @@
   min-height: 52px;
   border-radius: 999px;
   padding-inline: 24px;
+}
+
+.heroWave {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(56px, 8vw, 120px);
+  pointer-events: none;
 }
 
 .photo {
@@ -1395,6 +1415,93 @@
   .container,
   .hero > .container {
     width: calc(100% - 24px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .heroScrim {
+    background: linear-gradient(90deg, rgb(255 255 255 / 0.98) 0%, rgb(255 255 255 / 0.94) 44%, rgb(255 255 255 / 0.32) 68%, transparent 82%);
+  }
+
+  .heroCopy {
+    width: 58%;
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(38px, 6vw, 58px);
+  }
+
+  .heroMedia img,
+  .heroImage {
+    object-position: 68% 50%;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0;
+    background: #edf5fb;
+  }
+
+  .heroMedia {
+    order: 2;
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .heroMedia img,
+  .heroImage {
+    position: relative;
+    inset: auto;
+    height: 100%;
+    object-position: 62% 50%;
+  }
+
+  .heroScrim {
+    display: none;
+  }
+
+  .heroInner {
+    order: 1;
+    display: block;
+    min-height: 0;
+    padding-block: 38px 32px;
+    background: linear-gradient(135deg, #edf6fc 0%, #ffffff 100%);
+  }
+
+  .heroCopy {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+  }
+
+  .heroCopy h1 {
+    max-width: 12ch;
+    font-size: clamp(38px, 10vw, 52px);
+  }
+
+  .heroDescription {
+    margin-top: 16px;
+    font-size: 17px;
+  }
+
+  .heroActions {
+    margin-top: 22px;
+  }
+
+  .heroWave {
+    height: clamp(56px, 14vw, 90px);
+  }
+}
+
+@media (min-width: 600px) and (max-width: 767px) {
+  .heroMedia {
+    aspect-ratio: 3 / 2;
   }
 }
 
