@@ -35,8 +35,8 @@
 
 .heroMedia img,
 .heroImage {
-  object-fit: contain;
-  object-position: 62% 50%;
+  object-fit: cover;
+  object-position: 58% 50%;
 }
 
 .heroScrim {
@@ -1482,9 +1482,20 @@
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 5;
-    margin-top: -72px;
+    margin-top: 0;
     background: #edf5fb;
-    mask-image: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 0.2) 36px, #000 92px);
+  }
+
+  .heroMedia::before {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 56px;
+    background: linear-gradient(to bottom, rgb(255 255 255 / 0.96), rgb(255 255 255 / 0));
+    content: "";
+    pointer-events: none;
   }
 
   .heroMedia img,
@@ -1505,8 +1516,8 @@
     display: block;
     width: 100% !important;
     min-height: 0;
-    padding: 38px 24px 96px;
-    background: linear-gradient(180deg, #edf6fc 0%, #edf6fc 72%, rgb(237 246 252 / 0.92) 88%, rgb(255 255 255 / 0) 100%);
+    padding: 38px 24px 28px;
+    background: linear-gradient(180deg, #edf6fc 0%, #ffffff 100%);
   }
 
   .heroCopy {
