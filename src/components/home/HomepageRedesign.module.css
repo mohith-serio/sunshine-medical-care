@@ -334,8 +334,10 @@
 }
 
 .audiencePhotoTile {
+  --photo-space: 0px;
   min-height: 340px;
   padding: 18px 24px 20px;
+  background: rgb(8 37 90);
 }
 
 .audiencePhotoTile[data-industry="manufacturing-and-industries"] {
@@ -343,14 +345,20 @@
 }
 
 .audiencePhotoTile[data-industry="corporate-organisations"] {
+  --photo-space: calc(36% - 50px);
   grid-column: span 4;
 }
 
 .audiencePhotoTile[data-industry="hospitals"],
 .audiencePhotoTile[data-industry="diagnostic-centres"],
 .audiencePhotoTile[data-industry="institutions"] {
+  --photo-space: calc(36% - 50px);
   min-height: 240px;
   grid-column: span 4;
+}
+
+.audiencePhotoTile[data-industry="institutions"] {
+  --photo-space: calc(40% - 50px);
 }
 
 .audienceBrandTile {
@@ -369,14 +377,25 @@
   color: var(--blue-deep);
 }
 
+/* Sits at the top of the tile at full width and fades into the navy behind the text. */
 .audienceImage {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: 100%;
   object-fit: cover;
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
   transition: transform 200ms ease-out;
 }
+
+/* Photo positions keep faces and buildings clear of the tile text. */
+[data-industry="manufacturing-and-industries"] > .audienceImage { object-position: 56% 60%; }
+[data-industry="corporate-organisations"] > .audienceImage { object-position: 50% 16%; }
+[data-industry="hospitals"] > .audienceImage { object-position: 75% 12%; }
+[data-industry="diagnostic-centres"] > .audienceImage { object-position: 45% 20%; }
+[data-industry="institutions"] > .audienceImage { object-position: 50% 10%; }
 
 .audiencePhotoGradient {
   position: absolute;
@@ -417,16 +436,21 @@
   z-index: 3;
 }
 
+/* Keeps the text below the faces and buildings, however long it gets. */
+.audiencePhotoCopy {
+  margin-top: var(--photo-space);
+}
+
 /* Follows the text block, so its full height stays readable on bright photos. */
 .audiencePhotoCopy::before {
   position: absolute;
   z-index: -1;
-  inset: -72px -24px -20px;
+  inset: -48px -24px -20px;
   background: linear-gradient(
     to bottom,
     transparent 0,
-    rgba(8, 37, 90, 0.32) 32px,
-    rgba(8, 37, 90, 0.62) 68px,
+    rgba(8, 37, 90, 0.32) 22px,
+    rgba(8, 37, 90, 0.62) 46px,
     rgba(8, 37, 90, 0.7) 100%
   );
   content: "";
@@ -849,6 +873,14 @@
     grid-column: span 12;
   }
 
+  .audiencePhotoTile[data-industry="corporate-organisations"] {
+    --photo-space: 200px;
+  }
+
+  .audiencePhotoTile[data-industry="manufacturing-and-industries"] {
+    --photo-space: 155px;
+  }
+
   .audiencePhotoTile[data-industry="hospitals"],
   .audiencePhotoTile[data-industry="diagnostic-centres"] {
     min-height: 240px;
@@ -856,6 +888,7 @@
   }
 
   .audiencePhotoTile[data-industry="institutions"] {
+    --photo-space: 100px;
     min-height: 240px;
     grid-column: span 12;
   }
@@ -999,8 +1032,13 @@
   .audiencePhotoTile[data-industry="hospitals"],
   .audiencePhotoTile[data-industry="diagnostic-centres"],
   .audiencePhotoTile[data-industry="institutions"] {
+    --photo-space: calc(36% - 50px);
     min-height: 320px;
     grid-column: 1;
+  }
+
+  .audiencePhotoTile[data-industry="institutions"] {
+    --photo-space: calc(40% - 50px);
   }
 
   .audienceBrandTile {

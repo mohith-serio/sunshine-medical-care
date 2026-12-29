@@ -171,7 +171,7 @@ export function HomepageRedesign() {
               <span className={styles.heroHeadingLine}>healthcare</span>
             </h1>
             <p className={styles.heroDescription} data-entrance="hero">
-              Healthcare services for manufacturers, corporate organisations,
+              Healthcare services for manufacturers, corporate companies,
               hospitals, diagnostic centres and institutions.
             </p>
             <div className={styles.heroActions} data-entrance="hero">
@@ -270,12 +270,6 @@ export function HomepageRedesign() {
                         : industry.slug === "diagnostic-centres"
                           ? "04"
                           : "05";
-                const imageSize =
-                  industry.slug === "manufacturing-and-industries"
-                    ? { width: 1280, height: 640 }
-                    : industry.slug === "corporate-organisations"
-                      ? { width: 740, height: 416 }
-                      : { width: 800, height: 450 };
                 const Watermark =
                   industry.slug === "hospitals"
                     ? Building2
@@ -300,30 +294,19 @@ export function HomepageRedesign() {
                         className={styles.audienceImage}
                         src={imageSrc}
                         alt={industry.image?.alt ?? ""}
-                        width={imageSize.width}
-                        height={imageSize.height}
+                        width={industry.image?.width ?? undefined}
+                        height={industry.image?.height ?? undefined}
                         sizes={
                           industry.slug === "hospitals" ||
-                          industry.slug === "diagnostic-centres" ||
-                          industry.slug === "institutions"
-                            ? "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) 48vw, (max-width: 1440px) 32vw, 420px"
-                            : industry.slug === "manufacturing-and-industries"
-                              ? "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) calc(100vw - 48px), (max-width: 1440px) 66vw, 900px"
-                              : "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) calc(100vw - 48px), (max-width: 1440px) 34vw, 520px"
+                          industry.slug === "diagnostic-centres"
+                            ? "(max-width: 760px) 480px, (max-width: 1100px) 48vw, 520px"
+                            : industry.slug === "institutions"
+                              ? "(max-width: 760px) 480px, (max-width: 1100px) calc(100vw - 48px), 520px"
+                              : industry.slug === "manufacturing-and-industries"
+                                ? "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) calc(100vw - 48px), (max-width: 1440px) 66vw, 900px"
+                                : "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) calc(100vw - 48px), (max-width: 1440px) 34vw, 520px"
                         }
                         loading="lazy"
-                        style={{
-                          objectPosition:
-                            industry.slug === "manufacturing-and-industries"
-                              ? "56% 28%"
-                              : industry.slug === "corporate-organisations"
-                                ? "78% 58%"
-                                : industry.slug === "hospitals"
-                                  ? "42% 55%"
-                                  : industry.slug === "diagnostic-centres"
-                                    ? "34% 50%"
-                                    : "50% 50%",
-                        }}
                       />
                     ) : (
                       <Watermark className={styles.audienceWatermark} aria-hidden="true" />

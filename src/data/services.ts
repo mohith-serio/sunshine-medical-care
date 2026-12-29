@@ -1,5 +1,5 @@
 import type { IndustrySlug } from "./industries";
-import { imageAsset, processedImageAsset, type ImageAsset } from "./images";
+import { processedImageAsset, type ImageAsset } from "./images";
 
 export type DraftStatus =
   | "approved"
@@ -56,32 +56,165 @@ export type Service = {
   relatedServiceSlugs: [string, string, string];
 };
 
+type ServiceSlug =
+  | "ohc-management-services"
+  | "health-checkups"
+  | "diagnostic-services"
+  | "ambulance-subscription"
+  | "healthcare-compliance-solutions"
+  | "hospital-diagnostic-centre-manpower-solutions"
+  | "insurance-services"
+  | "cpr-first-aid-training"
+  | "senior-geriatric-care";
+
+type ServicePhoto = {
+  path: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+/** Card photos appear on every service card; page photos at the top of the service page. */
+const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhoto }> = {
+  "ohc-management-services": {
+    card: {
+      path: "/images/services/ai-01-ohc-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Nurse checking a factory worker's blood pressure in a workplace health room.",
+    },
+    page: {
+      path: "/images/services/ai-01-ohc-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Nurse checking a factory worker's blood pressure in a workplace health room.",
+    },
+  },
+  "health-checkups": {
+    card: {
+      path: "/images/services/ai-02-checkup-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Doctor listening to an employee's chest during a workplace health checkup.",
+    },
+    page: {
+      path: "/images/services/ai-02-checkup-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Doctor listening to an employee's chest during a workplace health checkup.",
+    },
+  },
+  "diagnostic-services": {
+    card: {
+      path: "/images/services/ai-03-diagnostics-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Lab technician placing a blood sample into an analyser.",
+    },
+    page: {
+      path: "/images/services/ai-03-diagnostics-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Lab technician placing a blood sample into an analyser.",
+    },
+  },
+  "ambulance-subscription": {
+    card: {
+      path: "/images/services/ambulance-clean-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Sunshine Medical Care ambulance parked outside a hospital emergency entrance.",
+    },
+    page: {
+      path: "/images/services/ambulance-night-desktop.webp",
+      width: 2220,
+      height: 740,
+      alt: "Sunshine Medical Care ambulance at night with its emergency lights on.",
+    },
+  },
+  "healthcare-compliance-solutions": {
+    card: {
+      path: "/images/services/ai-05-compliance-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Two healthcare professionals reviewing documents at a desk.",
+    },
+    page: {
+      path: "/images/services/ai-05-compliance-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Two healthcare professionals reviewing documents at a desk.",
+    },
+  },
+  "hospital-diagnostic-centre-manpower-solutions": {
+    card: {
+      path: "/images/services/ai-06-manpower-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Four healthcare professionals standing together in a hospital corridor.",
+    },
+    page: {
+      path: "/images/services/ai-06-manpower-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Four healthcare professionals standing together in a hospital corridor.",
+    },
+  },
+  "insurance-services": {
+    card: {
+      path: "/images/services/ai-07-insurance-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Adviser explaining a document to a business owner in an office.",
+    },
+    page: {
+      path: "/images/services/ai-07-insurance-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Adviser explaining a document to a business owner in an office.",
+    },
+  },
+  "cpr-first-aid-training": {
+    card: {
+      path: "/images/cpr-first-aid-training-card.webp",
+      width: 600,
+      height: 338,
+      alt: "Trainer speaking to seated employees at a first-aid session, with a CPR manikin on a table.",
+    },
+    page: {
+      path: "/images/cpr-first-aid-training-detail.webp",
+      width: 500,
+      height: 375,
+      alt: "Trainer standing beside a table with a CPR manikin.",
+    },
+  },
+  "senior-geriatric-care": {
+    card: {
+      path: "/images/services/senior-care-client.webp",
+      width: 1200,
+      height: 675,
+      alt: "Caregiver hugging an older woman seated at a table.",
+    },
+    page: {
+      path: "/images/services/senior-care-client.webp",
+      width: 1200,
+      height: 675,
+      alt: "Caregiver hugging an older woman seated at a table.",
+    },
+  },
+};
+
+const serviceImage = ({ path, width, height, alt }: ServicePhoto): ImageAsset =>
+  processedImageAsset(path, alt, width, height);
+
 const serviceTemplate = (
-  slug: string,
+  slug: ServiceSlug,
   number: string,
   name: string,
   description: string,
   relevantIndustries: IndustrySlug[],
-  imageAlt: string,
 ): Omit<Service, "faqs" | "offerings" | "relatedServiceSlugs"> => {
-  const refreshedServiceImages = new Set([
-    "ohc-management-services",
-    "healthcare-compliance-solutions",
-    "insurance-services",
-  ]);
-  const refreshedImage = refreshedServiceImages.has(slug);
-  const clientPhotos: Partial<Record<string, string>> = {
-    "ambulance-subscription": "/images/services/ambulance-clean-card.webp",
-    "senior-geriatric-care": "/images/services/senior-care-client.webp",
-  };
-  const sharedPath =
-    clientPhotos[slug] ?? (refreshedImage ? `/images/services/${slug}.webp` : undefined);
-  const cardPath =
-    sharedPath ??
-    (slug === "cpr-first-aid-training"
-      ? `/images/${slug}-card.webp`
-      : `/images/services/${slug}-card.webp`);
-  const detailPath = sharedPath ?? `/images/services/${slug}-detail.webp`;
+  const photos = servicePhotos[slug];
 
   return {
     slug,
@@ -89,9 +222,9 @@ const serviceTemplate = (
     name,
     description,
     status: "draft-needs-client-approval",
-    cardImage: imageAsset(cardPath, imageAlt),
-    overviewImage: processedImageAsset(cardPath, imageAlt, 1200, 675),
-    detailImage: processedImageAsset(detailPath, imageAlt, 1200, 675),
+    cardImage: serviceImage(photos.card),
+    overviewImage: serviceImage(photos.card),
+    detailImage: serviceImage(photos.page),
     overviewHeading: "",
     overviewParagraphs: [],
     relevantIndustries,
@@ -106,7 +239,6 @@ export const services: Service[] = [
       "OHC Management Services",
       "Setup and management of Occupational Health Centres at your workplace.",
       ["manufacturing-and-industries", "corporate-organisations"],
-      "Clipboard with an OHC services checklist beside a hard hat, blood pressure monitor, stethoscope and first-aid box.",
     ),
     overviewHeading: "An Occupational Health Centre at your workplace",
     overviewParagraphs: [
@@ -136,7 +268,6 @@ export const services: Service[] = [
       "Health Checkups",
       "Pre-employment and on-site health checkups for your workforce.",
       ["manufacturing-and-industries", "corporate-organisations", "institutions"],
-      "Blood pressure cuff and gauge on a person's upper arm during a check.",
     ),
     overviewHeading: "Health checkups planned around your workforce",
     overviewParagraphs: [
@@ -164,7 +295,6 @@ export const services: Service[] = [
       "Diagnostic Services",
       "Laboratory, imaging and cardiac tests through our partner centres.",
       ["manufacturing-and-industries", "corporate-organisations", "hospitals", "diagnostic-centres"],
-      "Laboratory worker examining a sample through a microscope.",
     ),
     overviewHeading: "Reliable diagnostic support for your people",
     overviewParagraphs: [
@@ -190,13 +320,6 @@ export const services: Service[] = [
       "Ambulance Subscription",
       "Subscription ambulance support for industries and corporate companies.",
       ["manufacturing-and-industries", "corporate-organisations", "institutions"],
-      "Sunshine Medical Care ambulance parked outside a hospital emergency entrance.",
-    ),
-    detailImage: processedImageAsset(
-      "/images/services/ambulance-night-desktop.webp",
-      "Sunshine Medical Care ambulance at night with its emergency lights on.",
-      2220,
-      740,
     ),
     banner: {
       tagline: "For industries and corporate companies",
@@ -248,7 +371,6 @@ export const services: Service[] = [
       "Healthcare Compliance & Solutions",
       "Licensing, accreditation and compliance support for healthcare setups.",
       ["manufacturing-and-industries", "hospitals", "diagnostic-centres"],
-      "Clipboard with a healthcare compliance checklist beside reference binders, a stethoscope and a hard hat.",
     ),
     overviewHeading: "Clear guidance for healthcare compliance",
     overviewParagraphs: [
@@ -275,7 +397,6 @@ export const services: Service[] = [
       "Hospital & Diagnostic Centre Manpower Solutions",
       "Trained healthcare staff for hospitals and diagnostic centres.",
       ["hospitals", "diagnostic-centres"],
-      "Surgical team in gowns, masks and caps working in an operating room.",
     ),
     overviewHeading: "Healthcare staff when you need them",
     overviewParagraphs: [
@@ -301,7 +422,6 @@ export const services: Service[] = [
       "Insurance Services",
       "Insurance support for businesses, assets and employees.",
       ["manufacturing-and-industries", "corporate-organisations"],
-      "Clipboard with an insurance services checklist beside a calculator, binders and a health insurance policy.",
     ),
     overviewHeading: "Insurance support that starts with your needs",
     overviewParagraphs: [
@@ -329,19 +449,6 @@ export const services: Service[] = [
       "CPR & First Aid Training",
       "Hands-on emergency training for your teams.",
       ["manufacturing-and-industries", "corporate-organisations", "institutions", "hospitals"],
-      "Trainer speaking to seated employees at a first-aid session, with a CPR manikin on a table.",
-    ),
-    overviewImage: processedImageAsset(
-      "/images/cpr-first-aid-training-card.webp",
-      "Trainer speaking to seated employees at a first-aid session, with a CPR manikin on a table.",
-      600,
-      338,
-    ),
-    detailImage: processedImageAsset(
-      "/images/cpr-first-aid-training-detail.webp",
-      "Trainer standing beside a table with a CPR manikin.",
-      500,
-      375,
     ),
     overviewHeading: "Help your team act with confidence",
     overviewParagraphs: [
@@ -368,7 +475,6 @@ export const services: Service[] = [
       "Senior and Geriatric Care",
       "Care and support for older people, at our centre and at home.",
       ["institutions", "corporate-organisations"],
-      "Caregiver hugging an older woman seated at a table.",
     ),
     overviewHeading: "Caring support for older people",
     overviewParagraphs: [
