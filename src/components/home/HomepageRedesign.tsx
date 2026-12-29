@@ -2,12 +2,17 @@ import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Brain,
   Building2,
+  Factory,
+  HeartPulse,
   Mail,
   MapPin,
   Microscope,
+  PersonRunning,
   Phone,
   School,
+  UserRound,
   Users,
 } from "lucide-react";
 import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
@@ -73,43 +78,93 @@ function RelatedServices({ slugs }: { slugs: string[] }) {
   );
 }
 
+// Drawn in hundredths of the heading's font size, so the arc scales with the
+// heading and keeps the same clearance from the text and the doctor.
+function HeroIconArc() {
+  return (
+    <svg
+      className={styles.heroIcons}
+      viewBox="450 -360 820 380"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path className={styles.heroIconRing} d="M530 -85A335 265 0 0 1 1194 -92" />
+      <g className={styles.heroIconSoft}>
+        <circle cx="530" cy="-85" r="58" fill="#a9c8e8" />
+        <UserRound x={497} y={-118} width={66} height={66} fill="#fff" stroke="#fff" strokeWidth={1} />
+      </g>
+      <g className={styles.heroIconSoft}>
+        <circle cx="642" cy="-226" r="60" fill="#a3c4e8" />
+        <Factory x={608} y={-262} width={68} height={68} fill="#fff" stroke="#a3c4e8" strokeWidth={2.2} />
+      </g>
+      <g className={styles.heroIconSoft}>
+        <circle cx="860" cy="-290" r="60" fill="#8fcfae" />
+        <PersonRunning x={823} y={-327} width={74} height={74} stroke="#fff" strokeWidth={2.2} />
+      </g>
+      <g className={styles.heroIconSoft}>
+        <circle cx="850" cy="-122" r="96" fill="#a5dcd6" />
+        <HeartPulse x={785} y={-186} width={130} height={130} fill="#fff" stroke="#a5dcd6" strokeWidth={1.3} />
+      </g>
+      <g className={styles.heroIconSoft}>
+        <circle cx="1076" cy="-222" r="60" fill="#b39ad6" />
+        <svg x="1036" y="-264" width="80" height="80" viewBox="0 0 24 24">
+          <g fill="#fff" stroke="#b39ad6" strokeWidth="0.7">
+            {[-66, 66, -34, 34, 0].map((angle) => (
+              <path
+                key={angle}
+                d="M12 5.2c2 2.2 3 4.5 3 6.8 0 2.5-1 4.7-3 6.5-2-1.8-3-4-3-6.5 0-2.3 1-4.6 3-6.8z"
+                transform={`rotate(${angle} 12 18.5)`}
+              />
+            ))}
+          </g>
+        </svg>
+      </g>
+      <g className={styles.heroIconSoft}>
+        <circle cx="1194" cy="-92" r="60" fill="#52b4e4" />
+        <Brain x={1158} y={-128} width={72} height={72} stroke="#fff" strokeWidth={1.6} />
+      </g>
+    </svg>
+  );
+}
+
 export function HomepageRedesign() {
   const founder = team.find((member) => member.slug === "dr-vageesh");
-  const {
-    props: { srcSet: desktopHeroSrcSet },
-  } = getImageProps({
-    alt: "Doctor consulting with a patient",
-    width: 1200,
-    height: 675,
-    quality: 80,
-    src: "/images/hero-consultation-desktop.webp",
+  const heroAlt = "Doctor consulting with a patient";
+  // The desktop photo is always twice as wide as the hero is tall
+  // (--hero-height in the stylesheet).
+  const { props: desktopHero } = getImageProps({
+    alt: heroAlt,
+    width: 1774,
+    height: 887,
+    sizes: "(min-width: 1861px) 1600px, (min-width: 1117px) 86vw, 960px",
+    src: "/images/hero-doctor-patient-desktop.webp",
   });
-  const {
-    props: { srcSet: mobileHeroSrcSet, ...mobileHeroImageProps },
-  } = getImageProps({
-    alt: "Doctor consulting with a patient",
-    width: 540,
-    height: 675,
-    quality: 80,
-    preload: true,
-    src: "/images/hero-consultation-mobile.webp",
+  const { props: mobileHero } = getImageProps({
+    alt: heroAlt,
+    width: 887,
+    height: 887,
+    sizes: "100vw",
+    loading: "eager",
+    fetchPriority: "high",
+    src: "/images/hero-doctor-patient-mobile.webp",
   });
 
   return (
     <main className={styles.home}>
       <section className={styles.hero} id="hero" aria-labelledby="hero-heading">
         <picture className={styles.heroMedia}>
-          <source media="(min-width: 768px)" srcSet={desktopHeroSrcSet} />
-          <img
-            {...mobileHeroImageProps}
-            alt="Doctor consulting with a patient"
-            srcSet={mobileHeroSrcSet}
-            className={styles.heroImage}
+          <source
+            media="(min-width: 1024px)"
+            srcSet={desktopHero.srcSet}
+            sizes={desktopHero.sizes}
+            width={desktopHero.width}
+            height={desktopHero.height}
           />
+          <img {...mobileHero} alt={heroAlt} className={styles.heroImage} />
         </picture>
-        <div className={styles.heroScrim} aria-hidden="true" />
         <div className={`${styles.container} ${styles.heroInner}`}>
           <div className={styles.heroCopy} data-entrance-group>
+            <HeroIconArc />
             <h1 id="hero-heading" className={styles.heroHeading}>
               <span className={styles.heroHeadingLine}>Corporate and industrial</span>{" "}
               <span className={styles.heroHeadingLine}>healthcare</span>

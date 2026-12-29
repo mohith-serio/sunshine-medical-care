@@ -14,50 +14,30 @@
 
 .hero {
   position: relative;
-  min-height: clamp(560px, calc(100svh - var(--site-header-height)), 780px);
   overflow: hidden;
   padding-block: 0;
-  background: #edf5fb;
+  background: #f8fbfd;
 }
 
-.heroMedia,
-.heroMedia img,
 .heroImage {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-}
-
-.heroMedia {
-  z-index: 0;
-}
-
-.heroMedia img,
-.heroImage {
   object-fit: cover;
-  object-position: 58% 50%;
-}
-
-.heroScrim {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(90deg, rgb(255 255 255 / 0.96) 0%, rgb(255 255 255 / 0.88) 31%, rgb(255 255 255 / 0.18) 58%, transparent 72%);
+  object-position: 50% 0;
 }
 
 .heroInner {
   position: relative;
   z-index: 2;
-  display: flex;
-  min-height: inherit;
-  align-items: center;
 }
 
 .heroCopy {
-  width: 46%;
-  max-width: 720px;
-  padding-bottom: clamp(50px, 7vw, 90px);
+  position: relative;
+}
+
+.heroIcons {
+  display: none;
 }
 
 .sectionLabel {
@@ -71,7 +51,7 @@
 .heroHeading {
   max-width: 12em;
   color: var(--blue-deep);
-  font-size: clamp(48px, 3.6vw, 68px);
+  font-size: var(--hero-heading-size);
   font-weight: 800;
   letter-spacing: -0.022em;
   line-height: 1.02;
@@ -112,6 +92,7 @@
 
 .heroActions :global(.button) {
   min-height: 52px;
+  gap: 8px;
   border-radius: 999px;
   padding-inline: 24px;
 }
@@ -1365,100 +1346,117 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
-  .heroScrim {
-    background: linear-gradient(90deg, rgb(255 255 255 / 0.98) 0%, rgb(255 255 255 / 0.94) 44%, rgb(255 255 255 / 0.32) 68%, transparent 82%);
+@media (min-width: 1024px) {
+  .hero {
+    --hero-height: clamp(480px, 43vw, 800px);
+    --hero-heading-size: clamp(34px, 3.4vw, 42px);
+    min-height: var(--hero-height);
   }
 
+  /* Full hero height at the photo's own 2:1 ratio, anchored right. */
+  .heroMedia {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0;
+    height: 100%;
+    aspect-ratio: 2 / 1;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgb(0 0 0 / 0.08) 7%,
+      rgb(0 0 0 / 0.34) 16%,
+      rgb(0 0 0 / 0.74) 26%,
+      #000 35%
+    );
+  }
+
+  .heroInner {
+    display: flex;
+    min-height: inherit;
+    align-items: center;
+  }
+
+  /* The doctor's sleeve starts 35% into the photo; stop short of it. */
   .heroCopy {
-    width: 58%;
+    width: min(42vw, calc(100vw - 1.28 * var(--hero-height) - 40px));
+    max-width: 720px;
+    padding-bottom: clamp(50px, 7vw, 90px);
   }
 
-  .heroHeading {
-    font-size: clamp(38px, 6vw, 58px);
+  .heroHeadingLine {
+    white-space: nowrap;
   }
 
-  .heroMedia img,
-  .heroImage {
-    object-position: 68% 50%;
+  .heroActions {
+    flex-wrap: nowrap;
+  }
+
+  .heroActions :global(.button) {
+    white-space: nowrap;
   }
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .heroHeading {
-    font-size: clamp(32px, 3.2vw, 40px);
+  .heroActions :global(.button) {
+    padding-inline: 20px;
   }
 }
 
-@media (min-width: 1600px) {
-  .heroHeading {
-    font-size: clamp(56px, 3.1vw, 60px);
-  }
-}
-
-@media (max-width: 767px) {
+@media (min-width: 1280px) {
   .hero {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    padding: 0;
-    background: linear-gradient(180deg, #edf6fc 0%, #ffffff 58%, #edf5fb 100%);
+    --hero-heading-size: clamp(44px, 3.6vw, 64px);
   }
 
-  .heroMedia {
-    order: 2;
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    margin-top: 0;
-    background: #edf5fb;
+  .heroInner {
+    align-items: flex-start;
+    padding-top: calc(0.34 * var(--hero-height));
   }
 
-  .heroMedia::before {
+  .heroIcons {
     position: absolute;
-    z-index: 1;
-    top: 0;
-    right: 0;
-    left: 0;
-    height: 56px;
-    background: linear-gradient(to bottom, rgb(255 255 255 / 0.96), rgb(255 255 255 / 0));
-    content: "";
+    top: -3.6em;
+    left: 4.5em;
+    display: block;
+    width: 8.2em;
+    height: 3.8em;
+    font-size: var(--hero-heading-size);
     pointer-events: none;
   }
 
-  .heroMedia img,
-  .heroImage {
-    position: relative;
-    inset: auto;
-    height: 100%;
-    object-fit: cover;
-    object-position: 62% 50%;
+  .heroIconRing {
+    fill: none;
+    stroke: #cfe0ee;
+    stroke-width: 1.5;
+    opacity: 0.7;
   }
 
-  .heroScrim {
-    display: none;
+  .heroIconSoft > circle {
+    stroke: #fff;
+    stroke-width: 5;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    --hero-heading-size: clamp(38px, 10vw, 52px);
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #edf6fc 0%, #ffffff 58%, #edf5fb 100%);
   }
 
   .heroInner {
     order: 1;
-    display: block;
     width: 100% !important;
-    min-height: 0;
     padding: 38px 24px 28px;
     background: linear-gradient(180deg, #edf6fc 0%, #ffffff 100%);
   }
 
-  .heroCopy {
+  .heroMedia {
+    order: 2;
+    display: block;
     width: 100%;
-    max-width: none;
-    padding: 0;
-  }
-
-  .heroHeading {
-    max-width: 12em;
-    font-size: clamp(38px, 10vw, 52px);
+    aspect-ratio: 1;
   }
 
   .heroDescription {
@@ -1475,8 +1473,11 @@
   }
 }
 
-@media (min-width: 600px) and (max-width: 767px) {
+/* Crops only below the faces, which sit in the top half of the photo. */
+@media (min-width: 600px) and (max-width: 1023px) {
   .heroMedia {
+    min-height: 0;
+    max-height: 600px;
     aspect-ratio: 3 / 2;
   }
 }
