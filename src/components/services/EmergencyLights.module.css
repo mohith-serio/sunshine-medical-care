@@ -1,0 +1,80 @@
+.lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.overlay {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Paused and reduced motion: both lights steady. */
+.glow {
+  opacity: 0.6;
+}
+
+.dim {
+  opacity: 0;
+}
+
+.toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 50%;
+  background: rgb(10 37 64 / 0.82);
+  color: white;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.toggle:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #0b6fa4;
+}
+
+/*
+ * One full blue-red cycle takes 1.6s (0.625 flashes a second). Keep it no
+ * faster: more than three flashes a second can trigger seizures.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .lights[data-paused="false"] .glow {
+    animation: light-glow 1.6s ease-in-out infinite;
+  }
+
+  .lights[data-paused="false"] .dim {
+    animation: light-dim 1.6s ease-in-out infinite;
+  }
+
+  /* Half a cycle ahead, so red rests while blue glows. */
+  .lights[data-paused="false"] [data-light="red"] .glow,
+  .lights[data-paused="false"] [data-light="red"] .dim {
+    animation-delay: -0.8s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle {
+    display: none;
+  }
+}
+
+@keyframes light-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes light-dim {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.6; }
+}

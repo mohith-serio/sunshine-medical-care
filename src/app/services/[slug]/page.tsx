@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight, Building2, Factory, Hospital, Microscope, School } from "lucide-react";
 import { notFound } from "next/navigation";
+import { EmergencyLights } from "@/components/services/EmergencyLights";
 import { ArchImage } from "@/components/ui/ArchImage";
 import { Container } from "@/components/ui/Container";
+import { ServiceCard } from "@/components/ui/ServiceCard";
 import { TeamButton } from "@/components/ui/TeamButton";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { industries } from "@/data/industries";
+import { industries, type IndustrySlug } from "@/data/industries";
 import { getService, services } from "@/data/services";
 import { getContactEnquiryHref } from "@/lib/enquiry";
 import {
@@ -14,6 +17,15 @@ import {
   canonicalOrigin,
   canonicalUrl,
 } from "@/lib/seo";
+import styles from "./service-detail.module.css";
+
+const industryIcons: Record<IndustrySlug, typeof Factory> = {
+  "manufacturing-and-industries": Factory,
+  "corporate-organisations": Building2,
+  hospitals: Hospital,
+  "diagnostic-centres": Microscope,
+  institutions: School,
+};
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -54,7 +66,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const organizationId = new URL("/#organization", canonicalOrigin()).toString();
 
   return (
-    <main className="service-detail-page">
+    <main className={styles.page}>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -76,112 +88,79 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           ],
         }}
       />
-      <section className="page-hero service-detail-hero">
+      <section className={styles.hero}>
         <Container>
           <nav className="breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link> / <Link href="/services">Services</Link> / {service.name}
           </nav>
-          <div className="service-detail-layout">
+          <div className={styles.heroLayout}>
             <div>
               <p className="eyebrow">Service {service.number}</p>
-              <h1><span className="highlight">{service.name}</span></h1>
-              <p>{service.description}</p>
-              <p className="service-scope-note">
-                Service information is indicative and subject to confirmation of scope and availability.
-              </p>
-              <div className="service-detail-actions">
+              <h1>{service.name}</h1>
+              <p className={styles.description}>{service.description}</p>
+              <div className={styles.actions}>
                 <TeamButton href={getContactEnquiryHref(service.slug)} />
-                <Link className="button button-outline" href="/services">All services</Link>
+                <Link className={`button button-outline ${styles.pill}`} href="/services">
+                  All services
+                </Link>
               </div>
             </div>
-            <figure className="service-hero-visual">
-              <ArchImage
-                image={service.detailImage}
-                className="service-detail-image"
-                priority
-              />
-              <figcaption>
-                <strong>{service.imageLabel}</strong>
-                <span>{service.imageDisclosure}</span>
-              </figcaption>
-            </figure>
-          </div>
-        </Container>
-      </section>
-
-      <section className="section service-detail-content" aria-labelledby="overview-heading">
-        <Container className="two-column">
-          <div>
-            <h2 className="section-heading" id="overview-heading">{service.overviewHeading}</h2>
-            {service.overviewParagraphs.map((paragraph) => (
-              <p key={paragraph} style={{ marginTop: 16, color: "var(--muted)", lineHeight: 1.7 }}>
-                {paragraph}
-              </p>
-            ))}
-          </div>
-          <div>
-            <h2 className="section-heading">Relevant for</h2>
-            <div className="chip-list" aria-label="Relevant industries">
-              {relevantIndustries.map((industry) => (
-                <Link className="chip" href={`/industries#${industry.slug}`} key={industry.slug}>
-                  {industry.name}
-                </Link>
-              ))}
+            <div className={styles.heroVisual}>
+              <ArchImage image={service.detailImage} className={styles.heroImage} priority />
+              {service.heroLights && <EmergencyLights {...service.heroLights} />}
             </div>
           </div>
         </Container>
       </section>
 
-      <section className="section service-detail-content" aria-labelledby="involvement-heading">
+      <section className={styles.section} aria-labelledby="overview-heading">
+        <Container className={styles.overview}>
+          <div>
+            <h2 id="overview-heading" data-entrance="heading">{service.overviewHeading}</h2>
+            {service.overviewParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <div className={styles.audience}>
+            <h2 id="audience-heading">Who it&apos;s for</h2>
+            <ul
+              className={styles.audienceList}
+              data-count={relevantIndustries.length}
+              aria-labelledby="audience-heading"
+            >
+              {relevantIndustries.map((industry) => {
+                const Icon = industryIcons[industry.slug];
+                return (
+                  <li key={industry.slug}>
+                    <Link className={styles.audienceCard} href={`/industries#${industry.slug}`}>
+                      <span className={styles.audienceIcon}><Icon aria-hidden="true" size={24} /></span>
+                      {industry.name}
+                      <ArrowRight className={styles.audienceArrow} aria-hidden="true" size={18} />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </Container>
+      </section>
+
+      <section className={`${styles.section} ${styles.tinted}`} aria-labelledby="offerings-heading">
         <Container>
-          <h2 className="section-heading" id="involvement-heading">What it can involve</h2>
-          <div className="involvement-grid">
-            {service.involvement.map((item, index) => (
-              <article className="card involvement-card" key={item}>
-                <strong>{String(index + 1).padStart(2, "0")}</strong>
-                <h3>{item}</h3>
+          <h2 id="offerings-heading" data-entrance="heading">What we provide</h2>
+          <div className={styles.offerings} data-count={service.offerings.length} data-entrance-group>
+            {service.offerings.map((offering) => (
+              <article className={styles.offering} data-entrance="card" key={offering.title}>
+                <h3>{offering.title}</h3>
+                <p>{offering.text}</p>
               </article>
             ))}
           </div>
         </Container>
       </section>
 
-      <section className="section service-detail-content" aria-labelledby="benefits-heading">
+      <section className={styles.section} aria-labelledby="faq-heading">
         <Container>
-          <h2 className="section-heading" id="benefits-heading">Potential benefits</h2>
-          <ul className="benefits-list">
-            {service.benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}
-          </ul>
-        </Container>
-      </section>
-
-      <section className="section service-detail-content service-planning" aria-labelledby="planning-heading">
-        <Container>
-          <div className="service-section-intro">
-            <p className="eyebrow">Before getting started</p>
-            <h2 className="section-heading" id="planning-heading">Points to confirm</h2>
-          </div>
-          <ul className="service-planning-list">
-            {service.planningConsiderations.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </Container>
-      </section>
-
-      <section className="section service-detail-content" aria-labelledby="started-heading">
-        <Container>
-          <h2 className="section-heading" id="started-heading">How to get started</h2>
-          <ol className="steps-list">
-            {service.processSteps.map((step, index) => (
-              <li key={step}><strong>{String(index + 1).padStart(2, "0")}</strong><span>{step}</span></li>
-            ))}
-          </ol>
-        </Container>
-      </section>
-
-      <section className="section service-detail-content" aria-labelledby="faq-heading">
-        <Container>
-          <h2 className="section-heading" id="faq-heading">Frequently asked questions</h2>
-          <div className="faq-list">
+          <h2 id="faq-heading" data-entrance="heading">Frequently asked questions</h2>
+          <div className={`faq-list ${styles.faqs}`}>
             {service.faqs.map((faq) => (
               <details key={faq.question}>
                 <summary>{faq.question}</summary>
@@ -192,38 +171,31 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         </Container>
       </section>
 
-      <section className="section service-detail-content" aria-labelledby="related-heading">
+      <section className={`${styles.section} ${styles.tinted}`} aria-labelledby="related-heading">
         <Container>
-          <h2 className="section-heading" id="related-heading">Related services</h2>
-          <div className="related-grid" data-entrance-group>
+          <h2 id="related-heading" data-entrance="heading">Related services</h2>
+          <div className={styles.related} data-entrance-group>
             {relatedServices.map((related) => (
-              <Link
-                className="card related-card"
-                data-entrance="card"
-                href={`/services/${related.slug}`}
+              <ServiceCard
+                service={related}
+                sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1600px) 32vw, 530px"
                 key={related.slug}
-              >
-                <ArchImage
-                  image={related.overviewImage}
-                  className="related-card-image"
-                />
-                <span className="related-image-label">{related.imageLabel}</span>
-                <p className="service-number">{related.number}</p>
-                <h3>{related.name}</h3>
-                <p>{related.description}</p>
-              </Link>
+              />
             ))}
           </div>
         </Container>
       </section>
 
-      <section className="final-cta-section" aria-labelledby="service-enquiry-heading">
-        <Container className="final-cta-layout">
+      <section className={styles.section} aria-labelledby="service-enquiry-heading">
+        <Container className={styles.enquiry}>
           <div>
             <h2 id="service-enquiry-heading" data-entrance="heading">Discuss {service.name}</h2>
             <p>Share your requirements with our team.</p>
           </div>
-          <Link className="button button-primary" href={getContactEnquiryHref(service.slug)}>
+          <Link
+            className={`button button-primary ${styles.pill}`}
+            href={getContactEnquiryHref(service.slug)}
+          >
             Enquire about this service
           </Link>
         </Container>

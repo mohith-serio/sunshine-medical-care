@@ -42,7 +42,7 @@ export const industries: Industry[] = [
     description: "Manpower and support for busy facilities.",
     image: imageAsset(
       "/images/industries/hospitals.webp",
-      "Exterior of Sri Sathya Sai Super Speciality Hospital in Bengaluru, shown as illustrative hospital imagery.",
+      "Exterior of Sri Sathya Sai Super Speciality Hospital in Bengaluru.",
     ),
     serviceSlugs: ["hospital-diagnostic-centre-manpower-solutions", "ambulance-subscription"],
   },

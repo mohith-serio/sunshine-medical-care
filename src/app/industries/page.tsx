@@ -8,7 +8,7 @@ import { getService } from "@/data/services";
 import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
 
 const pageDescription =
-  "Workplace healthcare support for manufacturing and industrial sites, corporate organisations, hospitals, diagnostic centres and institutions.";
+  "Workplace healthcare support for manufacturing and industries, corporate organisations, hospitals, diagnostic centres and institutions.";
 
 export const metadata: Metadata = {
   title: "Industries We Support",
@@ -35,7 +35,7 @@ export default function IndustriesPage() {
           </nav>
           <h1>Who we work with</h1>
           <p>
-            Workplace healthcare support for manufacturing and industrial sites,
+            Workplace healthcare support for manufacturing and industries,
             corporate organisations, hospitals, diagnostic centres and institutions.
           </p>
         </Container>

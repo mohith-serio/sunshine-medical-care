@@ -3,6 +3,7 @@ export const privacyPolicySections = [
     title: "About this policy",
     paragraphs: [
       "This policy describes the information flows implemented by the Sunshine Medical Care website as it currently operates.",
+      "Some images on this website are illustrative.",
     ],
   },
   {

@@ -210,8 +210,7 @@
   transition: text-decoration-color 180ms ease;
 }
 
-.textLink svg,
-.serviceAction svg {
+.textLink svg {
   width: 18px;
   height: 18px;
   flex: 0 0 auto;
@@ -248,109 +247,6 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 16px;
-}
-
-.serviceCard {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: var(--surface);
-  color: inherit;
-  text-decoration: none;
-  transition: box-shadow 320ms ease, transform 320ms ease;
-}
-
-.serviceCard:focus-visible {
-  outline: 3px solid #0b6fa4;
-  outline-offset: 4px;
-}
-
-.servicePhoto {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  flex: 0 0 auto;
-  border-radius: 19px 19px 0 0;
-}
-
-.servicePhoto img {
-  transition: transform 320ms ease-out;
-}
-
-.serviceCopy {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 20px;
-}
-
-.serviceNumber {
-  color: #99500e;
-  font-size: 13px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.serviceCopy h3 {
-  margin-top: 8px;
-  color: var(--blue-deep);
-  font-size: clamp(18px, 1.45vw, 22px);
-  font-weight: 600;
-  line-height: 1.25;
-  overflow-wrap: break-word;
-}
-
-.serviceCopy p {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.serviceAction {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 16px;
-  color: var(--blue);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.featuredPhotoService {
-  grid-column: auto;
-  grid-row: auto;
-  flex-direction: column;
-}
-
-.featuredPhotoService .servicePhoto {
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  flex: 0 0 auto;
-  aspect-ratio: 16 / 9;
-  border-radius: 19px 19px 0 0;
-}
-
-.ambulanceService .servicePhoto img {
-  object-position: 50% 42%;
-}
-
-.featuredPhotoService .serviceCopy {
-  min-width: 0;
-  flex: 1;
-  padding: 20px;
-}
-
-.featuredPhotoService .serviceCopy h3 {
-  font-size: clamp(18px, 1.45vw, 22px);
 }
 
 .audiences {
@@ -502,7 +398,7 @@
 
 .audienceTileNumber {
   position: relative;
-  z-index: 3;
+  z-index: 4;
   flex: 0 0 auto;
   align-self: flex-start;
   border-radius: 8px;
@@ -519,6 +415,22 @@
 .audienceBrandCopy {
   position: relative;
   z-index: 3;
+}
+
+/* Follows the text block, so its full height stays readable on bright photos. */
+.audiencePhotoCopy::before {
+  position: absolute;
+  z-index: -1;
+  inset: -72px -24px -20px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(8, 37, 90, 0.32) 32px,
+    rgba(8, 37, 90, 0.62) 68px,
+    rgba(8, 37, 90, 0.7) 100%
+  );
+  content: "";
+  pointer-events: none;
 }
 
 .audiencePhotoCopy h3,
@@ -862,15 +774,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .serviceCard:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgb(20 37 58 / 0.1);
-  }
-
-  .serviceCard:hover .servicePhoto img {
-    transform: scale(1.03);
-  }
-
   .audienceTile:has(.relatedServices a:hover, .relatedServices a:focus-visible) {
     transform: translateY(-2px);
     box-shadow: 0 14px 34px rgb(22 74 120 / 0.16);
@@ -900,8 +803,7 @@
     text-decoration-thickness: 2px;
   }
 
-  .textLink:hover svg,
-  .serviceCard:hover .serviceAction svg {
+  .textLink:hover svg {
     transform: translateX(3px);
   }
 }
@@ -932,12 +834,6 @@
 
   .servicesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .featuredPhotoService {
-    grid-column: auto;
-    grid-row: auto;
-    min-height: 0;
   }
 
   .audienceBento {
@@ -1056,40 +952,6 @@
     grid-template-columns: minmax(0, 1fr);
     grid-auto-rows: auto;
     gap: 12px;
-  }
-
-  .serviceCard,
-  .featuredPhotoService {
-    grid-column: auto;
-    grid-row: auto;
-    min-height: 0;
-  }
-
-  .featuredPhotoService {
-    flex-direction: column;
-  }
-
-  .featuredPhotoService .servicePhoto {
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    flex: 0 0 auto;
-    aspect-ratio: 16 / 9;
-    border-radius: 19px 19px 0 0;
-  }
-
-  .serviceCopy {
-    padding: 18px;
-  }
-
-  .serviceCopy h3 {
-    font-size: 20px;
-  }
-
-  .serviceCopy p {
-    max-width: 58ch;
-    font-size: 16px;
-    line-height: 1.5;
   }
 
   @media (max-width: 900px) {
@@ -1350,25 +1212,18 @@
     animation: none;
   }
 
-  .serviceCard,
-  .servicePhoto img,
   .audienceTile,
   .audienceImage,
   .relatedServices a,
   .textLink svg,
-  .serviceAction svg,
   .heroActions :global(.button) {
     animation: none !important;
     transition: none !important;
   }
 
-  .serviceCard:hover,
-  .servicePhoto img,
   .audienceTile:has(.relatedServices a:hover, .relatedServices a:focus-visible),
   .textLink:hover svg,
   .textLink:focus-visible svg,
-  .serviceCard:hover .serviceAction svg,
-  .serviceCard:focus-visible .serviceAction svg,
   .relatedServices a:active,
   .heroActions :global(.button:active) {
     transform: none;

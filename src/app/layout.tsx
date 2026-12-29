@@ -14,7 +14,7 @@ const origin = canonicalOrigin();
 const headerServices = services.map(({ slug, name }) => ({ slug, name }));
 const homeTitle = "Corporate & Industrial Healthcare";
 const homeDescription =
-  "Based in Bangalore, Sunshine Medical Care supports workplaces, organisations, hospitals and institutions with occupational health centres, workforce checkups, diagnostics, ambulance support and training.";
+  "Based in Bangalore, Sunshine Medical Care supports workplaces, industries and corporate companies, hospitals and institutions with occupational health centres, workforce checkups, diagnostics, ambulance support and training.";
 const organizationId = new URL("/#organization", origin).toString();
 const websiteId = new URL("/#website", origin).toString();
 

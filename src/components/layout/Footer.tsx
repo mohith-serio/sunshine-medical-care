@@ -44,7 +44,8 @@ export function Footer() {
         <div className="copyright">
           <span>
             © 2026 {site.name}
-            {" · "}
+            {" "}
+            <span className="copyright-separator">·</span>{" "}
             <a
               className="developer-link"
               href="https://www.serio.social/"
@@ -54,7 +55,6 @@ export function Footer() {
               <Image src="/images/serio-social-logo-mark.png" alt="" width={18} height={18} />
               Developed by Serio Social
             </a>
-            {" · "}Some images are illustrative.
           </span>
           <Link href="/privacy">Privacy</Link>
         </div>

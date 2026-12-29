@@ -22,6 +22,7 @@ import { PhoneActions } from "@/components/contact/PhoneActions";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { TrustSection } from "@/components/home/TrustSection";
 import { ButtonLink } from "@/components/ui/Button";
+import { ServiceCard } from "@/components/ui/ServiceCard";
 import { getService, services } from "@/data/services";
 import { industries } from "@/data/industries";
 import { team } from "@/data/team";
@@ -231,42 +232,13 @@ export function HomepageRedesign() {
             </div>
           </div>
           <div className={styles.servicesGrid} data-entrance-group>
-            {services.map((service) => {
-              const photoFeature = service.slug === "ambulance-subscription";
-              const cardImage = service.cardImage.src
-                ? service.cardImage
-                : service.overviewImage;
-
-              return (
-                <Link
-                  className={[
-                    styles.serviceCard,
-                    photoFeature ? styles.featuredPhotoService : "",
-                    photoFeature ? styles.ambulanceService : "",
-                  ].filter(Boolean).join(" ")}
-                  href={`/services/${service.slug}`}
-                  key={service.slug}
-                  prefetch={false}
-                  data-entrance="card"
-                >
-                  {cardImage.src && (
-                    <Photo
-                      image={cardImage}
-                      className={styles.servicePhoto}
-                      sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) 48vw, 640px"
-                    />
-                  )}
-                  <div className={styles.serviceCopy}>
-                    <span className={styles.serviceNumber}>{service.number}</span>
-                    <h3>{service.name}</h3>
-                    <p>{service.description}</p>
-                    <span className={styles.serviceAction}>
-                      View service <ArrowRight aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
+            {services.map((service) => (
+              <ServiceCard
+                service={service}
+                sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) 48vw, 640px"
+                key={service.slug}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -277,7 +249,7 @@ export function HomepageRedesign() {
             <div>
               <h2 id="audiences-heading" data-entrance="heading">Who we work with</h2>
               <p className={styles.audienceSubtitle}>
-                Healthcare support for organisations, facilities and institutions.
+                Healthcare support for industries, corporate companies, facilities and institutions.
               </p>
             </div>
             <Link className={styles.audienceSeeAll} href="/industries">
