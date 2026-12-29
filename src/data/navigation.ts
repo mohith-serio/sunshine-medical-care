@@ -8,4 +8,5 @@ export const primaryNavigation: NavItem[] = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
+  { label: "RedBoon", href: "/redboon" },
 ];

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Droplet, Menu, Users, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
@@ -122,6 +122,21 @@ export function Header({ services }: HeaderProps) {
           aria-label="Primary navigation"
         >
           {primaryNavigation.map((item) => {
+            if (item.href === "/redboon") {
+              const active = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  className="redboon-nav-item"
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={closeNavigation}
+                >
+                  <Droplet aria-hidden="true" fill="currentColor" size={17} />
+                  {item.label}
+                </Link>
+              );
+            }
             if (item.href === "/services") {
               const servicesActive = pathname.startsWith("/services");
               return (
@@ -218,11 +233,13 @@ export function Header({ services }: HeaderProps) {
               href={getContactEnquiryHref()}
               onClick={closeNavigation}
             >
+              <Users aria-hidden="true" size={18} />
               Talk to our team
             </ButtonLink>
           </div>
         </nav>
         <ButtonLink className="header-cta" href={getContactEnquiryHref()}>
+          <Users aria-hidden="true" size={18} />
           Talk to our team
         </ButtonLink>
       </div>

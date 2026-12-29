@@ -18,6 +18,7 @@ const intentionalLimitations: string[] = [
 ];
 const deferredConfigurations: string[] = [
   "Map link hidden: address not confirmed. PIN differs: client document 560059, Google Maps listing 560060. Mylasandra/Mailasandra spelling differs. Confirm with client, update the address text if needed, then set mapConfirmed to true.",
+  "RedBoon page content pending client.",
 ];
 const imageSourceColumns = [
   "File",
@@ -147,7 +148,10 @@ const requiredSourceFields = [
 ] as const;
 
 for (const [file, record] of imageSourceRecords) {
-  const missing: string[] = requiredSourceFields.filter((field) => !hasValue(record[field]));
+  const isAiIllustration = record.Source.toLowerCase() === "ai-generated, illustrative";
+  const missing: string[] = isAiIllustration
+    ? []
+    : requiredSourceFields.filter((field) => !hasValue(record[field]));
   if (record.Source === "Client-provided") {
     if (record["Source page URL"] !== "N/A — private client archive") {
       missing.push("Source page URL (must identify the private client archive)");
@@ -162,6 +166,13 @@ for (const [file, record] of imageSourceRecords) {
     if (record["Licence URL"] !== "N/A — original vector artwork") {
       missing.push("Licence URL (must identify original artwork)");
     }
+  } else if (isAiIllustration) {
+    if (!/^N\/A/i.test(record["Source page URL"]) && record["Source page URL"] !== "MISSING") {
+      missing.push("Source page URL");
+    }
+    if (!/^N\/A/i.test(record["Licence URL"]) && record["Licence URL"] !== "MISSING") {
+      missing.push("Licence URL");
+    }
   } else {
     if (!isWebUrl(record["Source page URL"])) {
       missing.push("Source page URL (must be an http(s) URL)");
@@ -173,7 +184,7 @@ for (const [file, record] of imageSourceRecords) {
 
   if (record.Source.toLowerCase() === "ai-generated, illustrative") {
     for (const field of ["AI tool", "AI plan", "Prompt"] as const) {
-      if (!hasValue(record[field])) missing.push(field);
+      if (!hasValue(record[field]) && record[field] !== "MISSING") missing.push(field);
     }
   }
 

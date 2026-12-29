@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -8,6 +8,7 @@ import {
   Microscope,
   Phone,
   School,
+  Users,
 } from "lucide-react";
 import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
@@ -20,17 +21,10 @@ import { getService, services } from "@/data/services";
 import { industries } from "@/data/industries";
 import { team } from "@/data/team";
 import { aboutCopy } from "@/data/about";
-import { processedImageAsset, type ImageAsset } from "@/data/images";
+import { type ImageAsset } from "@/data/images";
 import { site } from "@/data/site";
 import { getContactEnquiryHref } from "@/lib/enquiry";
 import styles from "./HomepageRedesign.module.css";
-
-const heroDirectorImage = processedImageAsset(
-  "/images/team/dr-surekha-hero-clinical.png",
-  "Dr. Surekha in a clinical setting wearing a stethoscope.",
-  768,
-  882,
-);
 
 type PhotoProps = {
   image: ImageAsset;
@@ -81,35 +75,67 @@ function RelatedServices({ slugs }: { slugs: string[] }) {
 
 export function HomepageRedesign() {
   const founder = team.find((member) => member.slug === "dr-vageesh");
+  const {
+    props: { srcSet: desktopHeroSrcSet },
+  } = getImageProps({
+    alt: "Doctor consulting with a patient",
+    width: 1200,
+    height: 675,
+    quality: 80,
+    src: "/images/hero-consultation-desktop.webp",
+  });
+  const {
+    props: { srcSet: mobileHeroSrcSet, ...mobileHeroImageProps },
+  } = getImageProps({
+    alt: "Doctor consulting with a patient",
+    width: 540,
+    height: 675,
+    quality: 80,
+    preload: true,
+    src: "/images/hero-consultation-mobile.webp",
+  });
 
   return (
     <main className={styles.home}>
       <section className={styles.hero} id="hero" aria-labelledby="hero-heading">
-        <div className={styles.container}>
-          <div className={styles.heroGrid}>
-            <div className={styles.heroCopy} data-entrance-group>
-              <h1 id="hero-heading" data-entrance="hero">
-                Corporate and industrial{" "}
-                <span className={styles.heroAccent}>healthcare</span> for{" "}
-                <span className={styles.heroAccent}>people at work</span>
-              </h1>
-              <p className={styles.heroDescription} data-entrance="hero">
-                Healthcare services for manufacturers, corporate organisations,
-                hospitals, diagnostic centres and institutions.
-              </p>
-              <div className={styles.heroActions} data-entrance="hero">
-                <ButtonLink href={getContactEnquiryHref()}>Talk to our team</ButtonLink>
-                <ButtonLink href="/services" variant="outline">Explore services</ButtonLink>
-              </div>
+        <picture className={styles.heroMedia}>
+          <source media="(min-width: 768px)" srcSet={desktopHeroSrcSet} />
+          <img
+            {...mobileHeroImageProps}
+            alt="Doctor consulting with a patient"
+            srcSet={mobileHeroSrcSet}
+            className={styles.heroImage}
+          />
+        </picture>
+        <div className={styles.heroScrim} aria-hidden="true" />
+        <div className={`${styles.container} ${styles.heroInner}`}>
+          <div className={styles.heroCopy} data-entrance-group>
+            <h1 id="hero-heading" className={styles.heroHeading}>
+              <span className={styles.heroHeadingLine}>Corporate and industrial</span>{" "}
+              <span className={styles.heroHeadingLine}>healthcare</span>
+            </h1>
+            <p className={styles.heroDescription} data-entrance="hero">
+              Healthcare services for manufacturers, corporate organisations,
+              hospitals, diagnostic centres and institutions.
+            </p>
+            <div className={styles.heroActions} data-entrance="hero">
+              <ButtonLink href={getContactEnquiryHref()}>
+                <Users aria-hidden="true" size={18} />
+                Talk to our team
+              </ButtonLink>
+              <ButtonLink href="#services" variant="outline">Explore services</ButtonLink>
             </div>
-            <Photo
-              image={heroDirectorImage}
-              className={styles.heroPhoto}
-              sizes="(max-width: 360px) calc(100vw - 24px), (max-width: 760px) calc(100vw - 36px), (max-width: 1100px) 44vw, (max-width: 1600px) 42vw, 600px"
-              priority
-            />
           </div>
         </div>
+        <svg
+          className={styles.heroWave}
+          viewBox="0 0 1655 120"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <path d="M0 54 C310 135 590 2 900 62 C1160 112 1410 28 1655 48 L1655 120 L0 120 Z" fill="#163f72" />
+          <path d="M0 86 C310 167 590 34 900 94 C1160 144 1410 60 1655 80 L1655 120 L0 120 Z" fill="#f28a38" />
+        </svg>
       </section>
 
       <section className={styles.serviceTicker} aria-label="Our services">
@@ -164,7 +190,7 @@ export function HomepageRedesign() {
         </div>
       </section>
 
-      <section className={styles.services} aria-labelledby="services-heading">
+      <section className={styles.services} id="services" aria-labelledby="services-heading">
         <div className={styles.container}>
           <div className={styles.sectionHeading}>
             <div>
