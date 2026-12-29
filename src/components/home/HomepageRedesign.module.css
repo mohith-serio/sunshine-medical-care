@@ -1,5 +1,6 @@
 .home {
-  --home-space: clamp(36px, 3.6vw, 52px);
+  --home-space: clamp(32px, 2.8vw, 40px);
+  --home-heading-gap: 24px;
   color: var(--ink);
 }
 
@@ -174,7 +175,7 @@
 .contactCopy h2 {
   color: var(--blue-deep);
   font-size: clamp(32px, 4vw, 52px);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.1;
 }
@@ -185,6 +186,10 @@
   color: var(--muted);
   font-size: 17px;
   line-height: 1.65;
+}
+
+.companyCopy > h2 + p:not(.sectionLabel) {
+  margin-top: var(--home-heading-gap);
 }
 
 .companyCopy :global(.about-facts-strip) {
@@ -223,25 +228,11 @@
   align-items: end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 28px;
+  margin-bottom: var(--home-heading-gap);
 }
 
 .sectionHeading h2 {
   font-size: clamp(34px, 4vw, 54px);
-}
-
-.services .sectionHeading h2 {
-  font-weight: 700;
-}
-
-.services .sectionHeading h2::after {
-  display: block;
-  width: 72px;
-  height: 4px;
-  margin-top: 14px;
-  border-radius: 999px;
-  background: #e56b24;
-  content: "";
 }
 
 .services .sectionHeading p {
@@ -333,32 +324,6 @@
   font-weight: 700;
 }
 
-.featuredService {
-  grid-column: auto;
-  grid-row: auto;
-  background: var(--pale-blue);
-}
-
-.featuredService .serviceCopy {
-  justify-content: flex-start;
-  padding: 20px;
-}
-
-.featuredService .serviceNumber {
-  font-size: 15px;
-}
-
-.featuredService .serviceCopy h3 {
-  max-width: none;
-  font-size: clamp(18px, 1.45vw, 22px);
-  line-height: 1.25;
-}
-
-.featuredService .serviceCopy p {
-  max-width: none;
-  font-size: 14px;
-}
-
 .featuredPhotoService {
   grid-column: auto;
   grid-row: auto;
@@ -389,7 +354,7 @@
 }
 
 .audiences {
-  padding-block: 28px;
+  padding-block: var(--home-space);
   background: var(--surface);
 }
 
@@ -398,7 +363,7 @@
   align-items: end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 20px;
+  margin-bottom: var(--home-heading-gap);
 }
 
 .audienceEyebrow {
@@ -418,7 +383,7 @@
 .audienceHeadingRow h2 {
   color: var(--blue-deep);
   font-size: clamp(32px, 4vw, 52px);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.035em;
 }
@@ -460,6 +425,10 @@
 
 .audienceTile {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
   min-width: 0;
   overflow: hidden;
   border: 0;
@@ -469,7 +438,8 @@
 }
 
 .audiencePhotoTile {
-  height: 340px;
+  min-height: 340px;
+  padding: 18px 24px 20px;
 }
 
 .audiencePhotoTile[data-industry="manufacturing-and-industries"] {
@@ -483,7 +453,7 @@
 .audiencePhotoTile[data-industry="hospitals"],
 .audiencePhotoTile[data-industry="diagnostic-centres"],
 .audiencePhotoTile[data-industry="institutions"] {
-  height: 240px;
+  min-height: 240px;
   grid-column: span 4;
 }
 
@@ -531,40 +501,24 @@
 }
 
 .audienceTileNumber {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  top: 24px;
-  left: 24px;
-  color: #99500e;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: rgb(10 37 64 / 0.75);
+  color: white;
   font-size: 14px;
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
-.audienceTileNumber::after {
-  display: block;
-  width: 38px;
-  height: 3px;
-  margin-top: 8px;
-  border-radius: 999px;
-  background: var(--orange);
-  content: "";
-}
-
-.audiencePhotoTile .audienceTileNumber {
-  top: 18px;
-  color: #f28a38;
-  text-shadow: 0 2px 6px rgba(8, 37, 90, 0.72);
-}
-
 .audiencePhotoCopy,
 .audienceBrandCopy {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  right: 24px;
-  bottom: 20px;
-  left: 24px;
 }
 
 .audiencePhotoCopy h3,
@@ -609,8 +563,6 @@
 }
 
 .audienceBrandCopy {
-  position: relative;
-  margin-top: 48px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -682,7 +634,7 @@
 }
 
 .contact {
-  padding-block: 96px;
+  padding-block: var(--home-space);
   background: #eaf3fa;
   color: var(--blue-deep);
 }
@@ -695,29 +647,9 @@
   color: var(--orange-text);
 }
 
-.contactCopy h2 {
-  color: var(--blue-deep);
-  font-size: clamp(32px, 4vw, 52px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  position: relative;
-  width: fit-content;
-}
-
-.contactCopy h2::after {
-  content: "";
-  display: block;
-  width: 72px;
-  height: 4px;
-  margin-top: 14px;
-  border-radius: 999px;
-  background: #e56b24;
-}
-
 .contactCopy > p:not(.sectionLabel) {
   max-width: 48ch;
-  margin-top: 20px;
+  margin-top: var(--home-heading-gap);
   color: var(--muted);
   font-size: 16px;
   line-height: 1.6;
@@ -818,17 +750,17 @@
 }
 
 .teaser {
-  min-height: 122px;
   border-block: 1px solid #dbe6ef;
   background: white;
 }
 
 .teaserInner {
-  min-height: 120px;
+  min-height: 86px;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
+  padding-block: 10px;
 }
 
 .teaserHeader {
@@ -852,7 +784,7 @@
   align-items: center;
   padding-inline: 14px;
   border-radius: 999px;
-  background: #f4a25f;
+  background: #f4a6a6;
   color: var(--blue-deep);
   font-size: 13px;
   font-weight: 800;
@@ -1002,7 +934,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .featuredService,
   .featuredPhotoService {
     grid-column: auto;
     grid-row: auto;
@@ -1014,7 +945,7 @@
   }
 
   .audiencePhotoTile {
-    height: 300px;
+    min-height: 300px;
   }
 
   .audiencePhotoTile[data-industry="manufacturing-and-industries"],
@@ -1024,21 +955,17 @@
 
   .audiencePhotoTile[data-industry="hospitals"],
   .audiencePhotoTile[data-industry="diagnostic-centres"] {
-    height: 240px;
+    min-height: 240px;
     grid-column: span 6;
   }
 
   .audiencePhotoTile[data-industry="institutions"] {
-    height: 240px;
+    min-height: 240px;
     grid-column: span 12;
   }
 }
 
 @media (min-width: 768px) and (max-width: 900px) {
-  .audiencePhotoTile .audienceTileNumber {
-    display: none;
-  }
-
   .contact > .container {
     width: calc(100% - 40px);
   }
@@ -1080,7 +1007,7 @@
 
 @media (max-width: 760px) {
   .home {
-    --home-space: clamp(32px, 9vw, 40px);
+    --home-space: 32px;
   }
 
   .container {
@@ -1118,7 +1045,6 @@
 
   .sectionHeading {
     display: block;
-    margin-bottom: 20px;
   }
 
   .sectionHeading h2,
@@ -1133,7 +1059,6 @@
   }
 
   .serviceCard,
-  .featuredService,
   .featuredPhotoService {
     grid-column: auto;
     grid-row: auto;
@@ -1142,11 +1067,6 @@
 
   .featuredPhotoService {
     flex-direction: column;
-  }
-
-  .featuredService .serviceCopy {
-    min-height: 250px;
-    padding: 24px;
   }
 
   .featuredPhotoService .servicePhoto {
@@ -1174,10 +1094,8 @@
 
   @media (max-width: 900px) {
     .teaserInner {
-      min-height: 0;
       grid-template-columns: minmax(0, 1fr);
       gap: 4px;
-      padding-block: 0;
       justify-items: center;
       text-align: center;
       align-content: center;
@@ -1202,15 +1120,10 @@
     }
   }
 
-  .audiences {
-    padding-block: 24px;
-  }
-
   .audienceHeadingRow {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-    margin-bottom: 16px;
   }
 
   .audienceBento {
@@ -1224,7 +1137,7 @@
   .audiencePhotoTile[data-industry="hospitals"],
   .audiencePhotoTile[data-industry="diagnostic-centres"],
   .audiencePhotoTile[data-industry="institutions"] {
-    height: 320px;
+    min-height: 320px;
     grid-column: 1;
   }
 
@@ -1243,10 +1156,6 @@
 
   .audienceSeeAll {
     margin-top: 4px;
-  }
-
-  .contact {
-    padding-block: 48px;
   }
 
   .contactCopy h2 {

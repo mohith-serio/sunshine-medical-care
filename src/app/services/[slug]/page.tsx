@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArchImage } from "@/components/ui/ArchImage";
 import { Container } from "@/components/ui/Container";
+import { TeamButton } from "@/components/ui/TeamButton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { industries } from "@/data/industries";
 import { getService, services } from "@/data/services";
@@ -89,9 +90,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 Service information is indicative and subject to confirmation of scope and availability.
               </p>
               <div className="service-detail-actions">
-                <Link className="button button-primary" href={getContactEnquiryHref(service.slug)}>
-                  Talk to our team
-                </Link>
+                <TeamButton href={getContactEnquiryHref(service.slug)} />
                 <Link className="button button-outline" href="/services">All services</Link>
               </div>
             </div>

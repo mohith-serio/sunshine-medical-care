@@ -1,4 +1,5 @@
 import { Logo } from "@/components/ui/Logo";
+import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/data/site";
 import { services } from "@/data/services";
@@ -45,10 +46,12 @@ export function Footer() {
             © 2026 {site.name}
             {" · "}
             <a
+              className="developer-link"
               href="https://www.serio.social/"
               target="_blank"
               rel="noopener noreferrer"
             >
+              <Image src="/images/serio-social-logo-mark.png" alt="" width={18} height={18} />
               Developed by Serio Social
             </a>
             {" · "}Some images are illustrative.

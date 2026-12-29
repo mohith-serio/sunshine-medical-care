@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ArchImage } from "@/components/ui/ArchImage";
 import { Container } from "@/components/ui/Container";
+import { TeamButton } from "@/components/ui/TeamButton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { heroImage } from "@/data/hero-image";
 import { industries } from "@/data/industries";
@@ -44,7 +45,7 @@ export default function ServicesPage() {
               compliance, training and senior care service areas.
             </p>
             <div className="services-hero-actions">
-              <Link className="button button-primary" href={getContactEnquiryHref()}>Talk to our team</Link>
+              <TeamButton href={getContactEnquiryHref()} />
               <Link className="services-text-link" href="#service-list">
                 View service areas <ArrowRight size={18} aria-hidden="true" />
               </Link>
@@ -147,7 +148,7 @@ export default function ServicesPage() {
             <h2 id="services-cta-heading" data-entrance="heading">Start a conversation about your organisation</h2>
             <p>Share the service area you would like to discuss with our team.</p>
           </div>
-          <Link className="button button-primary" href={getContactEnquiryHref()}>Talk to our team</Link>
+          <TeamButton href={getContactEnquiryHref()} />
         </Container>
       </section>
     </main>

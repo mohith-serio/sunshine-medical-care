@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TeamButton } from "@/components/ui/TeamButton";
 import { getContactEnquiryHref } from "@/lib/enquiry";
 
 export const metadata: Metadata = {
@@ -20,9 +21,7 @@ export default function RedBoonPage() {
         <p style={{ marginTop: 18, maxWidth: 650 }}>
           Blood donation information is coming soon. For questions, please contact our team.
         </p>
-        <Link className="button button-primary" href={getContactEnquiryHref()} style={{ marginTop: 28 }}>
-          Talk to our team
-        </Link>
+        <TeamButton href={getContactEnquiryHref()} style={{ marginTop: 28 }} />
       </div>
     </main>
   );

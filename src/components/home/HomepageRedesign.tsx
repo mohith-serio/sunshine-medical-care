@@ -232,7 +232,6 @@ export function HomepageRedesign() {
           </div>
           <div className={styles.servicesGrid} data-entrance-group>
             {services.map((service) => {
-              const featured = service.slug === "ohc-management-services";
               const photoFeature = service.slug === "ambulance-subscription";
               const cardImage = service.cardImage.src
                 ? service.cardImage
@@ -242,7 +241,6 @@ export function HomepageRedesign() {
                 <Link
                   className={[
                     styles.serviceCard,
-                    featured ? styles.featuredService : "",
                     photoFeature ? styles.featuredPhotoService : "",
                     photoFeature ? styles.ambulanceService : "",
                   ].filter(Boolean).join(" ")}
