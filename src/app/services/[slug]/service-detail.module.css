@@ -65,9 +65,7 @@
   padding-inline: 24px;
 }
 
-/* Sized by the photo alone, so overlays share its box. */
 .heroVisual {
-  position: relative;
   overflow: hidden;
   border-radius: 20px;
 }

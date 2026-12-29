@@ -5,8 +5,10 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
 import { AboutFieldSection } from "@/components/about/AboutFieldSection";
 import { AboutPhoto } from "@/components/about/AboutPhoto";
+import { GuardiansSection } from "@/components/about/GuardiansSection";
 import { LeadershipSection } from "@/components/about/LeadershipSection";
 import { TeamSection } from "@/components/about/TeamSection";
+import styles from "@/components/about/About.module.css";
 import { FinalCTA } from "@/components/home/FinalCTA";
 import { aboutCopy, aboutImages } from "@/data/about";
 import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
@@ -29,53 +31,49 @@ export default function AboutPage() {
           ]),
         }}
       />
-      <section className="about-hero" aria-labelledby="about-page-heading">
-        <Container className="about-hero-layout">
-          <div className="about-hero-copy">
-            <nav className="breadcrumb" aria-label="Breadcrumb">
-              <Link href="/">Home</Link> <span aria-hidden="true">/</span> About
-            </nav>
-            <h1 id="about-page-heading">{aboutCopy.hero.heading}</h1>
-            <p>{aboutCopy.hero.description}</p>
+      <section className={styles.hero} aria-labelledby="about-page-heading">
+        <Container>
+          <nav className="breadcrumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link> <span aria-hidden="true">/</span> About
+          </nav>
+          <div className={styles.heroLayout}>
+            <div>
+              <h1 id="about-page-heading">{aboutCopy.hero.heading}</h1>
+              <p>{aboutCopy.hero.description}</p>
+            </div>
+            <AboutPhoto
+              image={aboutImages.hero}
+              className={styles.heroPhoto}
+              sizes="(max-width: 860px) min(600px, calc(100vw - 36px)), (max-width: 1290px) 47vw, 600px"
+              priority
+            />
           </div>
-          <AboutPhoto
-            image={aboutImages.hero}
-            className="about-hero-image"
-            sizes="(max-width: 360px) min(400px, calc(100vw - 24px)), (max-width: 760px) min(400px, calc(100vw - 36px)), (max-width: 1023px) min(560px, calc(100vw - 48px)), 560px"
-            priority
-          />
         </Container>
       </section>
 
-      <section className="about-story-section" aria-labelledby="about-story-heading">
-        <Container className="about-story-layout">
-          <div className="about-story-visual">
-            <AboutPhoto
-              image={aboutImages.story}
-              className="about-story-image"
-              sizes="(max-width: 360px) min(400px, calc(100vw - 24px)), (max-width: 760px) min(400px, calc(100vw - 36px)), (max-width: 1023px) min(500px, calc(100vw - 48px)), 500px"
-              objectPosition="35% 50%"
-            />
-          </div>
-          <div className="about-story-copy">
-            <p className="about-eyebrow">{aboutCopy.story.eyebrow}</p>
-            <h2 className="section-heading" id="about-story-heading">
+      <section className={styles.section} aria-labelledby="about-story-heading">
+        <Container className={styles.storyLayout}>
+          <AboutPhoto
+            image={aboutImages.story}
+            className={styles.storyPhoto}
+            sizes="(max-width: 480px) calc(100vw - 36px), 440px"
+          />
+          <div className={styles.storyCopy}>
+            <p className={styles.eyebrow}>{aboutCopy.story.eyebrow}</p>
+            <h2 id="about-story-heading" data-entrance="heading">
               {aboutCopy.story.heading.lead}
-              <span>{aboutCopy.story.heading.accent}</span>
+              {aboutCopy.story.heading.accent}
             </h2>
-            {aboutCopy.story.paragraphs.map((paragraph) => (
-              <p className="about-copy-paragraph" key={paragraph}>
-                {paragraph}
-              </p>
-            ))}
+            {aboutCopy.story.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             <AboutFactsStrip />
           </div>
         </Container>
       </section>
 
-      <AboutFieldSection />
       <LeadershipSection />
       <TeamSection />
+      <GuardiansSection />
+      <AboutFieldSection />
       <FinalCTA />
     </main>
   );

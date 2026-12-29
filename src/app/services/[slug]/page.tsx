@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Building2, Factory, Hospital, Microscope, School } from "lucide-react";
 import { notFound } from "next/navigation";
-import { EmergencyLights } from "@/components/services/EmergencyLights";
+import { ServiceBanner } from "@/components/services/ServiceBanner";
 import { ArchImage } from "@/components/ui/ArchImage";
 import { Container } from "@/components/ui/Container";
 import { ServiceCard } from "@/components/ui/ServiceCard";
@@ -88,30 +88,33 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           ],
         }}
       />
-      <section className={styles.hero}>
-        <Container>
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link> / <Link href="/services">Services</Link> / {service.name}
-          </nav>
-          <div className={styles.heroLayout}>
-            <div>
-              <p className="eyebrow">Service {service.number}</p>
-              <h1>{service.name}</h1>
-              <p className={styles.description}>{service.description}</p>
-              <div className={styles.actions}>
-                <TeamButton href={getContactEnquiryHref(service.slug)} />
-                <Link className={`button button-outline ${styles.pill}`} href="/services">
-                  All services
-                </Link>
+      {service.banner ? (
+        <ServiceBanner service={service} banner={service.banner} />
+      ) : (
+        <section className={styles.hero}>
+          <Container>
+            <nav className="breadcrumb" aria-label="Breadcrumb">
+              <Link href="/">Home</Link> / <Link href="/services">Services</Link> / {service.name}
+            </nav>
+            <div className={styles.heroLayout}>
+              <div>
+                <p className="eyebrow">Service {service.number}</p>
+                <h1>{service.name}</h1>
+                <p className={styles.description}>{service.description}</p>
+                <div className={styles.actions}>
+                  <TeamButton href={getContactEnquiryHref(service.slug)} />
+                  <Link className={`button button-outline ${styles.pill}`} href="/services">
+                    All services
+                  </Link>
+                </div>
+              </div>
+              <div className={styles.heroVisual}>
+                <ArchImage image={service.detailImage} className={styles.heroImage} priority />
               </div>
             </div>
-            <div className={styles.heroVisual}>
-              <ArchImage image={service.detailImage} className={styles.heroImage} priority />
-              {service.heroLights && <EmergencyLights {...service.heroLights} />}
-            </div>
-          </div>
-        </Container>
-      </section>
+          </Container>
+        </section>
+      )}
 
       <section className={styles.section} aria-labelledby="overview-heading">
         <Container className={styles.overview}>

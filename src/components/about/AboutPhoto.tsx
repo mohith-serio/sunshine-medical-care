@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ImageAsset } from "@/data/images";
+import styles from "./About.module.css";
 
 type AboutPhotoProps = {
   image: ImageAsset;
@@ -19,7 +20,7 @@ export function AboutPhoto({
   if (!image.src || !image.width || !image.height) return null;
 
   return (
-    <div className={`about-photo ${className}`}>
+    <div className={`${styles.photo} ${className}`}>
       <Image
         src={image.src}
         alt={image.alt}

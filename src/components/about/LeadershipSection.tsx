@@ -2,6 +2,7 @@ import { Container } from "@/components/ui/Container";
 import { AboutPhoto } from "@/components/about/AboutPhoto";
 import { aboutCopy } from "@/data/about";
 import { team } from "@/data/team";
+import styles from "./About.module.css";
 
 export function LeadershipSection() {
   const leaders = team.filter(
@@ -9,27 +10,28 @@ export function LeadershipSection() {
   );
 
   return (
-    <section className="about-leadership-section" aria-labelledby="about-leadership-heading">
-      <Container className="about-leadership-layout">
-        <div className="about-section-intro">
-          <h2 className="section-heading" id="about-leadership-heading">
+    <section
+      className={`${styles.section} ${styles.tinted}`}
+      aria-labelledby="about-leadership-heading"
+    >
+      <Container className={styles.leadershipLayout}>
+        <div className={styles.intro}>
+          <h2 id="about-leadership-heading" data-entrance="heading">
             {aboutCopy.leadership.heading}
           </h2>
           <p>{aboutCopy.leadership.description}</p>
         </div>
-        <div className="about-leadership-grid">
+        <div className={styles.leaders}>
           {leaders.map((member) => (
-            <article className="about-leader-card" key={member.slug}>
+            <article className={styles.person} key={member.slug}>
               <AboutPhoto
                 image={member.image}
-                className="about-leader-portrait"
-                sizes="(max-width: 320px) calc(100vw - 39px), 300px"
+                className={styles.portrait}
+                sizes="(max-width: 860px) 48vw, (max-width: 1200px) 30vw, 348px"
                 objectPosition={`${member.focalPoint.x}% ${member.focalPoint.y}%`}
               />
-              <div className="about-leader-caption">
-                <h3>{member.name}</h3>
-                <p>{member.role}</p>
-              </div>
+              <h3>{member.name}</h3>
+              <p>{member.role}</p>
             </article>
           ))}
         </div>

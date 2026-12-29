@@ -15,11 +15,26 @@ export type ServiceOffering = {
   text: string;
 };
 
-/** Light centres in photo pixels; tilt is the light bar's angle in degrees. */
-export type EmergencyLightPositions = {
-  blue: { x: number; y: number };
-  red: { x: number; y: number };
+/** Light centres and widths in photo pixels; tilt is the light bar's angle in degrees. */
+export type EmergencyLightLayout = {
+  blue: { x: number; y: number; width: number };
+  red: { x: number; y: number; width: number };
   tilt: number;
+};
+
+type BannerPhoto = {
+  src: string;
+  width: number;
+  height: number;
+  lights: EmergencyLightLayout;
+};
+
+export type ServiceBannerContent = {
+  tagline: string;
+  alt: string;
+  /** Shown from 1024px up. */
+  desktop: BannerPhoto;
+  mobile: BannerPhoto;
 };
 
 export type Service = {
@@ -31,8 +46,8 @@ export type Service = {
   cardImage: ImageAsset;
   overviewImage: ImageAsset;
   detailImage: ImageAsset;
-  /** Set only when the hero photo shows emergency lights to animate. */
-  heroLights?: EmergencyLightPositions;
+  /** Replaces the normal hero with a full-width banner. */
+  banner?: ServiceBannerContent;
   overviewHeading: string;
   overviewParagraphs: string[];
   relevantIndustries: IndustrySlug[];
@@ -51,19 +66,22 @@ const serviceTemplate = (
 ): Omit<Service, "faqs" | "offerings" | "relatedServiceSlugs"> => {
   const refreshedServiceImages = new Set([
     "ohc-management-services",
-    "ambulance-subscription",
     "healthcare-compliance-solutions",
     "insurance-services",
   ]);
   const refreshedImage = refreshedServiceImages.has(slug);
-  const cardPath = refreshedImage
-    ? `/images/services/${slug}.webp`
-    : slug === "cpr-first-aid-training"
+  const clientPhotos: Partial<Record<string, string>> = {
+    "ambulance-subscription": "/images/services/ambulance-clean-card.webp",
+    "senior-geriatric-care": "/images/services/senior-care-client.webp",
+  };
+  const sharedPath =
+    clientPhotos[slug] ?? (refreshedImage ? `/images/services/${slug}.webp` : undefined);
+  const cardPath =
+    sharedPath ??
+    (slug === "cpr-first-aid-training"
       ? `/images/${slug}-card.webp`
-      : `/images/services/${slug}-card.webp`;
-  const detailPath = refreshedImage
-    ? `/images/services/${slug}.webp`
-    : `/images/services/${slug}-detail.webp`;
+      : `/images/services/${slug}-card.webp`);
+  const detailPath = sharedPath ?? `/images/services/${slug}-detail.webp`;
 
   return {
     slug,
@@ -172,13 +190,38 @@ export const services: Service[] = [
       "Ambulance Subscription",
       "Subscription ambulance support for industries and corporate companies.",
       ["manufacturing-and-industries", "corporate-organisations", "institutions"],
-      "White ambulance with Sunshine Medical Care branding and its emergency lights on, parked outside a building.",
+      "Sunshine Medical Care ambulance parked outside a hospital emergency entrance.",
     ),
-    // Positions in the 1200x675 hero photo. Update them when the photo changes.
-    heroLights: {
-      blue: { x: 567, y: 95 },
-      red: { x: 698, y: 113 },
-      tilt: 8,
+    detailImage: processedImageAsset(
+      "/images/services/ambulance-night-desktop.webp",
+      "Sunshine Medical Care ambulance at night with its emergency lights on.",
+      2220,
+      740,
+    ),
+    banner: {
+      tagline: "For industries and corporate companies",
+      alt: "Sunshine Medical Care ambulance at night with its emergency lights on.",
+      // Update the light positions whenever a photo changes.
+      desktop: {
+        src: "/images/services/ambulance-night-desktop.webp",
+        width: 2220,
+        height: 740,
+        lights: {
+          blue: { x: 1751, y: 126, width: 76 },
+          red: { x: 1921, y: 118, width: 124 },
+          tilt: -3,
+        },
+      },
+      mobile: {
+        src: "/images/services/ambulance-night-mobile.webp",
+        width: 784,
+        height: 720,
+        lights: {
+          blue: { x: 315, y: 107, width: 76 },
+          red: { x: 485, y: 98, width: 124 },
+          tilt: -3,
+        },
+      },
     },
     overviewHeading: "Emergency support your workplace can plan for",
     overviewParagraphs: [
@@ -325,7 +368,7 @@ export const services: Service[] = [
       "Senior and Geriatric Care",
       "Care and support for older people, at our centre and at home.",
       ["institutions", "corporate-organisations"],
-      "Caregiver helping two older adults with an activity at a table.",
+      "Caregiver hugging an older woman seated at a table.",
     ),
     overviewHeading: "Caring support for older people",
     overviewParagraphs: [
