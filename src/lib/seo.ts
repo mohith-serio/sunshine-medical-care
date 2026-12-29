@@ -18,7 +18,7 @@ export function canonicalMetadata(
   description: string,
 ): Pick<Metadata, "alternates" | "openGraph" | "twitter"> {
   const url = canonicalUrl(path);
-  const socialTitle = `${title} | ${site.name}`;
+  const socialTitle = `${site.name} | ${title}`;
   const image = {
     url: site.openGraphImage,
     width: 1280,

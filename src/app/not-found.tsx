@@ -5,6 +5,17 @@ import { Container } from "@/components/ui/Container";
 export const metadata: Metadata = {
   title: "Page Not Found",
   description: "The page you requested could not be found.",
+  alternates: { canonical: undefined },
+  openGraph: undefined,
+  twitter: undefined,
+  robots: {
+    index: false,
+    follow: false,
+    googleBot: {
+      index: false,
+      follow: false,
+    },
+  },
 };
 
 export default function NotFound() {

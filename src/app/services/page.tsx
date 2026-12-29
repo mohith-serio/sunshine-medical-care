@@ -61,9 +61,9 @@ export default function ServicesPage() {
       <section className="section services-overview-list" id="service-list" aria-labelledby="service-list-heading">
         <Container>
           <div className="services-section-intro">
-            <p className="eyebrow">Our services</p>
-            <h2 className="section-heading" id="service-list-heading">Support for different workplace health needs</h2>
-            <p>Review the service areas and choose what you would like to discuss.</p>
+            <p className="eyebrow">What We Do</p>
+            <h2 className="section-heading" id="service-list-heading">Our Services</h2>
+            <p>Comprehensive healthcare solutions designed around your organisation&apos;s needs.</p>
           </div>
           <div className="services-grid" data-entrance-group>
             {services.map((service) => (

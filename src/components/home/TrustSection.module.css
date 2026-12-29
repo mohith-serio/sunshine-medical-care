@@ -6,8 +6,10 @@
 .heading {
   margin: 0 0 32px;
   color: var(--blue-deep);
-  font-size: clamp(30px, 3vw, 40px);
-  line-height: 1.12;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   position: relative;
   width: fit-content;
 }

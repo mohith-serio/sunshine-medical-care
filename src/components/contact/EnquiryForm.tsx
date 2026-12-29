@@ -314,12 +314,23 @@ export function EnquiryForm({
         </div>
         <div className="enquiry-actions">
           <button
-            className="button button-primary"
+            className="button button-whatsapp"
             type="button"
             disabled={openingMethod !== null}
             onClick={(event) => handleAction("whatsapp", event.currentTarget.form)}
           >
-            {openingMethod === "whatsapp" ? "Opening WhatsApp…" : "Continue with WhatsApp"}
+            <svg
+              className="whatsapp-icon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path
+                fill="currentColor"
+                d="M12.04 2a9.84 9.84 0 0 0-8.51 14.78L2.3 21.7l5.08-1.32A9.96 9.96 0 1 0 12.04 2Zm0 18.18a8.13 8.13 0 0 1-4.14-1.14l-.3-.18-3.02.79.8-2.94-.19-.31A8.17 8.17 0 1 1 12.04 20.18Zm4.48-6.12c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.56.12-.17.25-.64.8-.78.97-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.22-1.46-1.36-1.71-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.08s.89 2.41 1.01 2.58c.12.17 1.76 2.69 4.27 3.77.6.26 1.06.41 1.42.53.6.19 1.14.16 1.57.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.29Z"
+              />
+            </svg>
+            <span>{openingMethod === "whatsapp" ? "Opening WhatsApp…" : "Continue with WhatsApp"}</span>
           </button>
           <button
             className="button button-outline"

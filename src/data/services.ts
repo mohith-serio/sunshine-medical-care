@@ -49,26 +49,39 @@ const serviceTemplate = (
   | "planningConsiderations"
   | "processSteps"
   | "relatedServiceSlugs"
-> => ({
-  slug,
-  number,
-  name,
-  description,
-  status: "approved",
-  cardImage: imageAsset(
-    slug === "cpr-first-aid-training"
+> => {
+  const refreshedServiceImages = new Set([
+    "ohc-management-services",
+    "ambulance-subscription",
+    "healthcare-compliance-solutions",
+    "insurance-services",
+  ]);
+  const refreshedImage = refreshedServiceImages.has(slug);
+  const cardPath = refreshedImage
+    ? `/images/services/${slug}.webp`
+    : slug === "cpr-first-aid-training"
       ? `/images/${slug}-card.webp`
-      : `/images/services/${slug}-card.webp`,
-    imageAlt,
-  ),
-  overviewImage: processedImageAsset(`/images/services/${slug}-card.webp`, imageAlt, 1600, 900),
-  detailImage: processedImageAsset(`/images/services/${slug}-detail.webp`, imageAlt, 1440, 1080),
-  imageLabel,
-  imageDisclosure,
-  overviewHeading: "",
-  overviewParagraphs: [],
-  relevantIndustries,
-});
+      : `/images/services/${slug}-card.webp`;
+  const detailPath = refreshedImage
+    ? `/images/services/${slug}.webp`
+    : `/images/services/${slug}-detail.webp`;
+
+  return {
+    slug,
+    number,
+    name,
+    description,
+    status: "approved",
+    cardImage: imageAsset(cardPath, imageAlt),
+    overviewImage: processedImageAsset(cardPath, imageAlt, 1200, 675),
+    detailImage: processedImageAsset(detailPath, imageAlt, 1200, 675),
+    imageLabel,
+    imageDisclosure,
+    overviewHeading: "",
+    overviewParagraphs: [],
+    relevantIndustries,
+  };
+};
 
 export const services: Service[] = [
   {
@@ -78,9 +91,9 @@ export const services: Service[] = [
       "OHC Management Services",
       "Management support for Occupational Health Centres at the workplace.",
       ["manufacturing-and-industries"],
-      "Original illustration of a generic occupational health centre.",
-      "Original illustration",
-      "Original illustration for context; it does not depict a Sunshine Medical Care facility or its equipment.",
+      "Illustrative photograph of occupational health centre equipment and a workplace health checklist.",
+      "Illustrative photo",
+      "Illustrative image for context; it does not depict a Sunshine Medical Care facility or its equipment.",
     ),
     overviewHeading: "Plan an occupational health centre around your site",
     overviewParagraphs: [
@@ -195,9 +208,9 @@ export const services: Service[] = [
       "Ambulance Subscription",
       "Subscription-based ambulance support for organisations.",
       ["manufacturing-and-industries", "hospitals"],
-      "Original illustration of a generic ambulance vehicle.",
-      "Original illustration",
-      "Original illustration only; it is not a photograph of a Sunshine Medical Care vehicle or fleet.",
+      "Illustrative photograph of an ambulance with Sunshine Medical Care branding.",
+      "Illustrative photo",
+      "Illustrative image for context; it does not represent a Sunshine Medical Care vehicle or fleet.",
     ),
     overviewHeading: "Discuss an ongoing ambulance support arrangement",
     overviewParagraphs: [
@@ -223,7 +236,7 @@ export const services: Service[] = [
     faqs: [
       { question: "Which locations are covered?", answer: "Coverage depends on location and availability and must be confirmed for the organisation before an arrangement is agreed." },
       { question: "Are response times guaranteed?", answer: "No response-time commitment is stated here. Any service levels, dispatch process and limitations must be confirmed in writing." },
-      { question: "Does the illustration show your fleet?", answer: "No. The ambulance artwork is an original illustration and does not depict a Sunshine Medical Care vehicle." },
+      { question: "Does the image show your fleet?", answer: "No. The ambulance image is illustrative and does not depict a Sunshine Medical Care vehicle." },
     ],
     relatedServiceSlugs: ["ohc-management-services", "health-checkups", "senior-geriatric-care"],
   },
@@ -234,9 +247,9 @@ export const services: Service[] = [
       "Healthcare Compliance & Solutions",
       "Help organising workplace healthcare compliance needs.",
       ["manufacturing-and-industries"],
-      "Original illustration of a healthcare checklist and shield.",
-      "Original illustration",
-      "Original illustration only; it is not a certificate, compliance approval or legal document.",
+      "Illustrative photograph of healthcare compliance checklists and reference binders.",
+      "Illustrative photo",
+      "Illustrative image for context; it is not a certificate, compliance approval or legal document.",
     ),
     overviewHeading: "Organise workplace healthcare requirements",
     overviewParagraphs: [
@@ -312,9 +325,9 @@ export const services: Service[] = [
       "Insurance Services",
       "Insurance-related support for organisations and their people.",
       ["corporate-organisations"],
-      "Original illustration of a generic health insurance document.",
-      "Original illustration",
-      "Original illustration only; it does not represent an insurer, policy, benefit or coverage decision.",
+      "Illustrative photograph of insurance plans, a health policy and supporting documents.",
+      "Illustrative photo",
+      "Illustrative image for context; it does not represent an insurer, policy, benefit or coverage decision.",
     ),
     overviewHeading: "Discuss insurance-related support needs",
     overviewParagraphs: [
