@@ -1265,23 +1265,24 @@ p { margin: 0; text-wrap: pretty; }
 
 .footer-content {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.78fr) minmax(0, 1.05fr) minmax(250px, 1.1fr);
+  grid-template-columns: minmax(232px, 0.9fr) minmax(80px, 0.5fr) minmax(0, 1.9fr) minmax(230px, 1.1fr);
   align-items: start;
-  gap: clamp(24px, 3vw, 48px);
-  padding-block: 56px 28px;
+  gap: 24px clamp(24px, 2.5vw, 40px);
+  padding-block: 36px 18px;
 }
 
 .footer-content h2 {
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   color: #f28a38;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .footer-content nav {
   display: grid;
-  gap: 8px;
-  font-size: 15px;
+  row-gap: 6px;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .footer-services {
@@ -1310,27 +1311,31 @@ p { margin: 0; text-wrap: pretty; }
 .footer-brand > p {
   margin-top: 12px;
   color: rgb(255 255 255 / 0.78);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .copyright {
   grid-column: 1 / -1;
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: 24px;
   border-top: 1px solid rgb(255 255 255 / 0.2);
-  padding-top: 20px;
-  font-size: 15px;
+  padding-top: 14px;
+  font-size: 13px;
 }
 
 .footer-contact {
   display: grid;
   align-content: start;
-  gap: 8px;
+  gap: 6px;
   min-width: 0;
-  font-size: 15px;
+  font-size: 14px;
+  line-height: 1.45;
 }
+
+/* The grid gap adds to this margin; together they match the other headings. */
+.footer-contact h2 { margin-bottom: 4px; }
 
 .footer-contact p {
   color: rgb(255 255 255 / 0.78);
@@ -2597,8 +2602,10 @@ p { margin: 0; text-wrap: pretty; }
   .form-grid { grid-template-columns: 1fr; }
   .enquiry-actions { grid-template-columns: 1fr; }
   .footer-content { grid-template-columns: 1fr; }
-  .footer-services { grid-template-columns: 1fr; }
-  .copyright { grid-column: auto; flex-direction: column; }
+  .footer-content nav { row-gap: 8px; }
+  .footer-contact { gap: 8px; }
+  .footer-contact h2 { margin-bottom: 2px; }
+  .copyright { grid-column: auto; flex-direction: column; gap: 8px; }
   .sticky-mobile-cta { display: none !important; }
   .floating-whatsapp { display: none; }
   .mobile-action-bar {

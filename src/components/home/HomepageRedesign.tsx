@@ -193,29 +193,6 @@ export function HomepageRedesign() {
         </svg>
       </section>
 
-      <section className={styles.serviceTicker} aria-label="Our services">
-        <div
-          className={styles.serviceTickerViewport}
-          role="region"
-          aria-label="Service names"
-          tabIndex={0}
-        >
-          <div className={styles.serviceTickerTrack}>
-            {[false, true].map((duplicate) => (
-              <ul
-                className={styles.serviceTickerList}
-                aria-hidden={duplicate || undefined}
-                key={String(duplicate)}
-              >
-                {services.map((service) => (
-                  <li key={service.slug}>{service.name}</li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className={styles.company} aria-labelledby="company-heading">
         <div className={`${styles.container} ${styles.companyGrid}`}>
           {founder && (
@@ -249,7 +226,6 @@ export function HomepageRedesign() {
         <div className={styles.container}>
           <div className={styles.sectionHeading}>
             <div>
-              <p className={styles.sectionLabel}>What We Do</p>
               <h2 id="services-heading" data-entrance="heading">Our Services</h2>
               <p>Comprehensive healthcare solutions designed around your organisation&apos;s needs.</p>
             </div>
