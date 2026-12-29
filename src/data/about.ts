@@ -4,9 +4,9 @@ export const aboutCopy = {
   metadataDescription:
     "About Sunshine Medical Care, a corporate and industrial healthcare partner founded in 2017 and based in Bangalore.",
   hero: {
-    heading: "About Sunshine Medical Care",
+    heading: "A trusted corporate and industrial healthcare partner",
     description:
-      "A corporate and industrial healthcare partner, focused on people, workplace safety and timely care.",
+      "We help industries and corporate companies look after the safety and health of their employees, from everyday care to emergencies.",
   },
   story: {
     eyebrow: "Our story",
@@ -30,7 +30,7 @@ export const aboutCopy = {
       "A glimpse of our on-ground healthcare, training and workplace programmes.",
     captions: [
       "Health awareness session",
-      "Workplace health awareness session",
+      "Workplace training session",
       "Health awareness programme",
     ],
   },
@@ -42,6 +42,11 @@ export const aboutCopy = {
     heading: "Our team",
     description: "The people behind Sunshine Medical Care.",
   },
+  guardians: {
+    heading: "Guardians of Hope",
+    description:
+      "Meet the nurses, ambulance drivers and support staff who bring care to workplaces every day.",
+  },
   homepage: {
     eyebrow: "About Sunshine Medical Care",
     founderCaption: "Dr Vageesh, CEO & Founder",
@@ -51,20 +56,20 @@ export const aboutCopy = {
 
 export const aboutImages = {
   hero: imageAsset(
-    "/images/about/about-hero.webp",
-    "People attending a workplace health presentation.",
+    "/images/about/about-hero-training.webp",
+    "Employees attending a workplace health and safety training session.",
   ),
   story: imageAsset(
-    "/images/about/about-story.webp",
-    "A presenter speaking to employees during a workplace health session.",
+    "/images/about/about-story-training.webp",
+    "Dr Vageesh leading a first-aid training session for employees.",
   ),
   fieldSession: imageAsset(
     "/images/about/field-health-session.webp",
     "A presenter addressing a seated group during a health session.",
   ),
-  fieldWorkplace: imageAsset(
-    "/images/about/field-workplace-session.webp",
-    "Employees attending a workplace health session.",
+  fieldTraining: imageAsset(
+    "/images/about/field-training-session.webp",
+    "Employees seated at a workplace training session.",
   ),
   fieldProgramme: imageAsset(
     "/images/about/field-health-programme.webp",

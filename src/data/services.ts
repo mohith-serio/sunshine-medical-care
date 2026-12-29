@@ -1,5 +1,5 @@
 import type { IndustrySlug } from "./industries";
-import { imageAsset, processedImageAsset, type ImageAsset } from "./images";
+import { processedImageAsset, type ImageAsset } from "./images";
 
 export type DraftStatus =
   | "approved"
@@ -8,6 +8,33 @@ export type DraftStatus =
 export type ServiceFAQ = {
   question: string;
   answer: string;
+};
+
+export type ServiceOffering = {
+  title: string;
+  text: string;
+};
+
+/** Light centres and widths in photo pixels; tilt is the light bar's angle in degrees. */
+export type EmergencyLightLayout = {
+  blue: { x: number; y: number; width: number };
+  red: { x: number; y: number; width: number };
+  tilt: number;
+};
+
+type BannerPhoto = {
+  src: string;
+  width: number;
+  height: number;
+  lights: EmergencyLightLayout;
+};
+
+export type ServiceBannerContent = {
+  tagline: string;
+  alt: string;
+  /** Shown from 1024px up. */
+  desktop: BannerPhoto;
+  mobile: BannerPhoto;
 };
 
 export type Service = {
@@ -19,64 +46,185 @@ export type Service = {
   cardImage: ImageAsset;
   overviewImage: ImageAsset;
   detailImage: ImageAsset;
-  imageLabel: string;
-  imageDisclosure: string;
+  /** Replaces the normal hero with a full-width banner. */
+  banner?: ServiceBannerContent;
   overviewHeading: string;
   overviewParagraphs: string[];
   relevantIndustries: IndustrySlug[];
-  involvement: [string, string, string];
-  benefits: [string, string, string];
-  planningConsiderations: [string, string, string];
-  processSteps: [string, string, string];
-  faqs: [ServiceFAQ, ServiceFAQ, ServiceFAQ];
+  offerings: ServiceOffering[];
+  faqs: ServiceFAQ[];
   relatedServiceSlugs: [string, string, string];
 };
 
+type ServiceSlug =
+  | "ohc-management-services"
+  | "health-checkups"
+  | "diagnostic-services"
+  | "ambulance-subscription"
+  | "healthcare-compliance-solutions"
+  | "hospital-diagnostic-centre-manpower-solutions"
+  | "insurance-services"
+  | "cpr-first-aid-training"
+  | "senior-geriatric-care";
+
+type ServicePhoto = {
+  path: string;
+  width: number;
+  height: number;
+  alt: string;
+};
+
+/** Card photos appear on every service card; page photos at the top of the service page. */
+const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhoto }> = {
+  "ohc-management-services": {
+    card: {
+      path: "/images/services/ai-01-ohc-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Nurse checking a factory worker's blood pressure in a workplace health room.",
+    },
+    page: {
+      path: "/images/services/ai-01-ohc-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Nurse checking a factory worker's blood pressure in a workplace health room.",
+    },
+  },
+  "health-checkups": {
+    card: {
+      path: "/images/services/ai-02-checkup-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Doctor listening to an employee's chest during a workplace health checkup.",
+    },
+    page: {
+      path: "/images/services/ai-02-checkup-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Doctor listening to an employee's chest during a workplace health checkup.",
+    },
+  },
+  "diagnostic-services": {
+    card: {
+      path: "/images/services/ai-03-diagnostics-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Lab technician placing a blood sample into an analyser.",
+    },
+    page: {
+      path: "/images/services/ai-03-diagnostics-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Lab technician placing a blood sample into an analyser.",
+    },
+  },
+  "ambulance-subscription": {
+    card: {
+      path: "/images/services/ambulance-clean-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Sunshine Medical Care ambulance parked outside a hospital emergency entrance.",
+    },
+    page: {
+      path: "/images/services/ambulance-night-desktop.webp",
+      width: 2220,
+      height: 740,
+      alt: "Sunshine Medical Care ambulance at night with its emergency lights on.",
+    },
+  },
+  "healthcare-compliance-solutions": {
+    card: {
+      path: "/images/services/ai-05-compliance-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Two healthcare professionals reviewing documents at a desk.",
+    },
+    page: {
+      path: "/images/services/ai-05-compliance-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Two healthcare professionals reviewing documents at a desk.",
+    },
+  },
+  "hospital-diagnostic-centre-manpower-solutions": {
+    card: {
+      path: "/images/services/ai-06-manpower-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Four healthcare professionals standing together in a hospital corridor.",
+    },
+    page: {
+      path: "/images/services/ai-06-manpower-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Four healthcare professionals standing together in a hospital corridor.",
+    },
+  },
+  "insurance-services": {
+    card: {
+      path: "/images/services/ai-07-insurance-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Adviser explaining a document to a business owner in an office.",
+    },
+    page: {
+      path: "/images/services/ai-07-insurance-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Adviser explaining a document to a business owner in an office.",
+    },
+  },
+  "cpr-first-aid-training": {
+    card: {
+      path: "/images/cpr-first-aid-training-card.webp",
+      width: 600,
+      height: 338,
+      alt: "Trainer speaking to seated employees at a first-aid session, with a CPR manikin on a table.",
+    },
+    page: {
+      path: "/images/cpr-first-aid-training-detail.webp",
+      width: 500,
+      height: 375,
+      alt: "Trainer standing beside a table with a CPR manikin.",
+    },
+  },
+  "senior-geriatric-care": {
+    card: {
+      path: "/images/services/senior-care-client.webp",
+      width: 1200,
+      height: 675,
+      alt: "Caregiver hugging an older woman seated at a table.",
+    },
+    page: {
+      path: "/images/services/senior-care-client.webp",
+      width: 1200,
+      height: 675,
+      alt: "Caregiver hugging an older woman seated at a table.",
+    },
+  },
+};
+
+const serviceImage = ({ path, width, height, alt }: ServicePhoto): ImageAsset =>
+  processedImageAsset(path, alt, width, height);
+
 const serviceTemplate = (
-  slug: string,
+  slug: ServiceSlug,
   number: string,
   name: string,
   description: string,
   relevantIndustries: IndustrySlug[],
-  imageAlt: string,
-  imageLabel: string,
-  imageDisclosure: string,
-): Omit<
-  Service,
-  | "benefits"
-  | "faqs"
-  | "involvement"
-  | "planningConsiderations"
-  | "processSteps"
-  | "relatedServiceSlugs"
-> => {
-  const refreshedServiceImages = new Set([
-    "ohc-management-services",
-    "ambulance-subscription",
-    "healthcare-compliance-solutions",
-    "insurance-services",
-  ]);
-  const refreshedImage = refreshedServiceImages.has(slug);
-  const cardPath = refreshedImage
-    ? `/images/services/${slug}.webp`
-    : slug === "cpr-first-aid-training"
-      ? `/images/${slug}-card.webp`
-      : `/images/services/${slug}-card.webp`;
-  const detailPath = refreshedImage
-    ? `/images/services/${slug}.webp`
-    : `/images/services/${slug}-detail.webp`;
+): Omit<Service, "faqs" | "offerings" | "relatedServiceSlugs"> => {
+  const photos = servicePhotos[slug];
 
   return {
     slug,
     number,
     name,
     description,
-    status: "approved",
-    cardImage: imageAsset(cardPath, imageAlt),
-    overviewImage: processedImageAsset(cardPath, imageAlt, 1200, 675),
-    detailImage: processedImageAsset(detailPath, imageAlt, 1200, 675),
-    imageLabel,
-    imageDisclosure,
+    status: "draft-needs-client-approval",
+    cardImage: serviceImage(photos.card),
+    overviewImage: serviceImage(photos.card),
+    detailImage: serviceImage(photos.page),
     overviewHeading: "",
     overviewParagraphs: [],
     relevantIndustries,
@@ -89,37 +237,27 @@ export const services: Service[] = [
       "ohc-management-services",
       "01",
       "OHC Management Services",
-      "Management support for Occupational Health Centres at the workplace.",
-      ["manufacturing-and-industries"],
-      "Illustrative photograph of occupational health centre equipment and a workplace health checklist.",
-      "Illustrative photo",
-      "Illustrative image for context; it does not depict a Sunshine Medical Care facility or its equipment.",
+      "Setup and management of Occupational Health Centres at your workplace.",
+      ["manufacturing-and-industries", "corporate-organisations"],
     ),
-    overviewHeading: "Plan an occupational health centre around your site",
+    overviewHeading: "An Occupational Health Centre at your workplace",
     overviewParagraphs: [
-      "Discuss how an Occupational Health Centre could fit your workplace, workforce and operating context.",
-      "Clinical scope, staffing, equipment, schedules and responsibilities need to be agreed before delivery.",
+      "We set up and manage Occupational Health Centres for factories and corporate companies, following the Factories Act, 1948 and the standards that apply to your industry.",
+      "Our team supports staffing, equipment, records and day-to-day running, so your employees have care close to where they work.",
     ],
-    involvement: ["Workplace and workforce needs", "Centre scope and responsibilities", "Operational coordination"],
-    benefits: [
-      "A defined service scope may help teams understand what is included.",
-      "Agreed locations and schedules can support practical planning.",
-      "Clear responsibilities can make coordination easier to discuss.",
-    ],
-    planningConsiderations: [
-      "Confirm the clinical services and operating hours in scope.",
-      "Agree staffing, equipment and who supplies each item.",
-      "Set documentation and escalation responsibilities.",
-    ],
-    processSteps: [
-      "Share the site and workforce context.",
-      "Discuss scope, resources and responsibilities.",
-      "Confirm an operating plan before delivery.",
+    offerings: [
+      { title: "OHC setup and management", text: "Planning, setting up and running a health centre at your workplace." },
+      { title: "Healthcare staffing", text: "Factory Medical Officers, occupational health nurses, paramedical staff and backup cover." },
+      { title: "Equipment and consumables", text: "Examination beds, oxygen, nebulisers, first-aid kits, emergency medicines and everyday supplies." },
+      { title: "Biomedical waste support", text: "Help with licensing, safe segregation, record keeping and disposal tracking." },
+      { title: "Compliance and documentation", text: "Daily logs, injury reports, monthly statistics, medical exam summaries and audit support." },
+      { title: "Health surveillance and wellness", text: "Pre-employment and periodic medical exams, ergonomic reviews and vaccination drives." },
     ],
     faqs: [
-      { question: "Does this include a clinic at our facility?", answer: "This page does not confirm a specific facility or fit-out. The location, equipment and service scope should be discussed and confirmed before an arrangement is agreed." },
-      { question: "Which staff or equipment are included?", answer: "Roles, qualifications, equipment and availability depend on the agreed scope and must be confirmed for each organisation." },
-      { question: "How do we begin?", answer: "Use the enquiry form to share your workplace context and the support you would like to discuss." },
+      { question: "Can you set up a new health centre or take over an existing one?", answer: "We help with both. Tell us about your workplace, number of employees and current facilities, and we will suggest a suitable arrangement." },
+      { question: "Which staff can you provide?", answer: "We can provide Factory Medical Officers, occupational health nurses and paramedical staff such as ANM, GNM and EMT, along with backup cover. The team depends on your workforce and shifts." },
+      { question: "Do you help with records and inspections?", answer: "Yes. We help maintain daily logs, injury reports, monthly statistics and medical exam summaries, and support your audits and internal inspections." },
+      { question: "Can you supply medicines and equipment?", answer: "Yes. We can supply medical equipment, first-aid materials, medicines and consumables for your health centre." },
     ],
     relatedServiceSlugs: ["health-checkups", "diagnostic-services", "healthcare-compliance-solutions"],
   },
@@ -128,37 +266,25 @@ export const services: Service[] = [
       "health-checkups",
       "02",
       "Health Checkups",
-      "Health checkups organised around your workforce.",
-      ["corporate-organisations", "institutions"],
-      "Illustrative photograph of a healthcare worker measuring a patient's blood pressure.",
-      "Illustrative photo",
-      "Illustrative photo only; the person, patient and equipment shown are not represented as Sunshine Medical Care staff, clients or equipment.",
+      "Pre-employment and on-site health checkups for your workforce.",
+      ["manufacturing-and-industries", "corporate-organisations", "institutions"],
     ),
-    overviewHeading: "A checkup plan shaped around your workforce",
+    overviewHeading: "Health checkups planned around your workforce",
     overviewParagraphs: [
-      "Workplace health checkups can be discussed around the organisation's needs, participant groups and work patterns.",
-      "Specific assessments, locations, staffing, equipment and result handling need confirmation before a programme is agreed.",
+      "We organise pre-employment screening, annual health checkups and on-site health camps for industries and corporate companies.",
+      "Plans can be customised to your employees' roles, your schedule and the tests you need, with a focus on early detection and a healthier workforce.",
     ],
-    involvement: ["Workforce groups and requirements", "Screening scope discussion", "Scheduling and participation planning"],
-    benefits: [
-      "Planning around work patterns may help coordinate participation.",
-      "A defined checkup scope can clarify what an arrangement includes.",
-      "Agreed follow-up steps can give teams a clearer process to discuss.",
-    ],
-    planningConsiderations: [
-      "Confirm the assessments, participant groups and exclusions.",
-      "Agree how consent and health information will be handled.",
-      "Plan dates, locations and any space or equipment requirements.",
-    ],
-    processSteps: [
-      "Share workforce and timing requirements.",
-      "Discuss suitable checkup scope and arrangements.",
-      "Confirm participation, information handling and next steps.",
+    offerings: [
+      { title: "Pre-employment screening", text: "Blood sugar, haemogram, urine analysis, blood grouping, ECG, chest X-ray, and physician and eye consultations." },
+      { title: "On-site health camps", text: "Checkups carried out at your workplace by our healthcare team." },
+      { title: "Annual health checkups", text: "Regular checkups that help identify health concerns early." },
+      { title: "Customised plans", text: "Choose the tests and packages that suit your roles and requirements." },
     ],
     faqs: [
-      { question: "Which health assessments are available?", answer: "The specific assessments and any eligibility criteria should be confirmed with the team before a programme is agreed." },
-      { question: "Can checkups be arranged at our workplace?", answer: "Workplace arrangements can be discussed. Location, staffing, equipment and scheduling are subject to confirmation." },
-      { question: "How is health information handled?", answer: "Information handling, consent and access responsibilities must be agreed before any checkup programme begins." },
+      { question: "Can you conduct checkups at our workplace?", answer: "Yes. We organise on-site health checkup camps. We will discuss the space, schedule and number of employees with you beforehand." },
+      { question: "What does a pre-employment checkup include?", answer: "It can include blood sugar, complete haemogram, urine analysis, blood grouping, ECG, chest X-ray, and physician and ophthalmologist consultations. You can adjust the list to your needs." },
+      { question: "Can we choose different tests for different roles?", answer: "Yes. Plans can be customised by job role, age group or your company policy." },
+      { question: "Where are specialised tests done?", answer: "Specialised screening is carried out through partner diagnostic centres or hospitals." },
     ],
     relatedServiceSlugs: ["ohc-management-services", "diagnostic-services", "senior-geriatric-care"],
   },
@@ -167,37 +293,23 @@ export const services: Service[] = [
       "diagnostic-services",
       "03",
       "Diagnostic Services",
-      "Diagnostic support for organisations and institutions.",
-      ["hospitals", "diagnostic-centres", "institutions"],
-      "Illustrative photograph of a laboratory worker using a microscope.",
-      "Illustrative photo",
-      "Illustrative photo only; it does not depict a Sunshine Medical Care laboratory, employee or available equipment.",
+      "Laboratory, imaging and cardiac tests through our partner centres.",
+      ["manufacturing-and-industries", "corporate-organisations", "hospitals", "diagnostic-centres"],
     ),
-    overviewHeading: "Coordinate diagnostic support around real requirements",
+    overviewHeading: "Reliable diagnostic support for your people",
     overviewParagraphs: [
-      "Organisations and healthcare institutions can discuss diagnostic support based on the tests or workflows they need to coordinate.",
-      "Specific tests, equipment, locations, staffing and reporting timelines are not assumed and need to be confirmed during scoping.",
+      "We arrange laboratory tests, imaging and specialist diagnostics through our partner centres, supported by pathologists, radiologists and trained staff.",
+      "Our focus is on accurate reports, timely coordination and care that puts people first.",
     ],
-    involvement: ["Test and workflow requirements", "Collection or onsite arrangements", "Reporting and follow-up planning"],
-    benefits: [
-      "A clear test list can make service discussions more focused.",
-      "Agreed workflow responsibilities may support coordination.",
-      "Defined reporting expectations can clarify operational next steps.",
-    ],
-    planningConsiderations: [
-      "Confirm which tests and services are available for the request.",
-      "Agree equipment, collection and responsibility requirements.",
-      "Set expected reporting timelines and result pathways.",
-    ],
-    processSteps: [
-      "Describe the diagnostic need and setting.",
-      "Review feasible workflows and responsibilities.",
-      "Confirm tests, timelines and reporting arrangements.",
+    offerings: [
+      { title: "Pathology and lab tests", text: "Routine and specialised laboratory testing." },
+      { title: "Radiology and imaging", text: "Imaging services arranged through partner centres." },
+      { title: "Cardiac and specialty tests", text: "Heart and other specialist investigations." },
     ],
     faqs: [
-      { question: "Which tests are included?", answer: "Test availability and scope vary by requirement and must be confirmed before any service is represented as available." },
-      { question: "Is diagnostic equipment provided?", answer: "Equipment, locations and responsibilities depend on the agreed arrangement and should be confirmed during planning." },
-      { question: "Who receives and reviews results?", answer: "Reporting, access and clinical review responsibilities must be agreed for the specific workflow." },
+      { question: "Which tests can you arrange?", answer: "We arrange pathology, radiology, cardiac and specialty tests. Share your list and we will confirm what is available." },
+      { question: "Can diagnostics be combined with health checkups?", answer: "Yes. Diagnostic tests can be included in pre-employment, annual or on-site health checkup plans." },
+      { question: "How will we receive the reports?", answer: "We will agree how and when reports are shared, and who can access them, before the tests begin." },
     ],
     relatedServiceSlugs: ["health-checkups", "ohc-management-services", "healthcare-compliance-solutions"],
   },
@@ -206,37 +318,49 @@ export const services: Service[] = [
       "ambulance-subscription",
       "04",
       "Ambulance Subscription",
-      "Subscription-based ambulance support for organisations.",
-      ["manufacturing-and-industries", "hospitals"],
-      "Illustrative photograph of an ambulance with Sunshine Medical Care branding.",
-      "Illustrative photo",
-      "Illustrative image for context; it does not represent a Sunshine Medical Care vehicle or fleet.",
+      "Subscription ambulance support for industries and corporate companies.",
+      ["manufacturing-and-industries", "corporate-organisations", "institutions"],
     ),
-    overviewHeading: "Discuss an ongoing ambulance support arrangement",
+    banner: {
+      tagline: "For industries and corporate companies",
+      alt: "Sunshine Medical Care ambulance at night with its emergency lights on.",
+      // Update the light positions whenever a photo changes.
+      desktop: {
+        src: "/images/services/ambulance-night-desktop.webp",
+        width: 2220,
+        height: 740,
+        lights: {
+          blue: { x: 1751, y: 126, width: 76 },
+          red: { x: 1921, y: 118, width: 124 },
+          tilt: -3,
+        },
+      },
+      mobile: {
+        src: "/images/services/ambulance-night-mobile.webp",
+        width: 784,
+        height: 720,
+        lights: {
+          blue: { x: 315, y: 107, width: 76 },
+          red: { x: 485, y: 98, width: 124 },
+          tilt: -3,
+        },
+      },
+    },
+    overviewHeading: "Emergency support your workplace can plan for",
     overviewParagraphs: [
-      "A subscription-based model can be discussed for a workplace or organisation considering ambulance support.",
-      "Coverage, operating hours, response arrangements, availability and terms depend on the location and an agreed scope.",
+      "Our ambulance subscription gives industries and corporate companies a planned way to support employees in a medical emergency.",
+      "Packages can be customised for your workplace. The service also suits schools, colleges, business parks, housing societies and gated communities.",
     ],
-    involvement: ["Coverage area and operating hours", "Subscription scope and terms", "Escalation and contact planning"],
-    benefits: [
-      "An agreed service outline may clarify the support being considered.",
-      "Defined coverage and hours can make planning discussions more specific.",
-      "Named contacts and escalation steps can support operational coordination.",
-    ],
-    planningConsiderations: [
-      "Confirm the operating area, hours and service availability.",
-      "Agree any response or dispatch commitments in writing.",
-      "Verify fleet, staffing, escalation and subscription terms.",
-    ],
-    processSteps: [
-      "Share the locations and hours to be considered.",
-      "Discuss availability, coverage and service terms.",
-      "Confirm contacts and escalation arrangements in writing.",
+    offerings: [
+      { title: "BLS, ALS and ICU ambulances", text: "Different levels of support for different medical needs." },
+      { title: "Emergency response", text: "Ambulance support for urgent situations at your workplace." },
+      { title: "Planned patient transport", text: "Hospital transfers and patient movement with trained staff." },
     ],
     faqs: [
-      { question: "Which locations are covered?", answer: "Coverage depends on location and availability and must be confirmed for the organisation before an arrangement is agreed." },
-      { question: "Are response times guaranteed?", answer: "No response-time commitment is stated here. Any service levels, dispatch process and limitations must be confirmed in writing." },
-      { question: "Does the image show your fleet?", answer: "No. The ambulance image is illustrative and does not depict a Sunshine Medical Care vehicle." },
+      { question: "What types of ambulance are available?", answer: "We provide Basic Life Support (BLS), Advanced Life Support (ALS) and ICU ambulances." },
+      { question: "Can the subscription be customised?", answer: "Yes. Packages can be planned around your location, number of employees and working hours." },
+      { question: "Who is this service suitable for?", answer: "It suits factories, corporate offices, business parks, schools, colleges, housing societies and gated communities." },
+      { question: "Can we book an ambulance for a planned transfer?", answer: "Yes. We support planned hospital transfers and patient transport as well as emergencies." },
     ],
     relatedServiceSlugs: ["ohc-management-services", "health-checkups", "senior-geriatric-care"],
   },
@@ -245,37 +369,24 @@ export const services: Service[] = [
       "healthcare-compliance-solutions",
       "05",
       "Healthcare Compliance & Solutions",
-      "Help organising workplace healthcare compliance needs.",
-      ["manufacturing-and-industries"],
-      "Illustrative photograph of healthcare compliance checklists and reference binders.",
-      "Illustrative photo",
-      "Illustrative image for context; it is not a certificate, compliance approval or legal document.",
+      "Licensing, accreditation and compliance support for healthcare setups.",
+      ["manufacturing-and-industries", "hospitals", "diagnostic-centres"],
     ),
-    overviewHeading: "Organise workplace healthcare requirements",
+    overviewHeading: "Clear guidance for healthcare compliance",
     overviewParagraphs: [
-      "Discuss how workplace healthcare requirements are organised and documented in the context of your organisation.",
-      "Applicable rules and legal interpretation should be confirmed with qualified advisers or authorities; no certification or compliance outcome is implied.",
+      "We support clinics, hospitals, diagnostic centres and workplaces with healthcare registrations, licences and documentation.",
+      "From preparing applications to planning accreditation, our team helps you understand what is needed and keep the process moving.",
     ],
-    involvement: ["Stated requirements and context", "Documentation and coordination planning", "Responsibilities and next steps"],
-    benefits: [
-      "A defined requirements list can make planning discussions clearer.",
-      "Documented responsibilities may support more consistent coordination.",
-      "A scoped conversation can help identify questions for qualified advisers.",
-    ],
-    planningConsiderations: [
-      "Confirm which requirements apply to the organisation and location.",
-      "Identify who is responsible for legal interpretation and decisions.",
-      "Agree what documentation or coordination is actually in scope.",
-    ],
-    processSteps: [
-      "Share the requirements and workplace context.",
-      "Separate coordination needs from legal or regulatory advice.",
-      "Confirm responsibilities and any agreed support.",
+    offerings: [
+      { title: "Registrations and licences", text: "Support for KPME, pollution board, fire safety, biomedical waste, trade licence and labour registration." },
+      { title: "Accreditation guidance", text: "Preparation support for NABH, QCI and ISO, and guidance on schemes such as Ayushman Bharat and Yashaswini." },
+      { title: "Hospital development consultancy", text: "Project planning, layout guidance and equipment evaluation." },
+      { title: "Hospital and pharmacy audits", text: "Reviews that help you find and fix gaps." },
     ],
     faqs: [
-      { question: "Does this service provide legal advice?", answer: "No legal advice or regulatory determination is represented here. Applicable requirements should be confirmed with qualified advisers or the relevant authority." },
-      { question: "Does it certify that our workplace is compliant?", answer: "No compliance certification or outcome is promised. Any assessment or documentation scope must be agreed separately." },
-      { question: "What information should we share first?", answer: "Share the workplace context and the requirements you would like to discuss, without sending sensitive personal health information." },
+      { question: "Which registrations can you help with?", answer: "We support applications such as KPME, pollution board, fire safety, biomedical waste, trade licence and labour registration." },
+      { question: "Do you support new hospitals and clinics?", answer: "Yes. We can help with planning, layout guidance, equipment evaluation and registrations." },
+      { question: "Do you guarantee approval?", answer: "No. Approvals are decided by the relevant authority. We help you prepare your application and documents properly." },
     ],
     relatedServiceSlugs: ["ohc-management-services", "diagnostic-services", "hospital-diagnostic-centre-manpower-solutions"],
   },
@@ -284,37 +395,23 @@ export const services: Service[] = [
       "hospital-diagnostic-centre-manpower-solutions",
       "06",
       "Hospital & Diagnostic Centre Manpower Solutions",
-      "Manpower support for hospitals and diagnostic centres.",
+      "Trained healthcare staff for hospitals and diagnostic centres.",
       ["hospitals", "diagnostic-centres"],
-      "Illustrative photograph of a surgical team working in an operating room.",
-      "Illustrative photo",
-      "Illustrative photo only; the people shown are not represented as Sunshine Medical Care personnel or available candidates.",
     ),
-    overviewHeading: "Discuss role-based staffing requirements",
+    overviewHeading: "Healthcare staff when you need them",
     overviewParagraphs: [
-      "Hospitals and diagnostic centres can discuss role-based manpower requirements and the operating context in which support is needed.",
-      "Roles, qualifications, availability, employment terms and any verification steps must be confirmed before an arrangement is represented.",
+      "We provide trained healthcare professionals to hospitals, diagnostic centres, clinics and imaging centres across Karnataka.",
+      "Choose full-time, contract, temporary or emergency staffing to keep your services running smoothly.",
     ],
-    involvement: ["Roles, shifts and service setting", "Required qualifications and experience", "Availability and coordination discussion"],
-    benefits: [
-      "A clear role brief may help focus staffing discussions.",
-      "Agreed qualifications can clarify what a candidate search requires.",
-      "Defined shift and coordination needs can support operational planning.",
-    ],
-    planningConsiderations: [
-      "Confirm roles, credentials and any required registrations.",
-      "Agree volumes, shifts, location and supervision responsibilities.",
-      "Verify candidate availability, checks and employment terms.",
-    ],
-    processSteps: [
-      "Describe the roles and working patterns required.",
-      "Confirm qualifications, supervision and verification needs.",
-      "Discuss availability and terms before any placement decision.",
+    offerings: [
+      { title: "Full-time staffing", text: "Skilled technical and non-technical staff for ongoing roles." },
+      { title: "Contract staffing", text: "Daily, weekly or monthly support." },
+      { title: "Emergency and backup staffing", text: "Cover for urgent needs and staff absences." },
     ],
     faqs: [
-      { question: "Which roles can be discussed?", answer: "Roles and availability depend on the organisation's requirements and must be confirmed before a specific position is represented as supported." },
-      { question: "Are qualifications and registrations verified?", answer: "Verification requirements and responsibilities should be agreed for each role before any candidate is considered." },
-      { question: "Can you confirm staffing timelines?", answer: "No timeline is guaranteed here. Availability depends on role, location and the agreed requirements." },
+      { question: "Which roles can you fill?", answer: "We supply nursing, paramedical, technical and administrative staff. Share the role and we will confirm availability." },
+      { question: "Do you offer short-term staffing?", answer: "Yes. Contract staff can be arranged on a daily, weekly or monthly basis." },
+      { question: "Which areas do you cover?", answer: "We support hospitals, diagnostic centres and clinics across Karnataka." },
     ],
     relatedServiceSlugs: ["diagnostic-services", "healthcare-compliance-solutions", "ohc-management-services"],
   },
@@ -323,37 +420,25 @@ export const services: Service[] = [
       "insurance-services",
       "07",
       "Insurance Services",
-      "Insurance-related support for organisations and their people.",
-      ["corporate-organisations"],
-      "Illustrative photograph of insurance plans, a health policy and supporting documents.",
-      "Illustrative photo",
-      "Illustrative image for context; it does not represent an insurer, policy, benefit or coverage decision.",
+      "Insurance support for businesses, assets and employees.",
+      ["manufacturing-and-industries", "corporate-organisations"],
     ),
-    overviewHeading: "Discuss insurance-related support needs",
+    overviewHeading: "Insurance support that starts with your needs",
     overviewParagraphs: [
-      "Organisations can discuss insurance-related support requirements for people in their workforce or service settings.",
-      "No insurer, product, eligibility decision or coverage is represented here. Provider details and policy terms must be confirmed directly with the relevant insurer or provider.",
+      "We begin by understanding your business, assets and risks, then help you compare suitable insurance options.",
+      "Our support continues after you choose a policy, with help on renewals, claims and coordination.",
     ],
-    involvement: ["Requirements and intended audience", "Information needed for next steps", "Provider or insurer coordination discussion"],
-    benefits: [
-      "A structured requirements discussion may clarify what an organisation is seeking.",
-      "Keeping provider information and policy terms visible can support informed review.",
-      "Clear next steps can help direct questions to the relevant insurer or provider.",
-    ],
-    planningConsiderations: [
-      "Clarify the type of cover or support being considered.",
-      "Confirm provider, eligibility and any exclusions directly.",
-      "Review policy terms, limitations and claims processes with the insurer.",
-    ],
-    processSteps: [
-      "Describe the organisation's insurance-related needs.",
-      "Identify the information and provider questions to resolve.",
-      "Confirm eligibility and terms directly with the insurer or provider.",
+    offerings: [
+      { title: "Business and commercial", text: "Marine, machinery breakdown, contractor's all risk, erection all risk, business interruption and keyman insurance." },
+      { title: "Property and assets", text: "Shop, office, factory, fire and burglary insurance." },
+      { title: "Liability", text: "Public, product, employer's, professional indemnity, and directors and officers insurance." },
+      { title: "Motor", text: "Commercial vehicle, goods carrier and fleet insurance." },
+      { title: "Policy and claims support", text: "Help with policy issue, renewals, claims and coordination." },
     ],
     faqs: [
-      { question: "Which insurance products are available?", answer: "No specific insurer or product is listed here. Options and availability must be confirmed with the relevant provider." },
-      { question: "Does this confirm policy coverage?", answer: "No. Eligibility, exclusions, benefits and coverage are determined by the insurer or provider and should be verified directly." },
-      { question: "What should we share in an enquiry?", answer: "Share the general organisational requirement. Do not send sensitive personal, medical or policy information through an initial enquiry." },
+      { question: "How do you help us choose a policy?", answer: "We look at your business and risks, then explain the options, features and key points so you can compare them." },
+      { question: "Do you help with claims and renewals?", answer: "Yes. We assist with renewals, claims and coordination with the insurer." },
+      { question: "Who decides the final cover and claim?", answer: "The insurer does. Cover, exclusions and claims depend on the policy terms, so please read them before you buy." },
     ],
     relatedServiceSlugs: ["senior-geriatric-care", "healthcare-compliance-solutions", "ohc-management-services"],
   },
@@ -362,49 +447,24 @@ export const services: Service[] = [
       "cpr-first-aid-training",
       "08",
       "CPR & First Aid Training",
-      "Training to help teams prepare to respond to emergencies.",
-      ["corporate-organisations", "institutions"],
-      "Client-provided photo of a first-aid training session.",
-      "Client-provided photo",
-      "Client-provided image of a CPR and first-aid training setting.",
+      "Hands-on emergency training for your teams.",
+      ["manufacturing-and-industries", "corporate-organisations", "institutions", "hospitals"],
     ),
-    overviewImage: processedImageAsset(
-      "/images/cpr-first-aid-training-card.webp",
-      "Employees attending a client-provided workplace first-aid training session.",
-      600,
-      338,
-    ),
-    detailImage: processedImageAsset(
-      "/images/cpr-first-aid-training-detail.webp",
-      "Client-provided first-aid training setting.",
-      500,
-      375,
-    ),
-    overviewHeading: "Prepare teams to respond to emergencies",
+    overviewHeading: "Help your team act with confidence",
     overviewParagraphs: [
-      "Teams can discuss CPR and first-aid training based on their participant group, setting and learning requirements.",
-      "Course content, instructor qualifications, delivery arrangements and any certification should be confirmed for each request.",
+      "Our practical training teaches employees how to respond to medical emergencies until professional help arrives.",
+      "Sessions use hands-on practice and real-life scenarios, and can be planned for workplaces, institutions and healthcare teams.",
     ],
-    involvement: ["Participant group and learning needs", "Course scope and practical arrangements", "Timing and delivery coordination"],
-    benefits: [
-      "A shared session may help teams discuss response roles.",
-      "Defined course content can set expectations before training.",
-      "Practical planning can help align participant numbers and timing.",
-    ],
-    planningConsiderations: [
-      "Confirm the course level, content and intended participants.",
-      "Agree location, class size, equipment and schedule.",
-      "Verify instructor credentials and certification availability.",
-    ],
-    processSteps: [
-      "Share participant numbers and training goals.",
-      "Confirm course scope, format and instructor requirements.",
-      "Agree the date, location and any certification details.",
+    offerings: [
+      { title: "CPR and AED", text: "Chest compressions and safe use of an automated external defibrillator." },
+      { title: "First aid", text: "Practical first-aid skills for the workplace and home." },
+      { title: "Basic Life Support (BLS)", text: "For healthcare workers and workplace response teams." },
+      { title: "Advanced life support (ACLS)", text: "For healthcare professionals." },
     ],
     faqs: [
-      { question: "Are certifications included?", answer: "Certification availability and issuing body are not confirmed here and must be verified before they are included in an offering." },
-      { question: "Can training be planned for our team?", answer: "Team requirements can be discussed. Group size, course level, location and schedule need confirmation." },
-      { question: "What should we include in an enquiry?", answer: "Share your preferred timing, approximate participant group and the training topic you would like to discuss." },
+      { question: "Can training be held at our workplace?", answer: "Yes. Share your location, number of participants and preferred dates, and we will plan a session." },
+      { question: "Is the training practical?", answer: "Yes. Participants learn through hands-on practice and scenarios." },
+      { question: "Will participants receive a certificate?", answer: "Tell us which course you need and we will confirm the certificate and issuing body before you book." },
     ],
     relatedServiceSlugs: ["health-checkups", "ohc-management-services", "senior-geriatric-care"],
   },
@@ -413,37 +473,23 @@ export const services: Service[] = [
       "senior-geriatric-care",
       "09",
       "Senior and Geriatric Care",
-      "Healthcare support focused on older people.",
+      "Care and support for older people, at our centre and at home.",
       ["institutions", "corporate-organisations"],
-      "Illustrative photograph of a caregiver supporting older adults.",
-      "Illustrative photo",
-      "Illustrative photo only; the people shown are not represented as Sunshine Medical Care staff or clients.",
     ),
-    overviewHeading: "Discuss healthcare support for older adults",
+    overviewHeading: "Caring support for older people",
     overviewParagraphs: [
-      "Organisations serving older people can discuss support needs, care settings and the roles involved.",
-      "Care scope, clinical oversight, staffing and availability must be confirmed; this service information is not individual medical advice.",
+      "We provide care for older people with respect, patience and attention to their daily needs.",
+      "Senior care is available at our centre and at home, and geriatric care is available at our centre.",
     ],
-    involvement: ["Care setting and support needs", "Roles and coordination requirements", "Escalation and availability discussion"],
-    benefits: [
-      "A needs-led discussion may help clarify support priorities.",
-      "Agreed responsibilities can make coordination easier to plan.",
-      "Defined escalation arrangements can clarify who to contact.",
-    ],
-    planningConsiderations: [
-      "Describe the setting and support needs without sharing sensitive records.",
-      "Confirm clinical oversight, consent and information responsibilities.",
-      "Agree staffing, availability and escalation arrangements.",
-    ],
-    processSteps: [
-      "Share the care setting and general support needs.",
-      "Discuss roles, coordination and oversight requirements.",
-      "Confirm scope, availability and escalation contacts.",
+    offerings: [
+      { title: "Senior care at home", text: "Support in familiar surroundings." },
+      { title: "Senior care at our centre", text: "Care and support from our team." },
+      { title: "Geriatric care", text: "Healthcare support for older people at our centre." },
     ],
     faqs: [
-      { question: "Who may discuss this service?", answer: "Organisations and institutions considering healthcare support for older people can share their general requirements." },
-      { question: "Does this page provide medical advice?", answer: "No. The page describes an organisational service area and is not individual medical advice or a care plan." },
-      { question: "What care arrangements are available?", answer: "Care scope, staffing, clinical oversight and availability depend on the specific requirements and must be confirmed." },
+      { question: "Is care available at home?", answer: "Yes. Senior care can be arranged at home or at our centre." },
+      { question: "How do we choose the right type of care?", answer: "Tell us about the person's general needs and we will talk through the options with you." },
+      { question: "What should we share in the first enquiry?", answer: "Share the location, the type of support needed and a contact number. Please do not send medical records at this stage." },
     ],
     relatedServiceSlugs: ["insurance-services", "health-checkups", "ambulance-subscription"],
   },

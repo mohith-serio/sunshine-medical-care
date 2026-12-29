@@ -2,12 +2,17 @@ import Image, { getImageProps } from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Brain,
   Building2,
+  Factory,
+  HeartPulse,
   Mail,
   MapPin,
   Microscope,
+  PersonRunning,
   Phone,
   School,
+  UserRound,
   Users,
 } from "lucide-react";
 import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
@@ -17,6 +22,7 @@ import { PhoneActions } from "@/components/contact/PhoneActions";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { TrustSection } from "@/components/home/TrustSection";
 import { ButtonLink } from "@/components/ui/Button";
+import { ServiceCard } from "@/components/ui/ServiceCard";
 import { getService, services } from "@/data/services";
 import { industries } from "@/data/industries";
 import { team } from "@/data/team";
@@ -73,49 +79,99 @@ function RelatedServices({ slugs }: { slugs: string[] }) {
   );
 }
 
+// Drawn in hundredths of the heading's font size, so the arc scales with the
+// heading and keeps the same clearance from the text and the doctor.
+function HeroIconArc() {
+  return (
+    <svg
+      className={styles.heroIcons}
+      viewBox="450 -360 820 380"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path className={styles.heroIconRing} d="M530 -85A335 265 0 0 1 1194 -92" />
+      <g className={styles.heroIconSoft}>
+        <circle cx="530" cy="-85" r="58" fill="#a9c8e8" />
+        <UserRound x={497} y={-118} width={66} height={66} fill="#fff" stroke="#fff" strokeWidth={1} />
+      </g>
+      <g className={styles.heroIconSoft}>
+        <circle cx="642" cy="-226" r="60" fill="#a3c4e8" />
+        <Factory x={608} y={-262} width={68} height={68} fill="#fff" stroke="#a3c4e8" strokeWidth={2.2} />
+      </g>
+      <g className={styles.heroIconSoft}>
+        <circle cx="860" cy="-290" r="60" fill="#8fcfae" />
+        <PersonRunning x={823} y={-327} width={74} height={74} stroke="#fff" strokeWidth={2.2} />
+      </g>
+      <g className={styles.heroIconSoft}>
+        <circle cx="850" cy="-122" r="96" fill="#a5dcd6" />
+        <HeartPulse x={785} y={-186} width={130} height={130} fill="#fff" stroke="#a5dcd6" strokeWidth={1.3} />
+      </g>
+      <g className={styles.heroIconSoft}>
+        <circle cx="1076" cy="-222" r="60" fill="#b39ad6" />
+        <svg x="1036" y="-264" width="80" height="80" viewBox="0 0 24 24">
+          <g fill="#fff" stroke="#b39ad6" strokeWidth="0.7">
+            {[-66, 66, -34, 34, 0].map((angle) => (
+              <path
+                key={angle}
+                d="M12 5.2c2 2.2 3 4.5 3 6.8 0 2.5-1 4.7-3 6.5-2-1.8-3-4-3-6.5 0-2.3 1-4.6 3-6.8z"
+                transform={`rotate(${angle} 12 18.5)`}
+              />
+            ))}
+          </g>
+        </svg>
+      </g>
+      <g className={styles.heroIconSoft}>
+        <circle cx="1194" cy="-92" r="60" fill="#52b4e4" />
+        <Brain x={1158} y={-128} width={72} height={72} stroke="#fff" strokeWidth={1.6} />
+      </g>
+    </svg>
+  );
+}
+
 export function HomepageRedesign() {
   const founder = team.find((member) => member.slug === "dr-vageesh");
-  const {
-    props: { srcSet: desktopHeroSrcSet },
-  } = getImageProps({
-    alt: "Doctor consulting with a patient",
-    width: 1200,
-    height: 675,
-    quality: 80,
-    src: "/images/hero-consultation-desktop.webp",
+  const heroAlt = "Doctor consulting with a patient";
+  // The desktop photo is always twice as wide as the hero is tall
+  // (--hero-height in the stylesheet).
+  const { props: desktopHero } = getImageProps({
+    alt: heroAlt,
+    width: 1774,
+    height: 887,
+    sizes: "(min-width: 1861px) 1600px, (min-width: 1117px) 86vw, 960px",
+    src: "/images/hero-doctor-patient-desktop.webp",
   });
-  const {
-    props: { srcSet: mobileHeroSrcSet, ...mobileHeroImageProps },
-  } = getImageProps({
-    alt: "Doctor consulting with a patient",
-    width: 540,
-    height: 675,
-    quality: 80,
-    preload: true,
-    src: "/images/hero-consultation-mobile.webp",
+  const { props: mobileHero } = getImageProps({
+    alt: heroAlt,
+    width: 887,
+    height: 887,
+    sizes: "100vw",
+    loading: "eager",
+    fetchPriority: "high",
+    src: "/images/hero-doctor-patient-mobile.webp",
   });
 
   return (
     <main className={styles.home}>
       <section className={styles.hero} id="hero" aria-labelledby="hero-heading">
         <picture className={styles.heroMedia}>
-          <source media="(min-width: 768px)" srcSet={desktopHeroSrcSet} />
-          <img
-            {...mobileHeroImageProps}
-            alt="Doctor consulting with a patient"
-            srcSet={mobileHeroSrcSet}
-            className={styles.heroImage}
+          <source
+            media="(min-width: 1024px)"
+            srcSet={desktopHero.srcSet}
+            sizes={desktopHero.sizes}
+            width={desktopHero.width}
+            height={desktopHero.height}
           />
+          <img {...mobileHero} alt={heroAlt} className={styles.heroImage} />
         </picture>
-        <div className={styles.heroScrim} aria-hidden="true" />
         <div className={`${styles.container} ${styles.heroInner}`}>
           <div className={styles.heroCopy} data-entrance-group>
+            <HeroIconArc />
             <h1 id="hero-heading" className={styles.heroHeading}>
               <span className={styles.heroHeadingLine}>Corporate and industrial</span>{" "}
               <span className={styles.heroHeadingLine}>healthcare</span>
             </h1>
             <p className={styles.heroDescription} data-entrance="hero">
-              Healthcare services for manufacturers, corporate organisations,
+              Healthcare services for manufacturers, corporate companies,
               hospitals, diagnostic centres and institutions.
             </p>
             <div className={styles.heroActions} data-entrance="hero">
@@ -136,29 +192,6 @@ export function HomepageRedesign() {
           <path d="M0 54 C310 135 590 2 900 62 C1160 112 1410 28 1655 48 L1655 120 L0 120 Z" fill="#163f72" />
           <path d="M0 86 C310 167 590 34 900 94 C1160 144 1410 60 1655 80 L1655 120 L0 120 Z" fill="#f28a38" />
         </svg>
-      </section>
-
-      <section className={styles.serviceTicker} aria-label="Our services">
-        <div
-          className={styles.serviceTickerViewport}
-          role="region"
-          aria-label="Service names"
-          tabIndex={0}
-        >
-          <div className={styles.serviceTickerTrack}>
-            {[false, true].map((duplicate) => (
-              <ul
-                className={styles.serviceTickerList}
-                aria-hidden={duplicate || undefined}
-                key={String(duplicate)}
-              >
-                {services.map((service) => (
-                  <li key={service.slug}>{service.name}</li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
       </section>
 
       <section className={styles.company} aria-labelledby="company-heading">
@@ -194,50 +227,18 @@ export function HomepageRedesign() {
         <div className={styles.container}>
           <div className={styles.sectionHeading}>
             <div>
-              <p className={styles.sectionLabel}>What We Do</p>
               <h2 id="services-heading" data-entrance="heading">Our Services</h2>
               <p>Comprehensive healthcare solutions designed around your organisation&apos;s needs.</p>
             </div>
           </div>
           <div className={styles.servicesGrid} data-entrance-group>
-            {services.map((service) => {
-              const featured = service.slug === "ohc-management-services";
-              const photoFeature = service.slug === "ambulance-subscription";
-              const cardImage = service.cardImage.src
-                ? service.cardImage
-                : service.overviewImage;
-
-              return (
-                <Link
-                  className={[
-                    styles.serviceCard,
-                    featured ? styles.featuredService : "",
-                    photoFeature ? styles.featuredPhotoService : "",
-                    photoFeature ? styles.ambulanceService : "",
-                  ].filter(Boolean).join(" ")}
-                  href={`/services/${service.slug}`}
-                  key={service.slug}
-                  prefetch={false}
-                  data-entrance="card"
-                >
-                  {cardImage.src && (
-                    <Photo
-                      image={cardImage}
-                      className={styles.servicePhoto}
-                      sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) 48vw, 640px"
-                    />
-                  )}
-                  <div className={styles.serviceCopy}>
-                    <span className={styles.serviceNumber}>{service.number}</span>
-                    <h3>{service.name}</h3>
-                    <p>{service.description}</p>
-                    <span className={styles.serviceAction}>
-                      View service <ArrowRight aria-hidden="true" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
+            {services.map((service) => (
+              <ServiceCard
+                service={service}
+                sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1100px) 48vw, 640px"
+                key={service.slug}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -248,7 +249,7 @@ export function HomepageRedesign() {
             <div>
               <h2 id="audiences-heading" data-entrance="heading">Who we work with</h2>
               <p className={styles.audienceSubtitle}>
-                Healthcare support for organisations, facilities and institutions.
+                Healthcare support for industries, corporate companies, facilities and institutions.
               </p>
             </div>
             <Link className={styles.audienceSeeAll} href="/industries">
@@ -269,12 +270,6 @@ export function HomepageRedesign() {
                         : industry.slug === "diagnostic-centres"
                           ? "04"
                           : "05";
-                const imageSize =
-                  industry.slug === "manufacturing-and-industries"
-                    ? { width: 1280, height: 640 }
-                    : industry.slug === "corporate-organisations"
-                      ? { width: 740, height: 416 }
-                      : { width: 800, height: 450 };
                 const Watermark =
                   industry.slug === "hospitals"
                     ? Building2
@@ -299,30 +294,19 @@ export function HomepageRedesign() {
                         className={styles.audienceImage}
                         src={imageSrc}
                         alt={industry.image?.alt ?? ""}
-                        width={imageSize.width}
-                        height={imageSize.height}
+                        width={industry.image?.width ?? undefined}
+                        height={industry.image?.height ?? undefined}
                         sizes={
                           industry.slug === "hospitals" ||
-                          industry.slug === "diagnostic-centres" ||
-                          industry.slug === "institutions"
-                            ? "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) 48vw, (max-width: 1440px) 32vw, 420px"
-                            : industry.slug === "manufacturing-and-industries"
-                              ? "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) calc(100vw - 48px), (max-width: 1440px) 66vw, 900px"
-                              : "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) calc(100vw - 48px), (max-width: 1440px) 34vw, 520px"
+                          industry.slug === "diagnostic-centres"
+                            ? "(max-width: 760px) 480px, (max-width: 1100px) 48vw, 520px"
+                            : industry.slug === "institutions"
+                              ? "(max-width: 760px) 480px, (max-width: 1100px) calc(100vw - 48px), 520px"
+                              : industry.slug === "manufacturing-and-industries"
+                                ? "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) calc(100vw - 48px), (max-width: 1440px) 66vw, 900px"
+                                : "(max-width: 767px) calc(100vw - 36px), (max-width: 1099px) calc(100vw - 48px), (max-width: 1440px) 34vw, 520px"
                         }
                         loading="lazy"
-                        style={{
-                          objectPosition:
-                            industry.slug === "manufacturing-and-industries"
-                              ? "56% 28%"
-                              : industry.slug === "corporate-organisations"
-                                ? "78% 58%"
-                                : industry.slug === "hospitals"
-                                  ? "42% 55%"
-                                  : industry.slug === "diagnostic-centres"
-                                    ? "34% 50%"
-                                    : "50% 50%",
-                        }}
                       />
                     ) : (
                       <Watermark className={styles.audienceWatermark} aria-hidden="true" />

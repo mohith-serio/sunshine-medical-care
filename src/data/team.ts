@@ -71,7 +71,7 @@ export const team: TeamMember[] = [
   },
   {
     slug: "uday",
-    name: "Uday",
+    name: "Uday Kumar",
     role: "Marketing Head",
     sourceFile: "Uday(Marketing Head- our team).png",
     focalPoint: { x: 50, y: 40 },

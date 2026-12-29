@@ -33,6 +33,7 @@ type ImageJob = {
   sourceRegionPercent?: PercentageRegion;
   privacyRegions?: PrivacyRegion[];
   privacyRegionsPercent?: PercentageRegion[];
+  quality?: number;
 };
 
 const sourceDirectory = join("assets", "source");
@@ -131,7 +132,26 @@ const serviceJobs: ImageJob[] = serviceVisuals.flatMap(({ slug, ...visual }) => 
   },
 ]);
 
+const heroPhotoJobs: ImageJob[] = [
+  {
+    source: join(heroSourceDirectory, "hero-doctor-patient.png"),
+    output: join("public", "images", "hero-doctor-patient-desktop.webp"),
+    width: 1774,
+    height: 887,
+    quality: 88,
+  },
+  {
+    source: join(heroSourceDirectory, "hero-doctor-patient.png"),
+    output: join("public", "images", "hero-doctor-patient-mobile.webp"),
+    width: 887,
+    height: 887,
+    sourceRegion: { left: 780, top: 0, width: 887, height: 887 },
+    quality: 88,
+  },
+];
+
 const jobs: ImageJob[] = [
+  ...heroPhotoJobs,
   {
     source: join(heroSourceDirectory, "hero-photograph.png"),
     output: join("public", "images", "hero-consultation-desktop.webp"),
@@ -397,7 +417,7 @@ async function processJob(job: ImageJob): Promise<void> {
       position: "centre",
       withoutEnlargement: true,
     })
-    .webp({ quality: 80 })
+    .webp({ quality: job.quality ?? 80 })
     .toFile(output);
 
   console.log(
@@ -485,13 +505,30 @@ async function processLogo(): Promise<void> {
   console.log(`${relative(process.cwd(), faviconOutput).replaceAll(sep, "/")}: 64x64 icon`);
 }
 
+async function processHeroPhoto(): Promise<void> {
+  const source = heroPhotoJobs[0].source;
+  if (!existsSync(source)) {
+    console.error(`Missing required original: ${source.replaceAll(sep, "/")}`);
+    process.exitCode = 1;
+    return;
+  }
+  for (const job of heroPhotoJobs) {
+    await processJob(job);
+  }
+}
+
 async function processImages(): Promise<void> {
+  const heroPhotoOnly = process.argv.includes("--hero-photo");
   const aboutOnly = process.argv.includes("--about");
   const servicesOnly = process.argv.includes("--services");
   const industriesOnly = process.argv.includes("--industries");
-  if ([aboutOnly, servicesOnly, industriesOnly].filter(Boolean).length > 1) {
-    console.error("Choose only one of --about, --services or --industries.");
+  if ([heroPhotoOnly, aboutOnly, servicesOnly, industriesOnly].filter(Boolean).length > 1) {
+    console.error("Choose only one of --hero-photo, --about, --services or --industries.");
     process.exitCode = 1;
+    return;
+  }
+  if (heroPhotoOnly) {
+    await processHeroPhoto();
     return;
   }
   const aboutOutputPrefix = `${join("public", "images", "about")}${sep}`;

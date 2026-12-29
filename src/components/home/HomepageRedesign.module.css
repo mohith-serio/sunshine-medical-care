@@ -1,5 +1,6 @@
 .home {
-  --home-space: var(--section-space, clamp(48px, 5.5vw, 80px));
+  --home-space: clamp(32px, 2.8vw, 40px);
+  --home-heading-gap: 24px;
   color: var(--ink);
 }
 
@@ -14,50 +15,30 @@
 
 .hero {
   position: relative;
-  min-height: clamp(560px, calc(100svh - var(--site-header-height)), 780px);
   overflow: hidden;
   padding-block: 0;
-  background: #edf5fb;
+  background: #f8fbfd;
 }
 
-.heroMedia,
-.heroMedia img,
 .heroImage {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
-}
-
-.heroMedia {
-  z-index: 0;
-}
-
-.heroMedia img,
-.heroImage {
   object-fit: cover;
-  object-position: 58% 50%;
-}
-
-.heroScrim {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: linear-gradient(90deg, rgb(255 255 255 / 0.96) 0%, rgb(255 255 255 / 0.88) 31%, rgb(255 255 255 / 0.18) 58%, transparent 72%);
+  object-position: 50% 0;
 }
 
 .heroInner {
   position: relative;
   z-index: 2;
-  display: flex;
-  min-height: inherit;
-  align-items: center;
 }
 
 .heroCopy {
-  width: 46%;
-  max-width: 720px;
-  padding-bottom: clamp(50px, 7vw, 90px);
+  position: relative;
+}
+
+.heroIcons {
+  display: none;
 }
 
 .sectionLabel {
@@ -71,7 +52,7 @@
 .heroHeading {
   max-width: 12em;
   color: var(--blue-deep);
-  font-size: clamp(48px, 3.6vw, 68px);
+  font-size: var(--hero-heading-size);
   font-weight: 800;
   letter-spacing: -0.022em;
   line-height: 1.02;
@@ -112,6 +93,7 @@
 
 .heroActions :global(.button) {
   min-height: 52px;
+  gap: 8px;
   border-radius: 999px;
   padding-inline: 24px;
 }
@@ -150,64 +132,6 @@
   box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1);
   content: "";
   pointer-events: none;
-}
-
-.serviceTicker {
-  overflow: hidden;
-  background: var(--blue-deep);
-  color: white;
-}
-
-.serviceTickerViewport {
-  overflow: hidden;
-  padding-block: 18px;
-}
-
-.serviceTickerViewport:focus-visible {
-  outline: 3px solid var(--orange);
-  outline-offset: -3px;
-}
-
-.serviceTickerTrack {
-  display: flex;
-  width: max-content;
-  animation: service-ticker-scroll 46s linear infinite;
-}
-
-.serviceTickerList {
-  display: flex;
-  flex: 0 0 auto;
-  align-items: center;
-  gap: 30px;
-  margin: 0;
-  padding: 0 32px;
-  list-style: none;
-}
-
-.serviceTickerList li {
-  display: flex;
-  align-items: center;
-  gap: 30px;
-  color: white;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-
-.serviceTickerList li + li::before {
-  width: 6px;
-  height: 6px;
-  flex: 0 0 auto;
-  border-radius: 50%;
-  background: var(--orange);
-  content: "";
-}
-
-@keyframes service-ticker-scroll {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 .company {
@@ -251,7 +175,7 @@
 .contactCopy h2 {
   color: var(--blue-deep);
   font-size: clamp(32px, 4vw, 52px);
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.1;
 }
@@ -262,6 +186,10 @@
   color: var(--muted);
   font-size: 17px;
   line-height: 1.65;
+}
+
+.companyCopy > h2 + p:not(.sectionLabel) {
+  margin-top: var(--home-heading-gap);
 }
 
 .companyCopy :global(.about-facts-strip) {
@@ -282,8 +210,7 @@
   transition: text-decoration-color 180ms ease;
 }
 
-.textLink svg,
-.serviceAction svg {
+.textLink svg {
   width: 18px;
   height: 18px;
   flex: 0 0 auto;
@@ -300,21 +227,18 @@
   align-items: end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 32px;
-}
-
-.sectionHeading .sectionLabel {
-  margin-bottom: 8px;
+  margin-bottom: var(--home-heading-gap);
 }
 
 .sectionHeading h2 {
   font-size: clamp(34px, 4vw, 54px);
 }
 
-.sectionHeading > div > p:not(.sectionLabel) {
+.services .sectionHeading p {
   max-width: 62ch;
-  margin-top: 10px;
+  margin-top: 16px;
   color: var(--muted);
+  font-size: 17px;
   line-height: 1.55;
 }
 
@@ -325,137 +249,8 @@
   gap: 16px;
 }
 
-.serviceCard {
-  position: relative;
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: var(--surface);
-  color: inherit;
-  text-decoration: none;
-  transition: box-shadow 320ms ease, transform 320ms ease;
-}
-
-.serviceCard:focus-visible {
-  outline: 3px solid #0b6fa4;
-  outline-offset: 4px;
-}
-
-.servicePhoto {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  flex: 0 0 auto;
-  border-radius: 19px 19px 0 0;
-}
-
-.servicePhoto img {
-  transition: transform 320ms ease-out;
-}
-
-.serviceCopy {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 20px;
-}
-
-.serviceNumber {
-  color: #99500e;
-  font-size: 13px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.serviceCopy h3 {
-  margin-top: 8px;
-  color: var(--blue-deep);
-  font-size: clamp(18px, 1.45vw, 22px);
-  font-weight: 600;
-  line-height: 1.25;
-  overflow-wrap: break-word;
-}
-
-.serviceCopy p {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.55;
-}
-
-.serviceAction {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 16px;
-  color: var(--blue);
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.featuredService {
-  grid-column: auto;
-  grid-row: auto;
-  background: var(--pale-blue);
-}
-
-.featuredService .serviceCopy {
-  justify-content: flex-start;
-  padding: 20px;
-}
-
-.featuredService .serviceNumber {
-  font-size: 15px;
-}
-
-.featuredService .serviceCopy h3 {
-  max-width: none;
-  font-size: clamp(18px, 1.45vw, 22px);
-  line-height: 1.25;
-}
-
-.featuredService .serviceCopy p {
-  max-width: none;
-  font-size: 14px;
-}
-
-.featuredPhotoService {
-  grid-column: auto;
-  grid-row: auto;
-  flex-direction: column;
-}
-
-.featuredPhotoService .servicePhoto {
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  flex: 0 0 auto;
-  aspect-ratio: 16 / 9;
-  border-radius: 19px 19px 0 0;
-}
-
-.ambulanceService .servicePhoto img {
-  object-position: 50% 42%;
-}
-
-.featuredPhotoService .serviceCopy {
-  min-width: 0;
-  flex: 1;
-  padding: 20px;
-}
-
-.featuredPhotoService .serviceCopy h3 {
-  font-size: clamp(18px, 1.45vw, 22px);
-}
-
 .audiences {
-  padding-block: 28px;
+  padding-block: var(--home-space);
   background: var(--surface);
 }
 
@@ -464,7 +259,7 @@
   align-items: end;
   justify-content: space-between;
   gap: 24px;
-  margin-bottom: 20px;
+  margin-bottom: var(--home-heading-gap);
 }
 
 .audienceEyebrow {
@@ -484,7 +279,7 @@
 .audienceHeadingRow h2 {
   color: var(--blue-deep);
   font-size: clamp(32px, 4vw, 52px);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.035em;
 }
@@ -526,6 +321,10 @@
 
 .audienceTile {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
   min-width: 0;
   overflow: hidden;
   border: 0;
@@ -535,7 +334,10 @@
 }
 
 .audiencePhotoTile {
-  height: 340px;
+  --photo-space: 0px;
+  min-height: 340px;
+  padding: 18px 24px 20px;
+  background: rgb(8 37 90);
 }
 
 .audiencePhotoTile[data-industry="manufacturing-and-industries"] {
@@ -543,14 +345,20 @@
 }
 
 .audiencePhotoTile[data-industry="corporate-organisations"] {
+  --photo-space: calc(36% - 50px);
   grid-column: span 4;
 }
 
 .audiencePhotoTile[data-industry="hospitals"],
 .audiencePhotoTile[data-industry="diagnostic-centres"],
 .audiencePhotoTile[data-industry="institutions"] {
-  height: 240px;
+  --photo-space: calc(36% - 50px);
+  min-height: 240px;
   grid-column: span 4;
+}
+
+.audiencePhotoTile[data-industry="institutions"] {
+  --photo-space: calc(40% - 50px);
 }
 
 .audienceBrandTile {
@@ -569,14 +377,25 @@
   color: var(--blue-deep);
 }
 
+/* Sits at the top of the tile at full width and fades into the navy behind the text. */
 .audienceImage {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
   width: 100%;
-  height: 100%;
+  height: auto;
+  max-height: 100%;
   object-fit: cover;
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
   transition: transform 200ms ease-out;
 }
+
+/* Photo positions keep faces and buildings clear of the tile text. */
+[data-industry="manufacturing-and-industries"] > .audienceImage { object-position: 56% 60%; }
+[data-industry="corporate-organisations"] > .audienceImage { object-position: 50% 16%; }
+[data-industry="hospitals"] > .audienceImage { object-position: 75% 12%; }
+[data-industry="diagnostic-centres"] > .audienceImage { object-position: 45% 20%; }
+[data-industry="institutions"] > .audienceImage { object-position: 50% 10%; }
 
 .audiencePhotoGradient {
   position: absolute;
@@ -597,40 +416,45 @@
 }
 
 .audienceTileNumber {
-  position: absolute;
-  z-index: 3;
-  top: 24px;
-  left: 24px;
-  color: #99500e;
+  position: relative;
+  z-index: 4;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  border-radius: 8px;
+  padding: 6px 10px;
+  background: rgb(10 37 64 / 0.75);
+  color: white;
   font-size: 14px;
   font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
-.audienceTileNumber::after {
-  display: block;
-  width: 38px;
-  height: 3px;
-  margin-top: 8px;
-  border-radius: 999px;
-  background: var(--orange);
-  content: "";
-}
-
-.audiencePhotoTile .audienceTileNumber {
-  top: 18px;
-  color: #f28a38;
-  text-shadow: 0 2px 6px rgba(8, 37, 90, 0.72);
-}
-
 .audiencePhotoCopy,
 .audienceBrandCopy {
-  position: absolute;
+  position: relative;
   z-index: 3;
-  right: 24px;
-  bottom: 20px;
-  left: 24px;
+}
+
+/* Keeps the text below the faces and buildings, however long it gets. */
+.audiencePhotoCopy {
+  margin-top: var(--photo-space);
+}
+
+/* Follows the text block, so its full height stays readable on bright photos. */
+.audiencePhotoCopy::before {
+  position: absolute;
+  z-index: -1;
+  inset: -48px -24px -20px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0,
+    rgba(8, 37, 90, 0.32) 22px,
+    rgba(8, 37, 90, 0.62) 46px,
+    rgba(8, 37, 90, 0.7) 100%
+  );
+  content: "";
+  pointer-events: none;
 }
 
 .audiencePhotoCopy h3,
@@ -675,8 +499,6 @@
 }
 
 .audienceBrandCopy {
-  position: relative;
-  margin-top: 48px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -748,7 +570,7 @@
 }
 
 .contact {
-  padding-block: 96px;
+  padding-block: var(--home-space);
   background: #eaf3fa;
   color: var(--blue-deep);
 }
@@ -761,29 +583,9 @@
   color: var(--orange-text);
 }
 
-.contactCopy h2 {
-  color: var(--blue-deep);
-  font-size: clamp(32px, 4vw, 52px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  position: relative;
-  width: fit-content;
-}
-
-.contactCopy h2::after {
-  content: "";
-  display: block;
-  width: 72px;
-  height: 4px;
-  margin-top: 14px;
-  border-radius: 999px;
-  background: #e56b24;
-}
-
 .contactCopy > p:not(.sectionLabel) {
   max-width: 48ch;
-  margin-top: 20px;
+  margin-top: var(--home-heading-gap);
   color: var(--muted);
   font-size: 16px;
   line-height: 1.6;
@@ -884,17 +686,17 @@
 }
 
 .teaser {
-  min-height: 122px;
   border-block: 1px solid #dbe6ef;
   background: white;
 }
 
 .teaserInner {
-  min-height: 120px;
+  min-height: 86px;
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
+  padding-block: 10px;
 }
 
 .teaserHeader {
@@ -918,7 +720,7 @@
   align-items: center;
   padding-inline: 14px;
   border-radius: 999px;
-  background: #f1d2bd;
+  background: #f4a6a6;
   color: var(--blue-deep);
   font-size: 13px;
   font-weight: 800;
@@ -996,20 +798,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .serviceTicker:hover .serviceTickerTrack,
-  .serviceTickerViewport:focus-visible .serviceTickerTrack {
-    animation-play-state: paused;
-  }
-
-  .serviceCard:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgb(20 37 58 / 0.1);
-  }
-
-  .serviceCard:hover .servicePhoto img {
-    transform: scale(1.03);
-  }
-
   .audienceTile:has(.relatedServices a:hover, .relatedServices a:focus-visible) {
     transform: translateY(-2px);
     box-shadow: 0 14px 34px rgb(22 74 120 / 0.16);
@@ -1039,8 +827,7 @@
     text-decoration-thickness: 2px;
   }
 
-  .textLink:hover svg,
-  .serviceCard:hover .serviceAction svg {
+  .textLink:hover svg {
     transform: translateX(3px);
   }
 }
@@ -1073,19 +860,12 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .featuredService,
-  .featuredPhotoService {
-    grid-column: auto;
-    grid-row: auto;
-    min-height: 0;
-  }
-
   .audienceBento {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
   .audiencePhotoTile {
-    height: 300px;
+    min-height: 300px;
   }
 
   .audiencePhotoTile[data-industry="manufacturing-and-industries"],
@@ -1093,23 +873,28 @@
     grid-column: span 12;
   }
 
+  .audiencePhotoTile[data-industry="corporate-organisations"] {
+    --photo-space: 200px;
+  }
+
+  .audiencePhotoTile[data-industry="manufacturing-and-industries"] {
+    --photo-space: 155px;
+  }
+
   .audiencePhotoTile[data-industry="hospitals"],
   .audiencePhotoTile[data-industry="diagnostic-centres"] {
-    height: 240px;
+    min-height: 240px;
     grid-column: span 6;
   }
 
   .audiencePhotoTile[data-industry="institutions"] {
-    height: 240px;
+    --photo-space: 100px;
+    min-height: 240px;
     grid-column: span 12;
   }
 }
 
 @media (min-width: 768px) and (max-width: 900px) {
-  .audiencePhotoTile .audienceTileNumber {
-    display: none;
-  }
-
   .contact > .container {
     width: calc(100% - 40px);
   }
@@ -1151,7 +936,7 @@
 
 @media (max-width: 760px) {
   .home {
-    --home-space: clamp(40px, 11vw, 48px);
+    --home-space: 32px;
   }
 
   .container {
@@ -1160,20 +945,6 @@
 
   .heroDescription {
     line-height: 1.5;
-  }
-
-  .serviceTickerViewport {
-    padding-block: 16px;
-  }
-
-  .serviceTickerList {
-    gap: 20px;
-    padding-inline: 20px;
-  }
-
-  .serviceTickerList li {
-    gap: 20px;
-    font-size: 13px;
   }
 
   .companyGrid {
@@ -1203,7 +974,6 @@
 
   .sectionHeading {
     display: block;
-    margin-bottom: 20px;
   }
 
   .sectionHeading h2,
@@ -1217,52 +987,10 @@
     gap: 12px;
   }
 
-  .serviceCard,
-  .featuredService,
-  .featuredPhotoService {
-    grid-column: auto;
-    grid-row: auto;
-    min-height: 0;
-  }
-
-  .featuredPhotoService {
-    flex-direction: column;
-  }
-
-  .featuredService .serviceCopy {
-    min-height: 250px;
-    padding: 24px;
-  }
-
-  .featuredPhotoService .servicePhoto {
-    width: 100%;
-    height: auto;
-    min-height: 0;
-    flex: 0 0 auto;
-    aspect-ratio: 16 / 9;
-    border-radius: 19px 19px 0 0;
-  }
-
-  .serviceCopy {
-    padding: 18px;
-  }
-
-  .serviceCopy h3 {
-    font-size: 20px;
-  }
-
-  .serviceCopy p {
-    max-width: 58ch;
-    font-size: 16px;
-    line-height: 1.5;
-  }
-
   @media (max-width: 900px) {
     .teaserInner {
-      min-height: 0;
       grid-template-columns: minmax(0, 1fr);
       gap: 4px;
-      padding-block: 0;
       justify-items: center;
       text-align: center;
       align-content: center;
@@ -1287,15 +1015,10 @@
     }
   }
 
-  .audiences {
-    padding-block: 24px;
-  }
-
   .audienceHeadingRow {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-    margin-bottom: 16px;
   }
 
   .audienceBento {
@@ -1309,8 +1032,13 @@
   .audiencePhotoTile[data-industry="hospitals"],
   .audiencePhotoTile[data-industry="diagnostic-centres"],
   .audiencePhotoTile[data-industry="institutions"] {
-    height: 320px;
+    --photo-space: calc(36% - 50px);
+    min-height: 320px;
     grid-column: 1;
+  }
+
+  .audiencePhotoTile[data-industry="institutions"] {
+    --photo-space: calc(40% - 50px);
   }
 
   .audienceBrandTile {
@@ -1328,10 +1056,6 @@
 
   .audienceSeeAll {
     margin-top: 4px;
-  }
-
-  .contact {
-    padding-block: 48px;
   }
 
   .contactCopy h2 {
@@ -1365,100 +1089,124 @@
   }
 }
 
-@media (min-width: 768px) and (max-width: 1023px) {
-  .heroScrim {
-    background: linear-gradient(90deg, rgb(255 255 255 / 0.98) 0%, rgb(255 255 255 / 0.94) 44%, rgb(255 255 255 / 0.32) 68%, transparent 82%);
+@media (min-width: 1024px) {
+  .hero {
+    --hero-height: clamp(480px, 43vw, 800px);
+    --hero-heading-size: clamp(34px, 3.4vw, 42px);
+    min-height: var(--hero-height);
   }
 
+  /* Full hero height at the photo's own 2:1 ratio, anchored right. */
+  .heroMedia {
+    position: absolute;
+    z-index: 0;
+    top: 0;
+    right: 0;
+    height: 100%;
+    aspect-ratio: 2 / 1;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgb(0 0 0 / 0.08) 7%,
+      rgb(0 0 0 / 0.34) 16%,
+      rgb(0 0 0 / 0.74) 26%,
+      #000 35%
+    );
+  }
+
+  .heroInner {
+    display: flex;
+    min-height: inherit;
+    align-items: center;
+  }
+
+  /* The doctor's sleeve starts 35% into the photo; stop short of it. */
   .heroCopy {
-    width: 58%;
+    width: min(42vw, calc(100vw - 1.28 * var(--hero-height) - 40px));
+    max-width: 720px;
+    padding-bottom: clamp(50px, 7vw, 90px);
   }
 
-  .heroHeading {
-    font-size: clamp(38px, 6vw, 58px);
+  .heroHeadingLine {
+    white-space: nowrap;
   }
 
-  .heroMedia img,
-  .heroImage {
-    object-position: 68% 50%;
+  .heroActions {
+    flex-wrap: nowrap;
+  }
+
+  .heroActions :global(.button) {
+    white-space: nowrap;
   }
 }
 
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .heroHeading {
-    font-size: clamp(32px, 3.2vw, 40px);
+  .heroActions :global(.button) {
+    padding-inline: 20px;
   }
 }
 
-@media (min-width: 1600px) {
-  .heroHeading {
-    font-size: clamp(56px, 3.1vw, 60px);
-  }
-}
-
-@media (max-width: 767px) {
+@media (min-width: 1280px) {
   .hero {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    padding: 0;
-    background: linear-gradient(180deg, #edf6fc 0%, #ffffff 58%, #edf5fb 100%);
+    --hero-heading-size: clamp(44px, 3.6vw, 64px);
   }
 
-  .heroMedia {
-    order: 2;
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    margin-top: 0;
-    background: #edf5fb;
+  .heroInner {
+    align-items: flex-start;
+    padding-top: calc(0.27 * var(--hero-height));
   }
 
-  .heroMedia::before {
+  .heroIcons {
     position: absolute;
-    z-index: 1;
-    top: 0;
-    right: 0;
-    left: 0;
-    height: 56px;
-    background: linear-gradient(to bottom, rgb(255 255 255 / 0.96), rgb(255 255 255 / 0));
-    content: "";
+    top: -2.8em;
+    left: 6.3em;
+    display: block;
+    width: 6.15em;
+    height: 2.85em;
+    font-size: var(--hero-heading-size);
+    opacity: 0.5;
     pointer-events: none;
   }
 
-  .heroMedia img,
-  .heroImage {
-    position: relative;
-    inset: auto;
-    height: 100%;
-    object-fit: cover;
-    object-position: 62% 50%;
+  .heroIconRing {
+    fill: none;
+    stroke: #cfe0ee;
+    stroke-width: 1.5;
+    opacity: 0.7;
   }
 
-  .heroScrim {
-    display: none;
+  .heroIconSoft > circle {
+    stroke: #fff;
+    stroke-width: 5;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero {
+    --hero-heading-size: clamp(38px, 10vw, 52px);
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #edf6fc 0%, #ffffff 58%, #edf5fb 100%);
   }
 
   .heroInner {
     order: 1;
-    display: block;
     width: 100% !important;
-    min-height: 0;
     padding: 38px 24px 28px;
     background: linear-gradient(180deg, #edf6fc 0%, #ffffff 100%);
   }
 
-  .heroCopy {
+  .heroMedia {
+    order: 2;
+    display: block;
     width: 100%;
-    max-width: none;
-    padding: 0;
+    aspect-ratio: 1;
+    background: #fff;
   }
 
-  .heroHeading {
-    max-width: 12em;
-    font-size: clamp(38px, 10vw, 52px);
+  .heroImage {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 clamp(24px, 7.5vw, 48px));
+    mask-image: linear-gradient(to bottom, transparent 0, #000 clamp(24px, 7.5vw, 48px));
   }
 
   .heroDescription {
@@ -1475,8 +1223,11 @@
   }
 }
 
-@media (min-width: 600px) and (max-width: 767px) {
+/* Crops only below the faces, which sit in the top half of the photo. */
+@media (min-width: 600px) and (max-width: 1023px) {
   .heroMedia {
+    min-height: 0;
+    max-height: 600px;
     aspect-ratio: 3 / 2;
   }
 }
@@ -1499,42 +1250,18 @@
     animation: none;
   }
 
-  .serviceTickerViewport {
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .serviceTickerViewport::-webkit-scrollbar {
-    display: none;
-  }
-
-  .serviceTickerTrack {
-    animation: none;
-  }
-
-  .serviceTickerList[aria-hidden="true"] {
-    display: none;
-  }
-
-  .serviceCard,
-  .servicePhoto img,
   .audienceTile,
   .audienceImage,
   .relatedServices a,
   .textLink svg,
-  .serviceAction svg,
   .heroActions :global(.button) {
     animation: none !important;
     transition: none !important;
   }
 
-  .serviceCard:hover,
-  .servicePhoto img,
   .audienceTile:has(.relatedServices a:hover, .relatedServices a:focus-visible),
   .textLink:hover svg,
   .textLink:focus-visible svg,
-  .serviceCard:hover .serviceAction svg,
-  .serviceCard:focus-visible .serviceAction svg,
   .relatedServices a:active,
   .heroActions :global(.button:active) {
     transform: none;

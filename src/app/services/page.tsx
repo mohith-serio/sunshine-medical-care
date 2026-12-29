@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { ArchImage } from "@/components/ui/ArchImage";
 import { Container } from "@/components/ui/Container";
+import { TeamButton } from "@/components/ui/TeamButton";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { heroImage } from "@/data/hero-image";
 import { industries } from "@/data/industries";
@@ -11,7 +12,7 @@ import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
 import { getContactEnquiryHref } from "@/lib/enquiry";
 
 const pageDescription =
-  "Explore workplace healthcare services for organisations, including occupational health centres, workforce checkups, diagnostics, ambulance support, staffing, training and senior care.";
+  "Explore workplace healthcare services for industries and corporate companies, including occupational health centres, workforce checkups, diagnostics, ambulance support, staffing, training and senior care.";
 
 export const metadata: Metadata = {
   title: "Workplace Healthcare Services",
@@ -38,13 +39,13 @@ export default function ServicesPage() {
               <Link href="/">Home</Link> / Services
             </nav>
             <p className="eyebrow">Sunshine Medical Care</p>
-            <h1 id="services-hero-heading">Healthcare support for workplaces and organisations</h1>
+            <h1 id="services-hero-heading">Healthcare support for workplaces, industries and corporate companies</h1>
             <p>
               Explore workplace health, checkups, diagnostics, emergency support,
               compliance, training and senior care service areas.
             </p>
             <div className="services-hero-actions">
-              <Link className="button button-primary" href={getContactEnquiryHref()}>Talk to our team</Link>
+              <TeamButton href={getContactEnquiryHref()} />
               <Link className="services-text-link" href="#service-list">
                 View service areas <ArrowRight size={18} aria-hidden="true" />
               </Link>
@@ -76,7 +77,6 @@ export default function ServicesPage() {
                         image={service.overviewImage}
                         className="service-card-image"
                       />
-                      <figcaption>{service.imageLabel}</figcaption>
                     </figure>
                   )}
                 <p className="service-number">Service {service.number}</p>
@@ -95,7 +95,7 @@ export default function ServicesPage() {
         <Container>
           <div className="services-section-intro">
             <p className="eyebrow">Who we support</p>
-            <h2 className="section-heading" id="services-audiences-heading">Service areas for organisations and institutions</h2>
+            <h2 className="section-heading" id="services-audiences-heading">Service areas for industries, corporate companies and institutions</h2>
             <p>Explore the sectors connected to the services above.</p>
           </div>
           <div className="service-audience-grid" data-entrance-group>
@@ -147,7 +147,7 @@ export default function ServicesPage() {
             <h2 id="services-cta-heading" data-entrance="heading">Start a conversation about your organisation</h2>
             <p>Share the service area you would like to discuss with our team.</p>
           </div>
-          <Link className="button button-primary" href={getContactEnquiryHref()}>Talk to our team</Link>
+          <TeamButton href={getContactEnquiryHref()} />
         </Container>
       </section>
     </main>
