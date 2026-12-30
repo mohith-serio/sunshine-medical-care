@@ -323,7 +323,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 12px;
   min-width: 0;
   overflow: hidden;
@@ -415,21 +415,6 @@
   pointer-events: none;
 }
 
-.audienceTileNumber {
-  position: relative;
-  z-index: 4;
-  flex: 0 0 auto;
-  align-self: flex-start;
-  border-radius: 8px;
-  padding: 6px 10px;
-  background: rgb(10 37 64 / 0.75);
-  color: white;
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
 .audiencePhotoCopy,
 .audienceBrandCopy {
   position: relative;
@@ -438,7 +423,7 @@
 
 /* Keeps the text below the faces and buildings, however long it gets. */
 .audiencePhotoCopy {
-  margin-top: var(--photo-space);
+  margin-top: calc(var(--photo-space) + 38px);
 }
 
 /* Follows the text block, so its full height stays readable on bright photos. */

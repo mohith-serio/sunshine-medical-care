@@ -98,7 +98,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </nav>
             <div className={styles.heroLayout}>
               <div>
-                <p className="eyebrow">Service {service.number}</p>
                 <h1>{service.name}</h1>
                 <p className={styles.description}>{service.description}</p>
                 <div className={styles.actions}>
@@ -148,7 +147,9 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       <section className={`${styles.section} ${styles.tinted}`} aria-labelledby="offerings-heading">
         <Container>
-          <h2 id="offerings-heading" data-entrance="heading">What we provide</h2>
+          <h2 id="offerings-heading" data-entrance="heading">
+            {service.offeringsHeading ?? "What we provide"}
+          </h2>
           <div className={styles.offerings} data-count={service.offerings.length} data-entrance-group>
             {service.offerings.map((offering) => (
               <article className={styles.offering} data-entrance="card" key={offering.title}>

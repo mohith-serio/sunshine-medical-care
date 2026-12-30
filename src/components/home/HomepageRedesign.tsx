@@ -260,16 +260,6 @@ export function HomepageRedesign() {
           <div className={styles.audienceBento} data-entrance-group>
             {industries.map((industry) => {
                 const imageSrc = industry.image?.src?.trim() || null;
-                const number =
-                  industry.slug === "manufacturing-and-industries"
-                    ? "01"
-                    : industry.slug === "corporate-organisations"
-                      ? "02"
-                      : industry.slug === "hospitals"
-                        ? "03"
-                        : industry.slug === "diagnostic-centres"
-                          ? "04"
-                          : "05";
                 const Watermark =
                   industry.slug === "hospitals"
                     ? Building2
@@ -312,7 +302,6 @@ export function HomepageRedesign() {
                       <Watermark className={styles.audienceWatermark} aria-hidden="true" />
                     )}
                     {imageSrc && <div className={styles.audiencePhotoGradient} aria-hidden="true" />}
-                    <span className={styles.audienceTileNumber}>{number}</span>
                     <div className={imageSrc ? styles.audiencePhotoCopy : styles.audienceBrandCopy}>
                       <h3>{industry.name}</h3>
                       <p>{industry.description}</p>

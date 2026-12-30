@@ -35,7 +35,7 @@ export const site = {
   teaser: {
     label: "Coming Soon",
     heading: "A new digital experience from Sunshine Medical Care",
-    text: "We're working on a digital platform to make accessing and coordinating our healthcare services simpler. More details coming soon.",
+    text: "A customised and comprehensive digital solution by Sunshine Medical Care to simplify your OHC operations.",
     linkLabel: "Stay connected",
     href: "/contact",
     approvalStatus: "approved" as const,

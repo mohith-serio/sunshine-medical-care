@@ -79,7 +79,6 @@ export default function ServicesPage() {
                       />
                     </figure>
                   )}
-                <p className="service-number">Service {service.number}</p>
                 <h2>{service.name}</h2>
                 <p>{service.description}</p>
                 <Link href={`/services/${service.slug}`}>

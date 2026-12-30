@@ -16,7 +16,6 @@ export function ServicesGrid() {
                 image={service.cardImage}
                 className="service-card-image"
               />
-              <p className="service-number">{service.number}</p>
               <h3>{service.name}</h3>
               <p>{service.description}</p>
               <Link href={getContactEnquiryHref(service.slug)}>Enquire about {service.name}</Link>

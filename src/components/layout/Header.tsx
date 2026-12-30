@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Droplet, Menu, Users, X } from "lucide-react";
+import { ChevronDown, Menu, Users, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/ui/Logo";
+import { RedBoonIcon } from "@/components/ui/RedBoonIcon";
 import { ButtonLink } from "@/components/ui/Button";
 import { primaryNavigation } from "@/data/navigation";
 import { credentials } from "@/data/credentials";
@@ -132,7 +133,7 @@ export function Header({ services }: HeaderProps) {
                   aria-current={active ? "page" : undefined}
                   onClick={closeNavigation}
                 >
-                  <Droplet aria-hidden="true" fill="currentColor" size={17} />
+                  <RedBoonIcon size={20} />
                   {item.label}
                 </Link>
               );

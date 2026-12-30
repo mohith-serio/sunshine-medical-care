@@ -32,7 +32,7 @@
 
 - Pill: “Coming Soon”
 - Heading: “A new digital experience from Sunshine Medical Care”
-- Supporting text: “We're working on a digital platform to make accessing and coordinating our healthcare services simpler. More details coming soon.”
+- Supporting text: “A customised and comprehensive digital solution by Sunshine Medical Care to simplify your OHC operations.”
 - Link: “Stay connected” → `/contact`
 
 ## Company story

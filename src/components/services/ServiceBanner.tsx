@@ -41,7 +41,6 @@ export function ServiceBanner({
           <nav className={`breadcrumb ${styles.breadcrumb}`} aria-label="Breadcrumb">
             <Link href="/">Home</Link> / <Link href="/services">Services</Link> / {service.name}
           </nav>
-          <p className={`eyebrow ${styles.eyebrow}`}>Service {service.number}</p>
           <h1>{service.name}</h1>
           <p className={styles.tagline}>{banner.tagline}</p>
           <div className={styles.actions}>

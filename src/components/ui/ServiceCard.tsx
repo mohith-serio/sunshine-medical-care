@@ -21,7 +21,6 @@ export function ServiceCard({ service, sizes }: { service: Service; sizes: strin
         </div>
       )}
       <div className={styles.copy}>
-        <span className={styles.number}>{service.number}</span>
         <h3>{service.name}</h3>
         <p>{service.description}</p>
         <span className={styles.action}>
