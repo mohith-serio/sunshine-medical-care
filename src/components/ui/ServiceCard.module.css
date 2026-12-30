@@ -52,15 +52,7 @@
   padding: 20px;
 }
 
-.number {
-  color: #99500e;
-  font-size: 13px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
 .copy h3 {
-  margin-top: 8px;
   color: var(--blue-deep);
   font-size: clamp(18px, 1.45vw, 22px);
   font-weight: 600;

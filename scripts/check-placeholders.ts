@@ -18,7 +18,6 @@ const intentionalLimitations: string[] = [
 ];
 const deferredConfigurations: string[] = [
   "Map link hidden: address not confirmed. PIN differs: client document 560059, Google Maps listing 560060. Mylasandra/Mailasandra spelling differs. Confirm with client, update the address text if needed, then set mapConfirmed to true.",
-  "RedBoon page content pending client.",
 ];
 const imageSourceColumns = [
   "File",

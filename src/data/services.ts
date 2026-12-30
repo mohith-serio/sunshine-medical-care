@@ -39,7 +39,6 @@ export type ServiceBannerContent = {
 
 export type Service = {
   slug: string;
-  number: string;
   name: string;
   description: string;
   status: DraftStatus;
@@ -51,6 +50,8 @@ export type Service = {
   overviewHeading: string;
   overviewParagraphs: string[];
   relevantIndustries: IndustrySlug[];
+  /** Defaults to "What we provide". */
+  offeringsHeading?: string;
   offerings: ServiceOffering[];
   faqs: ServiceFAQ[];
   relatedServiceSlugs: [string, string, string];
@@ -209,7 +210,6 @@ const serviceImage = ({ path, width, height, alt }: ServicePhoto): ImageAsset =>
 
 const serviceTemplate = (
   slug: ServiceSlug,
-  number: string,
   name: string,
   description: string,
   relevantIndustries: IndustrySlug[],
@@ -218,7 +218,6 @@ const serviceTemplate = (
 
   return {
     slug,
-    number,
     name,
     description,
     status: "draft-needs-client-approval",
@@ -235,7 +234,6 @@ export const services: Service[] = [
   {
     ...serviceTemplate(
       "ohc-management-services",
-      "01",
       "OHC Management Services",
       "Setup and management of Occupational Health Centres at your workplace.",
       ["manufacturing-and-industries", "corporate-organisations"],
@@ -264,9 +262,8 @@ export const services: Service[] = [
   {
     ...serviceTemplate(
       "health-checkups",
-      "02",
       "Health Checkups",
-      "Pre-employment and on-site health checkups for your workforce.",
+      "Pre-employment and on-site health checkups for your workforce, for enhanced productivity and wellbeing.",
       ["manufacturing-and-industries", "corporate-organisations", "institutions"],
     ),
     overviewHeading: "Health checkups planned around your workforce",
@@ -291,15 +288,14 @@ export const services: Service[] = [
   {
     ...serviceTemplate(
       "diagnostic-services",
-      "03",
       "Diagnostic Services",
       "Laboratory, imaging and cardiac tests through our partner centres.",
       ["manufacturing-and-industries", "corporate-organisations", "hospitals", "diagnostic-centres"],
     ),
     overviewHeading: "Reliable diagnostic support for your people",
     overviewParagraphs: [
-      "We arrange laboratory tests, imaging and specialist diagnostics through our partner centres, supported by pathologists, radiologists and trained staff.",
-      "Our focus is on accurate reports, timely coordination and care that puts people first.",
+      "Our network of reputed NABL-accredited laboratories offers accurate, accessible and affordable diagnostic services.",
+      "We support on-site annual health checks, pre-employment screening, laboratory tests and imaging, backed by senior, experienced pathologists, radiologists and trained staff.",
     ],
     offerings: [
       { title: "Pathology and lab tests", text: "Routine and specialised laboratory testing." },
@@ -316,7 +312,6 @@ export const services: Service[] = [
   {
     ...serviceTemplate(
       "ambulance-subscription",
-      "04",
       "Ambulance Subscription",
       "Subscription ambulance support for industries and corporate companies.",
       ["manufacturing-and-industries", "corporate-organisations", "institutions"],
@@ -348,7 +343,8 @@ export const services: Service[] = [
     },
     overviewHeading: "Emergency support your workplace can plan for",
     overviewParagraphs: [
-      "Our ambulance subscription gives industries and corporate companies a planned way to support employees in a medical emergency.",
+      "We offer a wide range of ambulance subscription options for industries and corporate companies.",
+      "Most companies are far from advanced hospitals. With a subscription, our ambulances help your employees reach a hospital as early as possible in a medical emergency, when quick action can save lives.",
       "Packages can be customised for your workplace. The service also suits schools, colleges, business parks, housing societies and gated communities.",
     ],
     offerings: [
@@ -367,7 +363,6 @@ export const services: Service[] = [
   {
     ...serviceTemplate(
       "healthcare-compliance-solutions",
-      "05",
       "Healthcare Compliance & Solutions",
       "Licensing, accreditation and compliance support for healthcare setups.",
       ["manufacturing-and-industries", "hospitals", "diagnostic-centres"],
@@ -375,7 +370,7 @@ export const services: Service[] = [
     overviewHeading: "Clear guidance for healthcare compliance",
     overviewParagraphs: [
       "We support clinics, hospitals, diagnostic centres and workplaces with healthcare registrations, licences and documentation.",
-      "From preparing applications to planning accreditation, our team helps you understand what is needed and keep the process moving.",
+      "From preparing applications to getting approvals, our team helps you with end-to-end solutions to start and run your facility hassle-free.",
     ],
     offerings: [
       { title: "Registrations and licences", text: "Support for KPME, pollution board, fire safety, biomedical waste, trade licence and labour registration." },
@@ -393,7 +388,6 @@ export const services: Service[] = [
   {
     ...serviceTemplate(
       "hospital-diagnostic-centre-manpower-solutions",
-      "06",
       "Hospital & Diagnostic Centre Manpower Solutions",
       "Trained healthcare staff for hospitals and diagnostic centres.",
       ["hospitals", "diagnostic-centres"],
@@ -418,7 +412,6 @@ export const services: Service[] = [
   {
     ...serviceTemplate(
       "insurance-services",
-      "07",
       "Insurance Services",
       "Insurance support for businesses, assets and employees.",
       ["manufacturing-and-industries", "corporate-organisations"],
@@ -445,7 +438,6 @@ export const services: Service[] = [
   {
     ...serviceTemplate(
       "cpr-first-aid-training",
-      "08",
       "CPR & First Aid Training",
       "Hands-on emergency training for your teams.",
       ["manufacturing-and-industries", "corporate-organisations", "institutions", "hospitals"],
@@ -455,6 +447,7 @@ export const services: Service[] = [
       "Our practical training teaches employees how to respond to medical emergencies until professional help arrives.",
       "Sessions use hands-on practice and real-life scenarios, and can be planned for workplaces, institutions and healthcare teams.",
     ],
+    offeringsHeading: "The trainings we provide",
     offerings: [
       { title: "CPR and AED", text: "Chest compressions and safe use of an automated external defibrillator." },
       { title: "First aid", text: "Practical first-aid skills for the workplace and home." },
@@ -471,20 +464,23 @@ export const services: Service[] = [
   {
     ...serviceTemplate(
       "senior-geriatric-care",
-      "09",
       "Senior and Geriatric Care",
-      "Care and support for older people, at our centre and at home.",
+      "Coordinated, compassionate care for people aged 60 and above.",
       ["institutions", "corporate-organisations"],
     ),
-    overviewHeading: "Caring support for older people",
+    overviewHeading: "Comprehensive, compassionate elderly care",
     overviewParagraphs: [
-      "We provide care for older people with respect, patience and attention to their daily needs.",
-      "Senior care is available at our centre and at home, and geriatric care is available at our centre.",
+      "We work with well-equipped elder care centres in Bangalore that diagnose, manage and treat older adults with routine and complex medical conditions.",
+      "Each geriatric care plan starts with a thorough assessment of the person's medical, physical and emotional needs. It is designed to improve mobility, independence and quality of life, with dignity and comfort.",
+      "Care is coordinated and continuous, under the guidance of experienced geriatricians. It covers preventive care, chronic disease management, cognitive health support, rehabilitation and emotional wellbeing.",
     ],
+    offeringsHeading: "We specialise in",
     offerings: [
-      { title: "Senior care at home", text: "Support in familiar surroundings." },
-      { title: "Senior care at our centre", text: "Care and support from our team." },
-      { title: "Geriatric care", text: "Healthcare support for older people at our centre." },
+      { title: "Care for ages 60 and above", text: "Comprehensive care and medical support, with a focus on healthy ageing and quality of life." },
+      { title: "Diabetes management", text: "Monitoring, medication adjustments, dietary guidance and prevention of complications." },
+      { title: "High blood pressure", text: "Control and long-term management to reduce health risks and support daily wellbeing." },
+      { title: "Cholesterol management", text: "Treatment and lifestyle guidance to support heart and metabolic health." },
+      { title: "Heart care", text: "Diagnosis and continuing care for heart conditions, including support during recovery after a cardiac event." },
     ],
     faqs: [
       { question: "Is care available at home?", answer: "Yes. Senior care can be arranged at home or at our centre." },

@@ -210,7 +210,7 @@ assert(
 assert(site.teaser.label === "Coming Soon", "Teaser label differs from the requested copy");
 assert(site.teaser.heading === "A new digital experience from Sunshine Medical Care", "Teaser heading differs from the requested copy");
 assert(
-  site.teaser.text === "We're working on a digital platform to make accessing and coordinating our healthcare services simpler. More details coming soon.",
+  site.teaser.text === "A customised and comprehensive digital solution by Sunshine Medical Care to simplify your OHC operations.",
   "Teaser text differs from the requested draft copy",
 );
 assert(site.teaser.linkLabel === "Stay connected", "Teaser link label differs from the requested copy");

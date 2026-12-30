@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/services",
     ...services.map((service) => `/services/${service.slug}`),
     "/industries",
+    "/redboon",
     "/contact",
     "/privacy",
     ...(credentials.some((credential) => credential.status === "verified")
