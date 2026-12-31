@@ -5,9 +5,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { RedBoonIcon } from "@/components/ui/RedBoonIcon";
 import { site } from "@/data/site";
-import { getContactEnquiryHref } from "@/lib/enquiry";
 import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
-import { getWhatsAppMessageHref } from "@/lib/whatsapp";
+import { getWhatsAppMessageHref, redBoonWhatsAppMessage } from "@/lib/whatsapp";
 import styles from "./redboon.module.css";
 
 const pageDescription =
@@ -27,18 +26,21 @@ const bloodNeeds = [
   { title: "Cancer", Icon: Ribbon },
 ];
 
-const whatsappHref = getWhatsAppMessageHref(
-  site.contact.whatsapp,
-  "Hello Sunshine Medical Care! I would like to know more about RedBoon.",
-);
+const whatsappHref = getWhatsAppMessageHref(site.contact.whatsapp, redBoonWhatsAppMessage);
 
 function RedBoonActions() {
   return (
     <div className={styles.actions}>
-      <Link className={`button ${styles.primary}`} href={getContactEnquiryHref()}>
+      <a
+        className={`button ${styles.primary}`}
+        href={site.redboonWhatsappGroupUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Join us on WhatsApp (opens in a new tab)"
+      >
         <Users aria-hidden="true" size={18} />
         Join us
-      </Link>
+      </a>
       {whatsappHref && (
         <a
           className={`button ${styles.outline}`}

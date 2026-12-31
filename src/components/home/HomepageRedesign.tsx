@@ -20,6 +20,7 @@ import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { MapLink } from "@/components/contact/MapLink";
 import { PhoneActions } from "@/components/contact/PhoneActions";
+import { IntroVideo } from "@/components/home/IntroVideo";
 import { PlayOnceList } from "@/components/home/PlayOnceList";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { TrustSection } from "@/components/home/TrustSection";
@@ -33,6 +34,7 @@ import { type ImageAsset } from "@/data/images";
 import { site } from "@/data/site";
 import { getContactEnquiryHref } from "@/lib/enquiry";
 import styles from "./HomepageRedesign.module.css";
+import introStyles from "./IntroVideo.module.css";
 
 type PhotoProps = {
   image: ImageAsset;
@@ -328,6 +330,16 @@ export function HomepageRedesign() {
               </li>
             ))}
           </PlayOnceList>
+        </div>
+      </section>
+
+      <section className={introStyles.section} aria-labelledby="intro-video-heading">
+        <div className={`${styles.container} ${introStyles.card}`}>
+          <div className={introStyles.copy}>
+            <h2 id="intro-video-heading" data-entrance="heading">See how we support your workplace</h2>
+            <p>A one-minute introduction to our services for industries and corporate companies.</p>
+          </div>
+          <IntroVideo />
         </div>
       </section>
 
