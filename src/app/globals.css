@@ -33,7 +33,9 @@ body {
   margin: 0;
   background: var(--surface);
   color: var(--ink);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-site), sans-serif;
+  /* Sofia Sans has small lowercase letters; this keeps text at its earlier size. */
+  font-size-adjust: 0.53;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -59,7 +61,7 @@ h3,
 h4 {
   margin: 0;
   color: var(--blue-deep);
-  font-family: var(--font-jakarta-sans), sans-serif;
+  font-family: var(--font-site), sans-serif;
   text-wrap: balance;
 }
 
@@ -153,10 +155,10 @@ p { margin: 0; text-wrap: pretty; }
 
 .brand-name {
   color: var(--blue);
-  font-family: var(--font-jakarta-sans), sans-serif;
+  font-family: var(--font-site), sans-serif;
   font-size: 17px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .site-header .brand-tagline {
@@ -582,7 +584,7 @@ p { margin: 0; text-wrap: pretty; }
   max-width: 20ch;
   font-size: clamp(30px, 3.3vw, 40px);
   line-height: 1.15;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
 }
 
 .hero-section {
@@ -612,7 +614,7 @@ p { margin: 0; text-wrap: pretty; }
   font-size: clamp(44px, 5vw, 66px);
   font-weight: 800;
   line-height: 1.06;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.01em;
 }
 
 .highlight {
@@ -700,7 +702,7 @@ p { margin: 0; text-wrap: pretty; }
 .stat-card strong {
   display: block;
   color: var(--blue);
-  font-family: var(--font-jakarta-sans), sans-serif;
+  font-family: var(--font-site), sans-serif;
   font-size: 34px;
   line-height: 1;
 }
@@ -762,7 +764,7 @@ p { margin: 0; text-wrap: pretty; }
   max-width: 17ch;
   font-size: clamp(38px, 4.4vw, 58px);
   line-height: 1.08;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
 }
 
 .services-hero-copy > p:not(.breadcrumb, .eyebrow) {
@@ -819,7 +821,7 @@ p { margin: 0; text-wrap: pretty; }
   font-size: clamp(32px, 4vw, 52px);
   font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
   padding-bottom: 18px;
 }
 

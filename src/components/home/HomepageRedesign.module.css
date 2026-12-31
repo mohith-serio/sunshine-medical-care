@@ -54,7 +54,7 @@
   color: var(--blue-deep);
   font-size: var(--hero-heading-size);
   font-weight: 800;
-  letter-spacing: -0.022em;
+  letter-spacing: -0.01em;
   line-height: 1.02;
 }
 
@@ -176,7 +176,7 @@
   color: var(--blue-deep);
   font-size: clamp(32px, 4vw, 52px);
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
   line-height: 1.1;
 }
 
@@ -281,7 +281,7 @@
   font-size: clamp(32px, 4vw, 52px);
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
 }
 
 .audienceSubtitle {
@@ -449,7 +449,7 @@
   font-size: 28px;
   font-weight: 800;
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
 }
 
