@@ -1,3 +1,16 @@
+import {
+  Car,
+  Cog,
+  FlaskConical,
+  Fuel,
+  HardHat,
+  Laptop,
+  Pickaxe,
+  Shirt,
+  Truck,
+  Utensils,
+  type LucideIcon,
+} from "lucide-react";
 import { imageAsset, type ImageAsset } from "./images";
 
 export type IndustrySlug =
@@ -69,15 +82,15 @@ export const industries: Industry[] = [
 ];
 
 /** Sectors shown as plain labels under "Who we work with" on the homepage. */
-export const supportedIndustries = [
-  "Pharma and chemicals",
-  "Construction and infrastructure",
-  "Logistics and supply chain",
-  "Heavy engineering and manufacturing",
-  "Textile and leather",
-  "Food and beverage",
-  "Automobile",
-  "Oil, gas and petrochemicals",
-  "Mining and metallurgy",
-  "IT and technology",
+export const supportedIndustries: { name: string; icon: LucideIcon }[] = [
+  { name: "Pharma and chemicals", icon: FlaskConical },
+  { name: "Construction and infrastructure", icon: HardHat },
+  { name: "Logistics and supply chain", icon: Truck },
+  { name: "Heavy engineering and manufacturing", icon: Cog },
+  { name: "Textile and leather", icon: Shirt },
+  { name: "Food and beverage", icon: Utensils },
+  { name: "Automobile", icon: Car },
+  { name: "Oil, gas and petrochemicals", icon: Fuel },
+  { name: "Mining and metallurgy", icon: Pickaxe },
+  { name: "IT and technology", icon: Laptop },
 ];

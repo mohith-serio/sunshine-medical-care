@@ -1,5 +1,6 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import {
   ArrowRight,
   Brain,
@@ -19,6 +20,7 @@ import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { MapLink } from "@/components/contact/MapLink";
 import { PhoneActions } from "@/components/contact/PhoneActions";
+import { PlayOnceList } from "@/components/home/PlayOnceList";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { TrustSection } from "@/components/home/TrustSection";
 import { ButtonLink } from "@/components/ui/Button";
@@ -315,9 +317,17 @@ export function HomepageRedesign() {
           <h3 className={styles.supportedHeading} id="supported-industries-heading">
             Industries we support
           </h3>
-          <ul className={styles.supportedList} aria-labelledby="supported-industries-heading">
-            {supportedIndustries.map((name) => <li key={name}>{name}</li>)}
-          </ul>
+          <PlayOnceList
+            className={styles.supportedList}
+            labelledBy="supported-industries-heading"
+          >
+            {supportedIndustries.map(({ name, icon: Icon }, index) => (
+              <li key={name} style={{ "--index": index } as CSSProperties}>
+                <Icon aria-hidden="true" size={16} />
+                {name}
+              </li>
+            ))}
+          </PlayOnceList>
         </div>
       </section>
 
