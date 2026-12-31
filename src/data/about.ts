@@ -56,23 +56,23 @@ export const aboutCopy = {
 
 export const aboutImages = {
   hero: imageAsset(
-    "/images/about/about-hero-training.webp",
+    "/images/about/about-hero-training-v2.webp",
     "Employees attending a workplace health and safety training session.",
   ),
   story: imageAsset(
-    "/images/about/about-story-training.webp",
+    "/images/about/about-story-training-v2.webp",
     "Dr Vageesh leading a first-aid training session for employees.",
   ),
   fieldSession: imageAsset(
-    "/images/about/field-health-session.webp",
+    "/images/about/field-health-session-v2.webp",
     "A presenter addressing a seated group during a health session.",
   ),
   fieldTraining: imageAsset(
-    "/images/about/field-training-session.webp",
+    "/images/about/field-training-session-v2.webp",
     "Employees seated at a workplace training session.",
   ),
   fieldProgramme: imageAsset(
-    "/images/about/field-health-programme.webp",
+    "/images/about/field-health-programme-v2.webp",
     "People taking part in a health awareness programme.",
   ),
   homepageOverlap: imageAsset(
