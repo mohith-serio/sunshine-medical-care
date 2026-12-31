@@ -67,3 +67,17 @@ export const industries: Industry[] = [
     serviceSlugs: ["health-checkups", "cpr-first-aid-training", "senior-geriatric-care"],
   },
 ];
+
+/** Sectors shown as plain labels under "Who we work with" on the homepage. */
+export const supportedIndustries = [
+  "Pharma and chemicals",
+  "Construction and infrastructure",
+  "Logistics and supply chain",
+  "Heavy engineering and manufacturing",
+  "Textile and leather",
+  "Food and beverage",
+  "Automobile",
+  "Oil, gas and petrochemicals",
+  "Mining and metallurgy",
+  "IT and technology",
+];

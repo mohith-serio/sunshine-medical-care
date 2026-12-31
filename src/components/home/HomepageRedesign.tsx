@@ -24,7 +24,7 @@ import { TrustSection } from "@/components/home/TrustSection";
 import { ButtonLink } from "@/components/ui/Button";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 import { getService, services } from "@/data/services";
-import { industries } from "@/data/industries";
+import { industries, supportedIndustries } from "@/data/industries";
 import { team } from "@/data/team";
 import { aboutCopy } from "@/data/about";
 import { type ImageAsset } from "@/data/images";
@@ -311,6 +311,13 @@ export function HomepageRedesign() {
                 );
               })}
           </div>
+
+          <h3 className={styles.supportedHeading} id="supported-industries-heading">
+            Industries we support
+          </h3>
+          <ul className={styles.supportedList} aria-labelledby="supported-industries-heading">
+            {supportedIndustries.map((name) => <li key={name}>{name}</li>)}
+          </ul>
         </div>
       </section>
 
