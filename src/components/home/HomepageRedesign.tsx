@@ -1,5 +1,6 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import {
   ArrowRight,
   Brain,
@@ -19,12 +20,13 @@ import { AboutFactsStrip } from "@/components/about/AboutFactsStrip";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { MapLink } from "@/components/contact/MapLink";
 import { PhoneActions } from "@/components/contact/PhoneActions";
+import { PlayOnceList } from "@/components/home/PlayOnceList";
 import { StickyMobileCTA } from "@/components/home/StickyMobileCTA";
 import { TrustSection } from "@/components/home/TrustSection";
 import { ButtonLink } from "@/components/ui/Button";
 import { ServiceCard } from "@/components/ui/ServiceCard";
 import { getService, services } from "@/data/services";
-import { industries } from "@/data/industries";
+import { industries, supportedIndustries } from "@/data/industries";
 import { team } from "@/data/team";
 import { aboutCopy } from "@/data/about";
 import { type ImageAsset } from "@/data/images";
@@ -167,14 +169,14 @@ export function HomepageRedesign() {
           <div className={styles.heroCopy} data-entrance-group>
             <HeroIconArc />
             <h1 id="hero-heading" className={styles.heroHeading}>
-              <span className={styles.heroHeadingLine}>Corporate and industrial</span>{" "}
+              <span className={styles.heroHeadingLine}>Corporate and&nbsp;industrial</span>{" "}
               <span className={styles.heroHeadingLine}>healthcare</span>
             </h1>
             <p className={styles.heroDescription} data-entrance="hero">
               Healthcare services for manufacturers, corporate companies,
               hospitals, diagnostic centres and institutions.
             </p>
-            <div className={styles.heroActions} data-entrance="hero">
+            <div className={styles.heroActions} data-entrance="hero" data-hero-actions>
               <ButtonLink href={getContactEnquiryHref()}>
                 <Users aria-hidden="true" size={18} />
                 Talk to our team
@@ -311,6 +313,21 @@ export function HomepageRedesign() {
                 );
               })}
           </div>
+
+          <h3 className={styles.supportedHeading} id="supported-industries-heading">
+            Industries we support
+          </h3>
+          <PlayOnceList
+            className={styles.supportedList}
+            labelledBy="supported-industries-heading"
+          >
+            {supportedIndustries.map(({ name, icon: Icon }, index) => (
+              <li key={name} style={{ "--index": index } as CSSProperties}>
+                <Icon aria-hidden="true" size={16} />
+                {name}
+              </li>
+            ))}
+          </PlayOnceList>
         </div>
       </section>
 

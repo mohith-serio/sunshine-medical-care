@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Sofia_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
@@ -18,13 +18,8 @@ const homeDescription =
 const organizationId = new URL("/#organization", origin).toString();
 const websiteId = new URL("/#website", origin).toString();
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-jakarta-sans",
+const sofiaSans = Sofia_Sans({
+  variable: "--font-site",
   subsets: ["latin"],
 });
 
@@ -79,7 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${plusJakartaSans.variable}`}
+      className={sofiaSans.variable}
       data-scroll-behavior="smooth"
     >
       <body>

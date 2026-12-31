@@ -75,20 +75,32 @@ type ServicePhoto = {
   alt: string;
 };
 
-/** Card photos appear on every service card; page photos at the top of the service page. */
-const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhoto }> = {
+/**
+ * Card photos appear only on the homepage. Listing photos appear on /services
+ * and related service cards. Page photos appear at the top of the service page.
+ */
+const servicePhotos: Record<
+  ServiceSlug,
+  { card: ServicePhoto; listing: ServicePhoto; page: ServicePhoto }
+> = {
   "ohc-management-services": {
     card: {
-      path: "/images/services/ai-01-ohc-card.webp",
+      path: "/images/services/home-01-ohc-card.webp",
       width: 1200,
       height: 675,
-      alt: "Nurse checking a factory worker's blood pressure in a workplace health room.",
+      alt: "Nurse taking a blood sample from a factory worker in a workplace health room.",
+    },
+    listing: {
+      path: "/images/services/page-01-ohc-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Doctor checking a factory employee's blood pressure in a workplace health room.",
     },
     page: {
-      path: "/images/services/ai-01-ohc-detail.webp",
+      path: "/images/services/page-01-ohc-detail.webp",
       width: 1200,
       height: 800,
-      alt: "Nurse checking a factory worker's blood pressure in a workplace health room.",
+      alt: "Doctor checking a factory employee's blood pressure in a workplace health room.",
     },
   },
   "health-checkups": {
@@ -98,11 +110,17 @@ const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhot
       height: 675,
       alt: "Doctor listening to an employee's chest during a workplace health checkup.",
     },
+    listing: {
+      path: "/images/services/page-02-checkup-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Doctor listening to an employee's chest while two colleagues wait.",
+    },
     page: {
-      path: "/images/services/ai-02-checkup-detail.webp",
+      path: "/images/services/page-02-checkup-detail.webp",
       width: 1200,
       height: 800,
-      alt: "Doctor listening to an employee's chest during a workplace health checkup.",
+      alt: "Doctor listening to an employee's chest while two colleagues wait.",
     },
   },
   "diagnostic-services": {
@@ -112,11 +130,17 @@ const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhot
       height: 675,
       alt: "Lab technician placing a blood sample into an analyser.",
     },
+    listing: {
+      path: "/images/services/page-03-diagnostics-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Lab technician holding a blood sample beside an analyser.",
+    },
     page: {
-      path: "/images/services/ai-03-diagnostics-detail.webp",
+      path: "/images/services/page-03-diagnostics-detail.webp",
       width: 1200,
       height: 800,
-      alt: "Lab technician placing a blood sample into an analyser.",
+      alt: "Lab technician holding a blood sample beside an analyser.",
     },
   },
   "ambulance-subscription": {
@@ -125,6 +149,12 @@ const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhot
       width: 1200,
       height: 675,
       alt: "Sunshine Medical Care ambulance parked outside a hospital emergency entrance.",
+    },
+    listing: {
+      path: "/images/services/ambulance-night-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Sunshine Medical Care ambulance at night with its emergency lights on.",
     },
     page: {
       path: "/images/services/ambulance-night-desktop.webp",
@@ -140,11 +170,17 @@ const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhot
       height: 675,
       alt: "Two healthcare professionals reviewing documents at a desk.",
     },
+    listing: {
+      path: "/images/services/page-05-compliance-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Consultant and hospital manager reviewing documents together.",
+    },
     page: {
-      path: "/images/services/ai-05-compliance-detail.webp",
+      path: "/images/services/page-05-compliance-detail.webp",
       width: 1200,
       height: 800,
-      alt: "Two healthcare professionals reviewing documents at a desk.",
+      alt: "Consultant and hospital manager reviewing documents together.",
     },
   },
   "hospital-diagnostic-centre-manpower-solutions": {
@@ -154,11 +190,17 @@ const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhot
       height: 675,
       alt: "Four healthcare professionals standing together in a hospital corridor.",
     },
+    listing: {
+      path: "/images/services/page-06-manpower-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Ward boy, doctor, nurse and hospital attendant standing together in a hospital corridor.",
+    },
     page: {
-      path: "/images/services/ai-06-manpower-detail.webp",
+      path: "/images/services/page-06-manpower-detail.webp",
       width: 1200,
       height: 800,
-      alt: "Four healthcare professionals standing together in a hospital corridor.",
+      alt: "Ward boy, doctor, nurse and hospital attendant standing together in a hospital corridor.",
     },
   },
   "insurance-services": {
@@ -168,11 +210,17 @@ const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhot
       height: 675,
       alt: "Adviser explaining a document to a business owner in an office.",
     },
+    listing: {
+      path: "/images/services/page-07-insurance-card.webp",
+      width: 1200,
+      height: 675,
+      alt: "Insurance adviser explaining a document to a factory owner.",
+    },
     page: {
-      path: "/images/services/ai-07-insurance-detail.webp",
+      path: "/images/services/page-07-insurance-detail.webp",
       width: 1200,
       height: 800,
-      alt: "Adviser explaining a document to a business owner in an office.",
+      alt: "Insurance adviser explaining a document to a factory owner.",
     },
   },
   "cpr-first-aid-training": {
@@ -182,11 +230,17 @@ const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhot
       height: 338,
       alt: "Trainer speaking to seated employees at a first-aid session, with a CPR manikin on a table.",
     },
+    listing: {
+      path: "/images/services/ai-08-cpr-card.webp",
+      width: 1120,
+      height: 630,
+      alt: "Instructor guiding an employee through chest compressions on a CPR manikin.",
+    },
     page: {
-      path: "/images/cpr-first-aid-training-detail.webp",
-      width: 500,
-      height: 375,
-      alt: "Trainer standing beside a table with a CPR manikin.",
+      path: "/images/services/ai-08-cpr-detail.webp",
+      width: 924,
+      height: 616,
+      alt: "Instructor guiding an employee through chest compressions on a CPR manikin.",
     },
   },
   "senior-geriatric-care": {
@@ -196,11 +250,17 @@ const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhot
       height: 675,
       alt: "Caregiver hugging an older woman seated at a table.",
     },
-    page: {
-      path: "/images/services/senior-care-client.webp",
+    listing: {
+      path: "/images/services/page-09-senior-care-card.webp",
       width: 1200,
       height: 675,
-      alt: "Caregiver hugging an older woman seated at a table.",
+      alt: "Nurse holding an older woman's hand on a sofa.",
+    },
+    page: {
+      path: "/images/services/page-09-senior-care-detail.webp",
+      width: 1200,
+      height: 800,
+      alt: "Nurse holding an older woman's hand on a sofa.",
     },
   },
 };
@@ -222,7 +282,7 @@ const serviceTemplate = (
     description,
     status: "draft-needs-client-approval",
     cardImage: serviceImage(photos.card),
-    overviewImage: serviceImage(photos.card),
+    overviewImage: serviceImage(photos.listing),
     detailImage: serviceImage(photos.page),
     overviewHeading: "",
     overviewParagraphs: [],

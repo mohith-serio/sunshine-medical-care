@@ -6,21 +6,22 @@ import { imageAsset, type ImageAsset } from "./images";
  * section shows portraits only.
  */
 const files = [
+  "guardian-16",
+  "guardian-15",
+  "guardian-09",
+  "guardian-05",
+  "guardian-04",
+  "guardian-10",
+  "guardian-06",
   "guardian-01",
   "guardian-02",
-  "guardian-03",
-  "guardian-04",
-  "guardian-05",
-  "guardian-06",
-  "guardian-07",
-  "guardian-08",
-  "guardian-09",
-  "guardian-10",
-  "guardian-11",
-  "guardian-12",
-  "guardian-13",
   "guardian-14",
-  "guardian-15",
+  "guardian-12-v2",
+  "guardian-13",
+  "guardian-08",
+  "guardian-03",
+  "guardian-07",
+  "guardian-11",
 ];
 
 /** Decorative: the section's heading and text describe the group. */

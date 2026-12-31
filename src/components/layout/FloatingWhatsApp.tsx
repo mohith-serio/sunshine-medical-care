@@ -1,4 +1,5 @@
 import { Users } from "lucide-react";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { site } from "@/data/site";
 import { getWhatsAppMessageHref } from "@/lib/whatsapp";
 import { getContactEnquiryHref } from "@/lib/enquiry";
@@ -29,10 +30,10 @@ export function FloatingWhatsApp() {
       >
         <WhatsAppMark />
       </a>
-      <div className="mobile-action-bar" aria-label="Quick actions">
+      <MobileActionBar>
         <a className="mobile-action-bar-contact" href={getContactEnquiryHref()}>
           <Users aria-hidden="true" size={18} />
-          Talk to our team
+          Talk to us
         </a>
         <a
           className="mobile-action-bar-whatsapp"
@@ -42,8 +43,9 @@ export function FloatingWhatsApp() {
           aria-label="Chat with Sunshine Medical Care on WhatsApp (opens in a new tab)"
         >
           <WhatsAppMark />
+          WhatsApp
         </a>
-      </div>
+      </MobileActionBar>
     </>
   );
 }
