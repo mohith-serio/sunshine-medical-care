@@ -32,8 +32,8 @@ export function IntroVideo() {
         className={styles.video}
         src="/videos/sunshine-introduction.mp4"
         poster="/images/sunshine-introduction-poster.webp"
-        width={848}
-        height={478}
+        width={1920}
+        height={1080}
         preload="none"
         playsInline
         controls={started}
