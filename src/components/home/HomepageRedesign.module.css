@@ -1143,16 +1143,6 @@
   .container {
     width: calc(100% - 36px);
   }
-
-  .heroActions {
-    gap: 8px;
-  }
-
-  .heroActions :global(.button) {
-    min-height: 48px;
-    padding-inline: 14px;
-    font-size: 14px;
-  }
 }
 
 @media (max-width: 360px) {
@@ -1308,10 +1298,23 @@
   .heroActions {
     display: grid;
     grid-template-columns: 1fr;
+    gap: 10px;
   }
 
   .heroActions :global(.button) {
     width: 100%;
+    min-height: 50px;
+    padding: 10px 14px;
+    font-size: 16px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
+/* Keeps the heading to "Corporate / and industrial / healthcare". */
+@media (max-width: 389px) {
+  .hero {
+    --hero-heading-size: clamp(33px, 9.6vw, 37px);
   }
 }
 

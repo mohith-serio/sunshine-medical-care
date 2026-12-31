@@ -169,14 +169,14 @@ export function HomepageRedesign() {
           <div className={styles.heroCopy} data-entrance-group>
             <HeroIconArc />
             <h1 id="hero-heading" className={styles.heroHeading}>
-              <span className={styles.heroHeadingLine}>Corporate and industrial</span>{" "}
+              <span className={styles.heroHeadingLine}>Corporate and&nbsp;industrial</span>{" "}
               <span className={styles.heroHeadingLine}>healthcare</span>
             </h1>
             <p className={styles.heroDescription} data-entrance="hero">
               Healthcare services for manufacturers, corporate companies,
               hospitals, diagnostic centres and institutions.
             </p>
-            <div className={styles.heroActions} data-entrance="hero">
+            <div className={styles.heroActions} data-entrance="hero" data-hero-actions>
               <ButtonLink href={getContactEnquiryHref()}>
                 <Users aria-hidden="true" size={18} />
                 Talk to our team
