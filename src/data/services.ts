@@ -225,22 +225,22 @@ const servicePhotos: Record<
   },
   "cpr-first-aid-training": {
     card: {
-      path: "/images/cpr-first-aid-training-card.webp",
-      width: 600,
-      height: 338,
-      alt: "Trainer speaking to seated employees at a first-aid session, with a CPR manikin on a table.",
-    },
-    listing: {
       path: "/images/services/ai-08-cpr-card.webp",
       width: 1120,
       height: 630,
       alt: "Instructor guiding an employee through chest compressions on a CPR manikin.",
     },
+    listing: {
+      path: "/images/services/cpr-session-card.webp",
+      width: 1254,
+      height: 705,
+      alt: "Dr Vageesh speaking to seated employees at a first-aid session, with a CPR manikin on a table.",
+    },
     page: {
-      path: "/images/services/ai-08-cpr-detail.webp",
-      width: 924,
-      height: 616,
-      alt: "Instructor guiding an employee through chest compressions on a CPR manikin.",
+      path: "/images/services/cpr-session-detail.webp",
+      width: 1185,
+      height: 790,
+      alt: "Dr Vageesh speaking to seated employees at a first-aid session, with a CPR manikin on a table.",
     },
   },
   "senior-geriatric-care": {
