@@ -748,6 +748,15 @@ p { margin: 0; text-wrap: pretty; }
   background: var(--page);
 }
 
+/* The homepage contact section shares .contact-layout, so scope to this page. */
+.contact-page-section .contact-layout {
+  align-items: start;
+}
+
+.contact-page-section .section-heading {
+  margin-bottom: 20px;
+}
+
 .services-hero {
   background: linear-gradient(135deg in oklch, var(--soft-blue) 0%, var(--surface) 72%);
 }
