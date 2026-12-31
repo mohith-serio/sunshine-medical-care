@@ -29,9 +29,9 @@ export const aboutCopy = {
     description:
       "A glimpse of our on-ground healthcare, training and workplace programmes.",
     captions: [
-      "Health talk for employees",
+      "Motivational health talk",
       "Workplace training session",
-      "Heart and stroke awareness",
+      "Health awareness programmes",
     ],
   },
   leadership: {
