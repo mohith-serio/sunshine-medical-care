@@ -1,13 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { ImageAsset } from "@/data/images";
 import type { Service } from "@/data/services";
 import styles from "./ServiceCard.module.css";
 
 /** The linked service card used on the homepage and in related services. */
-export function ServiceCard({ service, sizes }: { service: Service; sizes: string }) {
-  const image = service.cardImage.src ? service.cardImage : service.overviewImage;
-
+export function ServiceCard({
+  service,
+  image = service.cardImage,
+  sizes,
+}: {
+  service: Service;
+  /** Defaults to the homepage photo; other pages pass the listing photo. */
+  image?: ImageAsset;
+  sizes: string;
+}) {
   return (
     <Link
       className={styles.card}

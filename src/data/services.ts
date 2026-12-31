@@ -75,8 +75,15 @@ type ServicePhoto = {
   alt: string;
 };
 
-/** Card photos appear on every service card; page photos at the top of the service page. */
-const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhoto }> = {
+/**
+ * Card photos appear on the homepage. Listing photos appear on /services and
+ * related service cards, and default to the card photo. Page photos appear at
+ * the top of the service page.
+ */
+const servicePhotos: Record<
+  ServiceSlug,
+  { card: ServicePhoto; listing?: ServicePhoto; page: ServicePhoto }
+> = {
   "ohc-management-services": {
     card: {
       path: "/images/services/ai-01-ohc-card.webp",
@@ -182,11 +189,17 @@ const servicePhotos: Record<ServiceSlug, { card: ServicePhoto; page: ServicePhot
       height: 338,
       alt: "Trainer speaking to seated employees at a first-aid session, with a CPR manikin on a table.",
     },
+    listing: {
+      path: "/images/services/ai-08-cpr-card.webp",
+      width: 1120,
+      height: 630,
+      alt: "Instructor guiding an employee through chest compressions on a CPR manikin.",
+    },
     page: {
-      path: "/images/cpr-first-aid-training-detail.webp",
-      width: 500,
-      height: 375,
-      alt: "Trainer standing beside a table with a CPR manikin.",
+      path: "/images/services/ai-08-cpr-detail.webp",
+      width: 924,
+      height: 616,
+      alt: "Instructor guiding an employee through chest compressions on a CPR manikin.",
     },
   },
   "senior-geriatric-care": {
@@ -222,7 +235,7 @@ const serviceTemplate = (
     description,
     status: "draft-needs-client-approval",
     cardImage: serviceImage(photos.card),
-    overviewImage: serviceImage(photos.card),
+    overviewImage: serviceImage(photos.listing ?? photos.card),
     detailImage: serviceImage(photos.page),
     overviewHeading: "",
     overviewParagraphs: [],

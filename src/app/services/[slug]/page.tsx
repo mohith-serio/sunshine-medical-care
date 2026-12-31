@@ -182,6 +182,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             {relatedServices.map((related) => (
               <ServiceCard
                 service={related}
+                image={related.overviewImage}
                 sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1600px) 32vw, 530px"
                 key={related.slug}
               />
