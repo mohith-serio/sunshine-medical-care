@@ -1,0 +1,133 @@
+/* --home-space comes from the homepage wrapper. */
+.section {
+  padding-block: var(--home-space);
+  background: var(--surface);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 3.5vw, 56px);
+  border-radius: 28px;
+  padding: clamp(32px, 3.5vw, 56px);
+  background: var(--blue-deep);
+}
+
+.copy h2 {
+  color: white;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.copy p {
+  max-width: 48ch;
+  margin-top: 16px;
+  color: rgb(255 255 255 / 0.82);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.player {
+  position: relative;
+  width: 100%;
+  max-width: 848px;
+  justify-self: end;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 848 / 478;
+  border-radius: 18px;
+  object-fit: contain;
+}
+
+.play {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  width: 80px;
+  height: 80px;
+  align-items: center;
+  justify-content: center;
+  margin: auto;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--orange);
+  box-shadow: 0 8px 24px rgb(20 37 58 / 0.35);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* Nudged right so the triangle looks centred in the circle. */
+.play svg {
+  width: 34px;
+  height: 34px;
+  margin-left: 5px;
+  fill: currentColor;
+}
+
+.video:focus-visible {
+  outline: 3px solid var(--orange-on-blue);
+  outline-offset: 3px;
+}
+
+/* A dark ring inside a white one shows on any part of the cover image. */
+.play:focus-visible {
+  outline: 4px solid white;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--ink);
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .play {
+    transition: transform 180ms ease;
+  }
+
+  .play:hover {
+    transform: scale(1.06);
+  }
+}
+
+@media (max-width: 1023px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px;
+  }
+
+  .player {
+    max-width: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .card {
+    padding: 24px 18px 18px;
+  }
+
+  .copy h2 {
+    font-size: clamp(28px, 8vw, 44px);
+  }
+
+  .copy p {
+    margin-top: 12px;
+    font-size: 16px;
+  }
+
+  .play {
+    width: 64px;
+    height: 64px;
+  }
+
+  .play svg {
+    width: 28px;
+    height: 28px;
+    margin-left: 4px;
+  }
+}

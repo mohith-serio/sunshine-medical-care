@@ -21,6 +21,7 @@ export const site = {
     mapConfirmed: placeholders.mapConfirmed,
     officeHours: placeholders.officeHours,
   },
+  redboonWhatsappGroupUrl: "https://chat.whatsapp.com/BV1mTcx2Ehk5SuQrKQPScG",
   legalName: placeholders.legalName,
   openGraphImage: "/images/industries/manufacturing-and-industries.webp",
   contactForm: {
