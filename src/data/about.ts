@@ -29,9 +29,9 @@ export const aboutCopy = {
     description:
       "A glimpse of our on-ground healthcare, training and workplace programmes.",
     captions: [
-      "Health awareness session",
+      "Health talk for employees",
       "Workplace training session",
-      "Health awareness programme",
+      "Heart and stroke awareness",
     ],
   },
   leadership: {
@@ -65,7 +65,7 @@ export const aboutImages = {
   ),
   fieldSession: imageAsset(
     "/images/about/field-health-session-v2.webp",
-    "A presenter addressing a seated group during a health session.",
+    "A presenter giving a health talk to seated employees.",
   ),
   fieldTraining: imageAsset(
     "/images/about/field-training-session-v2.webp",
@@ -73,7 +73,7 @@ export const aboutImages = {
   ),
   fieldProgramme: imageAsset(
     "/images/about/field-health-programme-v2.webp",
-    "People taking part in a health awareness programme.",
+    "Employees at a health awareness programme on heart attack, stroke and shock.",
   ),
   homepageOverlap: imageAsset(
     "/images/about/homepage-training-overlap.webp",
