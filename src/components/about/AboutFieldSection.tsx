@@ -8,9 +8,10 @@ const fieldPhotos = [
   {
     image: aboutImages.fieldSession,
     sizes: "(max-width: 760px) 100vw, (max-width: 1023px) 58vw, (max-width: 1600px) 43vw, 700px",
+    objectPosition: "12% 0%",
   },
-  { image: aboutImages.fieldTraining, sizes: smallSizes },
-  { image: aboutImages.fieldProgramme, sizes: smallSizes },
+  { image: aboutImages.fieldTraining, sizes: smallSizes, objectPosition: undefined },
+  { image: aboutImages.fieldProgramme, sizes: smallSizes, objectPosition: "100% 50%" },
 ].map((photo, index) => ({ ...photo, caption: aboutCopy.field.captions[index] }));
 
 export function AboutFieldSection() {
@@ -22,9 +23,9 @@ export function AboutFieldSection() {
           <p>{aboutCopy.field.description}</p>
         </div>
         <div className={styles.gallery}>
-          {fieldPhotos.map(({ image, caption, sizes }) => (
+          {fieldPhotos.map(({ image, caption, sizes, objectPosition }) => (
             <figure className={styles.figure} key={caption}>
-              <AboutPhoto image={image} className="" sizes={sizes} />
+              <AboutPhoto image={image} className="" sizes={sizes} objectPosition={objectPosition} />
               <figcaption>{caption}</figcaption>
             </figure>
           ))}
