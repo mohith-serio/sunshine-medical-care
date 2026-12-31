@@ -1,7 +1,8 @@
 import { Users } from "lucide-react";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { WhatsAppLink } from "@/components/layout/WhatsAppLink";
 import { site } from "@/data/site";
-import { getWhatsAppMessageHref } from "@/lib/whatsapp";
+import { getWhatsAppMessageHref, redBoonWhatsAppMessage } from "@/lib/whatsapp";
 import { getContactEnquiryHref } from "@/lib/enquiry";
 
 const floatingWhatsAppMessage =
@@ -17,34 +18,27 @@ function WhatsAppMark() {
 
 export function FloatingWhatsApp() {
   const href = getWhatsAppMessageHref(site.contact.whatsapp, floatingWhatsAppMessage);
-  if (!href) return null;
+  const redBoonHref = getWhatsAppMessageHref(site.contact.whatsapp, redBoonWhatsAppMessage);
+  if (!href || !redBoonHref) return null;
 
   return (
     <>
-      <a
-        className="floating-whatsapp"
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with Sunshine Medical Care on WhatsApp (opens in a new tab)"
-      >
+      <WhatsAppLink className="floating-whatsapp" href={href} redBoonHref={redBoonHref}>
         <WhatsAppMark />
-      </a>
+      </WhatsAppLink>
       <MobileActionBar>
         <a className="mobile-action-bar-contact" href={getContactEnquiryHref()}>
           <Users aria-hidden="true" size={18} />
           Talk to us
         </a>
-        <a
+        <WhatsAppLink
           className="mobile-action-bar-whatsapp"
           href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with Sunshine Medical Care on WhatsApp (opens in a new tab)"
+          redBoonHref={redBoonHref}
         >
           <WhatsAppMark />
           WhatsApp
-        </a>
+        </WhatsAppLink>
       </MobileActionBar>
     </>
   );

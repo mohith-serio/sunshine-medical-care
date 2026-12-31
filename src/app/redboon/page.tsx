@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { RedBoonIcon } from "@/components/ui/RedBoonIcon";
 import { site } from "@/data/site";
 import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
-import { getWhatsAppMessageHref } from "@/lib/whatsapp";
+import { getWhatsAppMessageHref, redBoonWhatsAppMessage } from "@/lib/whatsapp";
 import styles from "./redboon.module.css";
 
 const pageDescription =
@@ -26,13 +26,7 @@ const bloodNeeds = [
   { title: "Cancer", Icon: Ribbon },
 ];
 
-const whatsappHref = getWhatsAppMessageHref(
-  site.contact.whatsapp,
-  "Hello Sunshine Medical Care! I would like to know more about RedBoon.",
-);
-
-// "919606621233" is shown as "96066 21233".
-const whatsappLabel = `WhatsApp ${site.contact.whatsapp.replace(/^91(\d{5})(\d{5})$/, "$1 $2")}`;
+const whatsappHref = getWhatsAppMessageHref(site.contact.whatsapp, redBoonWhatsAppMessage);
 
 function RedBoonActions() {
   return (
@@ -53,10 +47,10 @@ function RedBoonActions() {
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${whatsappLabel} (opens in a new tab)`}
+          aria-label="WhatsApp us (opens in a new tab)"
         >
           <MessageCircle aria-hidden="true" size={18} />
-          <span style={{ whiteSpace: "nowrap" }}>{whatsappLabel}</span>
+          WhatsApp us
         </a>
       )}
     </div>
