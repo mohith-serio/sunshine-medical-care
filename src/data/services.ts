@@ -85,10 +85,10 @@ const servicePhotos: Record<
 > = {
   "ohc-management-services": {
     card: {
-      path: "/images/services/ai-01-ohc-card.webp",
+      path: "/images/services/home-01-ohc-card.webp",
       width: 1200,
       height: 675,
-      alt: "Nurse checking a factory worker's blood pressure in a workplace health room.",
+      alt: "Nurse taking a blood sample from a factory worker in a workplace health room.",
     },
     listing: {
       path: "/images/services/page-01-ohc-card.webp",
