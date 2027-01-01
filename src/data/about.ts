@@ -49,7 +49,7 @@ export const aboutCopy = {
   },
   homepage: {
     eyebrow: "About Sunshine Medical Care",
-    founderCaption: "Dr Vageesh, CEO & Founder",
+    founderCaption: "Dr Vageeshh, CEO & Founder",
     link: "About the organisation",
   },
 } as const;
@@ -61,7 +61,7 @@ export const aboutImages = {
   ),
   story: imageAsset(
     "/images/about/about-story-training-v2.webp",
-    "Dr Vageesh leading a first-aid training session for employees.",
+    "Dr Vageeshh leading a first-aid training session for employees.",
   ),
   fieldSession: imageAsset(
     "/images/about/field-health-session-v2.webp",

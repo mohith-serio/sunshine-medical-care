@@ -15,7 +15,7 @@ export type TeamMember = {
 export const team: TeamMember[] = [
   {
     slug: "dr-vageesh",
-    name: "Dr Vageesh",
+    name: "Dr Vageeshh",
     role: "CEO & Founder",
     sourceFile: "Dr Vageesh(CEOFounder-our team).png",
     focalPoint: { x: 50, y: 42 },

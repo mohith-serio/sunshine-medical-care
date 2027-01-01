@@ -1,6 +1,7 @@
 import { Logo } from "@/components/ui/Logo";
 import Image from "next/image";
 import Link from "next/link";
+import { Phone } from "lucide-react";
 import { site } from "@/data/site";
 import { services } from "@/data/services";
 import { getContactEnquiryHref } from "@/lib/enquiry";
@@ -36,7 +37,10 @@ export function Footer() {
         <div className="footer-contact">
           <h2>Contact</h2>
           {site.contact.phones.map((phone) => (
-            <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} key={phone}>{phone}</a>
+            <a className="footer-phone" href={`tel:${phone.replace(/[^\d+]/g, "")}`} key={phone}>
+              <Phone size={16} aria-hidden="true" />
+              {phone}
+            </a>
           ))}
           <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
           <p>{site.contact.address}</p>

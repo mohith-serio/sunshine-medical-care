@@ -1353,6 +1353,14 @@ p { margin: 0; text-wrap: pretty; }
 /* The grid gap adds to this margin; together they match the other headings. */
 .footer-contact h2 { margin-bottom: 4px; }
 
+.footer-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-phone svg { flex-shrink: 0; }
+
 .footer-contact p {
   color: rgb(255 255 255 / 0.78);
   overflow-wrap: anywhere;

@@ -33,14 +33,20 @@ assert(placeholders.email === "sunshine1caremark@gmail.com", "Business email dif
 assert(placeholders.address === "103/1, Vijayashree Layout, Mylasandra, Bangalore-560059, Karnataka", "Address differs from the approved value");
 assert(placeholders.whatsapp === "919606621233", "WhatsApp number differs from the approved value");
 assert(
-  site.contact.phones.length === 1 && site.contact.phones[0] === placeholders.phone,
-  "The approved phone must be the only contact phone",
+  site.contact.phones.length === 2 && site.contact.phones[0] === placeholders.phone &&
+    site.contact.phones[1] === "+91 6366931115",
+  "Both approved contact numbers must be listed",
 );
 assert(
-  site.contact.phoneActions.length === 1 &&
+  site.contact.phoneActions.length === 2 &&
     site.contact.phoneActions[0].phone === placeholders.phone &&
     site.contact.phoneActions[0].whatsappNumber === placeholders.whatsapp,
   "The approved phone must offer both Call and WhatsApp",
+);
+assert(
+  site.contact.phoneActions[1].phone === "+91 6366931115" &&
+    site.contact.phoneActions[1].whatsappNumber === undefined,
+  "The additional contact number must offer calling",
 );
 assert(site.contact.whatsapp === placeholders.whatsapp, "Contact WhatsApp number must use central data");
 
@@ -227,16 +233,10 @@ for (const fabricated of [
   assert(!homepageSource.includes(fabricated), `Fabricated contact detail found in Homepage: ${fabricated}`);
 }
 
-// Compares digits only, so spaces or dashes cannot hide the number.
-const removedPhone = "6366931115";
-for (const [place, content] of [
-  ["Footer", footerMarkup],
-  ["Homepage", homepageSource],
-  ["Contact page", readFileSync("src/app/contact/page.tsx", "utf8")],
-  ["Contact data", JSON.stringify([site.contact, placeholders])],
-]) {
-  assert(!content.replace(/\D/g, "").includes(removedPhone), `Removed phone number found in ${place}`);
-}
+assert(
+  footerMarkup.includes('href="tel:+916366931115"'),
+  "Footer must render the additional contact number as a call link",
+);
 
 assert(getVisibleHospitalTieUps(false).length === 0, "Hospital section switch must hide the hospital list");
 assert(getVisibleTestimonials(false).length === 0, "Testimonials section switch must hide testimonial cards");
