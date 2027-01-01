@@ -28,30 +28,27 @@ function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
-assert(placeholders.phone === "+91 6366931115", "Primary phone differs from the approved value");
-assert(placeholders.secondaryPhone === "+91 9606621233", "Secondary phone differs from the approved value");
+assert(placeholders.phone === "+91 9606621233", "Phone differs from the approved value");
 assert(placeholders.email === "sunshine1caremark@gmail.com", "Business email differs from the approved value");
 assert(placeholders.address === "103/1, Vijayashree Layout, Mylasandra, Bangalore-560059, Karnataka", "Address differs from the approved value");
 assert(placeholders.whatsapp === "919606621233", "WhatsApp number differs from the approved value");
 assert(
-  site.contact.phoneActions[0].phone === placeholders.phone &&
-    site.contact.phoneActions[0].whatsappNumber === undefined,
-  "Primary phone must be call-only",
+  site.contact.phones.length === 1 && site.contact.phones[0] === placeholders.phone,
+  "The approved phone must be the only contact phone",
 );
 assert(
-  site.contact.phoneActions[1].phone === placeholders.secondaryPhone &&
-    site.contact.phoneActions[1].whatsappNumber === placeholders.whatsapp,
-  "WhatsApp must be associated only with the secondary phone",
+  site.contact.phoneActions.length === 1 &&
+    site.contact.phoneActions[0].phone === placeholders.phone &&
+    site.contact.phoneActions[0].whatsappNumber === placeholders.whatsapp,
+  "The approved phone must offer both Call and WhatsApp",
 );
 assert(site.contact.whatsapp === placeholders.whatsapp, "Contact WhatsApp number must use central data");
 
 const footerMarkup = renderToStaticMarkup(createElement(Footer));
-assert(footerMarkup.includes(placeholders.phone), "Footer does not render the primary phone");
-assert(footerMarkup.includes(placeholders.secondaryPhone), "Footer does not render the secondary phone");
+assert(footerMarkup.includes(placeholders.phone), "Footer does not render the phone");
 assert(footerMarkup.includes(placeholders.email), "Footer does not render the approved email");
 assert(footerMarkup.includes(placeholders.address), "Footer does not render the approved address");
-assert(footerMarkup.includes(`href="tel:${placeholders.phone.replace(/[^\d+]/g, "")}"`), "Footer primary phone link differs from the source");
-assert(footerMarkup.includes(`href="tel:${placeholders.secondaryPhone.replace(/[^\d+]/g, "")}"`), "Footer secondary phone link differs from the source");
+assert(footerMarkup.includes(`href="tel:${placeholders.phone.replace(/[^\d+]/g, "")}"`), "Footer phone link differs from the source");
 assert(
   footerMarkup.includes(`href="mailto:${placeholders.email}"`),
   "Footer email must be clickable with the approved address",
@@ -71,11 +68,6 @@ assert(whatsappHref, "The confirmed WhatsApp enquiry link must be generated");
 assert(
   new URL(whatsappHref).searchParams.get("text") === formatEnquiryMessage(enquiryDetails),
   "WhatsApp message must contain all enquiry fields and preserve special characters and line breaks",
-);
-const phoneCallOnlyDigits = placeholders.phone.replace(/\D/g, "");
-assert(
-  !whatsappHref.startsWith(`https://wa.me/${phoneCallOnlyDigits}?`),
-  "The phone-only number must not be used for WhatsApp",
 );
 assert(
   enquiryEmailRecipient === "sunshine1caremark@gmail.com",
@@ -233,6 +225,17 @@ for (const fabricated of [
 ]) {
   assert(!footerMarkup.includes(fabricated), `Fabricated contact detail found in Footer: ${fabricated}`);
   assert(!homepageSource.includes(fabricated), `Fabricated contact detail found in Homepage: ${fabricated}`);
+}
+
+// Compares digits only, so spaces or dashes cannot hide the number.
+const removedPhone = "6366931115";
+for (const [place, content] of [
+  ["Footer", footerMarkup],
+  ["Homepage", homepageSource],
+  ["Contact page", readFileSync("src/app/contact/page.tsx", "utf8")],
+  ["Contact data", JSON.stringify([site.contact, placeholders])],
+]) {
+  assert(!content.replace(/\D/g, "").includes(removedPhone), `Removed phone number found in ${place}`);
 }
 
 assert(getVisibleHospitalTieUps(false).length === 0, "Hospital section switch must hide the hospital list");

@@ -9,11 +9,10 @@ export const site = {
   audienceCount: 5,
   companyHistory: placeholders.companyHistory,
   contact: {
-    phones: [placeholders.phone, placeholders.secondaryPhone],
+    phones: [placeholders.phone],
     whatsapp: placeholders.whatsapp,
     phoneActions: [
-      { phone: placeholders.phone, whatsappNumber: undefined },
-      { phone: placeholders.secondaryPhone, whatsappNumber: placeholders.whatsapp },
+      { phone: placeholders.phone, whatsappNumber: placeholders.whatsapp },
     ],
     email: placeholders.email,
     address: placeholders.address,
