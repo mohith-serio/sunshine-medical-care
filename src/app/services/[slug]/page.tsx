@@ -14,8 +14,8 @@ import { getContactEnquiryHref } from "@/lib/enquiry";
 import {
   breadcrumbStructuredData,
   canonicalMetadata,
-  canonicalOrigin,
   canonicalUrl,
+  organizationId,
 } from "@/lib/seo";
 import styles from "./service-detail.module.css";
 
@@ -40,13 +40,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const service = getService(slug);
   if (!service) return {};
 
+  const description = service.seoDescription ?? service.overviewParagraphs[0];
+  // A banner photo is too wide to share, so those services use their card photo.
+  const { src, width, height, alt } = service.banner ? service.cardImage : service.detailImage;
+
   return {
-    title: service.name,
-    description: service.overviewParagraphs[0],
+    title: service.seoTitle,
+    description,
     ...canonicalMetadata(
       `/services/${service.slug}`,
-      service.name,
-      service.overviewParagraphs[0],
+      service.seoTitle,
+      description,
+      src && width && height ? { url: src, width, height, alt } : undefined,
     ),
   };
 }
@@ -63,7 +68,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     .map((relatedSlug) => getService(relatedSlug))
     .filter((related): related is typeof services[number] => Boolean(related));
   const pageUrl = canonicalUrl(`/services/${service.slug}`);
-  const organizationId = new URL("/#organization", canonicalOrigin()).toString();
 
   return (
     <main className={styles.page}>
@@ -79,6 +83,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               serviceType: service.name,
               url: pageUrl,
               provider: { "@id": organizationId },
+              areaServed: service.areaServed ?? "Bangalore, Karnataka",
             },
             breadcrumbStructuredData([
               { name: "Home", path: "/" },

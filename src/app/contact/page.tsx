@@ -15,15 +15,14 @@ type ContactPageProps = {
   searchParams: Promise<{ service?: string | string[] }>;
 };
 
+const pageTitle = "Contact Our Healthcare Team";
+const pageDescription =
+  "Contact Sunshine Medical Care in Bangalore about occupational health centres, workforce checkups, diagnostics and other workplace healthcare needs.";
+
 export const metadata: Metadata = {
-  title: "Contact",
-  description:
-    "Contact Sunshine Medical Care to discuss workplace health, occupational health centres, workforce checkups, diagnostics or other organisational healthcare needs.",
-  ...canonicalMetadata(
-    "/contact",
-    "Contact",
-    "Contact Sunshine Medical Care to discuss workplace health, occupational health centres, workforce checkups, diagnostics or other organisational healthcare needs.",
-  ),
+  title: pageTitle,
+  description: pageDescription,
+  ...canonicalMetadata("/contact", pageTitle, pageDescription),
 };
 
 async function ServiceAwareEnquiryForm({ searchParams }: ContactPageProps) {

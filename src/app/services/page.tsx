@@ -11,13 +11,14 @@ import { services } from "@/data/services";
 import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
 import { getContactEnquiryHref } from "@/lib/enquiry";
 
+const pageTitle = "Workplace Healthcare Services in Bangalore";
 const pageDescription =
-  "Explore workplace healthcare services for industries and corporate companies, including occupational health centres, workforce checkups, diagnostics, ambulance support, staffing, training and senior care.";
+  "Workplace healthcare services for industries and companies: OHC management, health checkups, diagnostics, ambulances, staffing, training and senior care.";
 
 export const metadata: Metadata = {
-  title: "Workplace Healthcare Services",
+  title: pageTitle,
   description: pageDescription,
-  ...canonicalMetadata("/services", "Workplace Healthcare Services", pageDescription),
+  ...canonicalMetadata("/services", pageTitle, pageDescription),
 };
 
 export default function ServicesPage() {

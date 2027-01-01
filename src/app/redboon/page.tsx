@@ -9,13 +9,14 @@ import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
 import { getWhatsAppMessageHref, redBoonWhatsAppMessage } from "@/lib/whatsapp";
 import styles from "./redboon.module.css";
 
+const pageTitle = "RedBoon Blood Donation Support";
 const pageDescription =
   "RedBoon is a social initiative by Sunshine Medical Care to help people who need blood in an emergency.";
 
 export const metadata: Metadata = {
-  title: "RedBoon",
+  title: pageTitle,
   description: pageDescription,
-  ...canonicalMetadata("/redboon", "RedBoon", pageDescription),
+  ...canonicalMetadata("/redboon", pageTitle, pageDescription),
 };
 
 const bloodNeeds = [

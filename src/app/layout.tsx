@@ -5,17 +5,16 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingWhatsApp } from "@/components/layout/FloatingWhatsApp";
 import { EntranceObserver } from "@/components/ui/EntranceObserver";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { canonicalOrigin, canonicalMetadata, canonicalUrl } from "@/lib/seo";
+import { canonicalOrigin, canonicalMetadata, canonicalUrl, organizationId } from "@/lib/seo";
 import { site } from "@/data/site";
 import { services } from "@/data/services";
 import "./globals.css";
 
 const origin = canonicalOrigin();
 const headerServices = services.map(({ slug, name }) => ({ slug, name }));
-const homeTitle = "Corporate & Industrial Healthcare";
+const homeTitle = "OHC & Corporate Healthcare in Bangalore";
 const homeDescription =
-  "Based in Bangalore, Sunshine Medical Care supports workplaces, industries and corporate companies, hospitals and institutions with occupational health centres, workforce checkups, diagnostics, ambulance support and training.";
-const organizationId = new URL("/#organization", origin).toString();
+  "Bangalore-based healthcare partner for industries and companies: occupational health centres, workforce checkups, diagnostics, ambulances and training.";
 const websiteId = new URL("/#website", origin).toString();
 
 const sofiaSans = Sofia_Sans({
@@ -27,8 +26,8 @@ export const metadata: Metadata = {
   metadataBase: origin,
   ...canonicalMetadata("/", homeTitle, homeDescription),
   title: {
-    default: `${site.name} | ${homeTitle}`,
-    template: `${site.name} | %s`,
+    default: `${homeTitle} | ${site.name}`,
+    template: `%s | ${site.name}`,
   },
   description: homeDescription,
   robots: {
@@ -47,7 +46,7 @@ const siteStructuredData = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "LocalBusiness"],
       "@id": organizationId,
       name: site.name,
       url: canonicalUrl("/"),
@@ -58,6 +57,18 @@ const siteStructuredData = {
         width: 512,
         height: 512,
       },
+      image: canonicalUrl(site.openGraphImage),
+      telephone: [...site.contact.phones],
+      email: site.contact.email,
+      // The PIN code, map location and opening hours wait for client confirmation.
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "103/1, Vijayashree Layout, Mylasandra",
+        addressLocality: "Bangalore",
+        addressRegion: "Karnataka",
+        addressCountry: "IN",
+      },
+      areaServed: "Bangalore, Karnataka",
     },
     {
       "@type": "WebSite",
