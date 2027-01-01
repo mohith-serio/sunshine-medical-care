@@ -13,10 +13,12 @@ import { FinalCTA } from "@/components/home/FinalCTA";
 import { aboutCopy, aboutImages } from "@/data/about";
 import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
 
+const pageTitle = "About Our Workplace Healthcare Team";
+
 export const metadata: Metadata = {
-  title: "About",
+  title: pageTitle,
   description: aboutCopy.metadataDescription,
-  ...canonicalMetadata("/about", "About", aboutCopy.metadataDescription),
+  ...canonicalMetadata("/about", pageTitle, aboutCopy.metadataDescription),
 };
 
 export default function AboutPage() {

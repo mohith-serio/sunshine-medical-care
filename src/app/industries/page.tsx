@@ -9,13 +9,14 @@ import { getService } from "@/data/services";
 import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
 import styles from "./industries.module.css";
 
+const pageTitle = "Healthcare for Industries and Companies";
 const pageDescription =
   "Healthcare support for industries, corporate companies, hospitals, diagnostic centres and institutions.";
 
 export const metadata: Metadata = {
-  title: "Industries We Support",
+  title: pageTitle,
   description: pageDescription,
-  ...canonicalMetadata("/industries", "Industries We Support", pageDescription),
+  ...canonicalMetadata("/industries", pageTitle, pageDescription),
 };
 
 /** Keeps heads and rooflines inside the 16:9 crop. */

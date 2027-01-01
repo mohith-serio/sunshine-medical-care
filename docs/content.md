@@ -8,7 +8,7 @@
 - Service areas: 9
 - Audience categories: 5
 - Registered business address: 103/1, Vijayashree Layout, Mylasandra, Bangalore-560059, Karnataka
-- Business phone numbers: +91 6366931115; +91 9606621233
+- Business phone number: +91 9606621233
 - Business email: sunshine1caremark@gmail.com
 - Google Maps location: WF7R+VR Bangaluru, Karnataka
 - Legal company name: SUNSHINE MEDICAL CARE

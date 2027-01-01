@@ -41,6 +41,12 @@ export type Service = {
   slug: string;
   name: string;
   description: string;
+  /** Browser tab, search result and share title. The visible name stays in `name`. */
+  seoTitle: string;
+  /** Defaults to the first overview paragraph. */
+  seoDescription?: string;
+  /** For structured data. Defaults to "Bangalore, Karnataka". */
+  areaServed?: string;
   status: DraftStatus;
   cardImage: ImageAsset;
   overviewImage: ImageAsset;
@@ -273,7 +279,7 @@ const serviceTemplate = (
   name: string,
   description: string,
   relevantIndustries: IndustrySlug[],
-): Omit<Service, "faqs" | "offerings" | "relatedServiceSlugs"> => {
+): Omit<Service, "seoTitle" | "faqs" | "offerings" | "relatedServiceSlugs"> => {
   const photos = servicePhotos[slug];
 
   return {
@@ -298,6 +304,9 @@ export const services: Service[] = [
       "Setup and management of Occupational Health Centres at your workplace.",
       ["manufacturing-and-industries", "corporate-organisations"],
     ),
+    seoTitle: "OHC Management Services in Bangalore",
+    seoDescription:
+      "We set up and manage Occupational Health Centres (OHCs) for factories and corporate companies, in line with the Factories Act, 1948.",
     overviewHeading: "An Occupational Health Centre at your workplace",
     overviewParagraphs: [
       "We set up and manage Occupational Health Centres for factories and corporate companies, following the Factories Act, 1948 and the standards that apply to your industry.",
@@ -326,6 +335,7 @@ export const services: Service[] = [
       "Pre-employment and on-site health checkups for your workforce, for enhanced productivity and wellbeing.",
       ["manufacturing-and-industries", "corporate-organisations", "institutions"],
     ),
+    seoTitle: "Corporate Health Checkups in Bangalore",
     overviewHeading: "Health checkups planned around your workforce",
     overviewParagraphs: [
       "We organise pre-employment screening, annual health checkups and on-site health camps for industries and corporate companies.",
@@ -352,6 +362,7 @@ export const services: Service[] = [
       "Laboratory, imaging and cardiac tests through our partner centres.",
       ["manufacturing-and-industries", "corporate-organisations", "hospitals", "diagnostic-centres"],
     ),
+    seoTitle: "Diagnostic Services in Bangalore",
     overviewHeading: "Reliable diagnostic support for your people",
     overviewParagraphs: [
       "Our network of reputed NABL-accredited laboratories offers accurate, accessible and affordable diagnostic services.",
@@ -376,6 +387,7 @@ export const services: Service[] = [
       "Subscription ambulance support for industries and corporate companies.",
       ["manufacturing-and-industries", "corporate-organisations", "institutions"],
     ),
+    seoTitle: "Ambulance Subscription for Companies",
     banner: {
       tagline: "For industries and corporate companies",
       alt: "Sunshine Medical Care ambulance at night with its emergency lights on.",
@@ -427,6 +439,7 @@ export const services: Service[] = [
       "Licensing, accreditation and compliance support for healthcare setups.",
       ["manufacturing-and-industries", "hospitals", "diagnostic-centres"],
     ),
+    seoTitle: "Healthcare Licence & Compliance Support",
     overviewHeading: "Clear guidance for healthcare compliance",
     overviewParagraphs: [
       "We support clinics, hospitals, diagnostic centres and workplaces with healthcare registrations, licences and documentation.",
@@ -452,6 +465,8 @@ export const services: Service[] = [
       "Trained healthcare staff for hospitals and diagnostic centres.",
       ["hospitals", "diagnostic-centres"],
     ),
+    seoTitle: "Hospital Manpower Solutions in Karnataka",
+    areaServed: "Karnataka",
     overviewHeading: "Healthcare staff when you need them",
     overviewParagraphs: [
       "We provide trained healthcare professionals to hospitals, diagnostic centres, clinics and imaging centres across Karnataka.",
@@ -476,6 +491,7 @@ export const services: Service[] = [
       "Insurance support for businesses, assets and employees.",
       ["manufacturing-and-industries", "corporate-organisations"],
     ),
+    seoTitle: "Business & Employee Insurance Support",
     overviewHeading: "Insurance support that starts with your needs",
     overviewParagraphs: [
       "We begin by understanding your business, assets and risks, then help you compare suitable insurance options.",
@@ -502,6 +518,7 @@ export const services: Service[] = [
       "Hands-on emergency training for your teams.",
       ["manufacturing-and-industries", "corporate-organisations", "institutions", "hospitals"],
     ),
+    seoTitle: "CPR & First Aid Training in Bangalore",
     overviewHeading: "Help your team act with confidence",
     overviewParagraphs: [
       "Our practical training teaches employees how to respond to medical emergencies until professional help arrives.",
@@ -528,6 +545,7 @@ export const services: Service[] = [
       "Coordinated, compassionate care for people aged 60 and above.",
       ["institutions", "corporate-organisations"],
     ),
+    seoTitle: "Senior & Geriatric Care in Bangalore",
     overviewHeading: "Comprehensive, compassionate elderly care",
     overviewParagraphs: [
       "We work with well-equipped elder care centres in Bangalore that diagnose, manage and treat older adults with routine and complex medical conditions.",

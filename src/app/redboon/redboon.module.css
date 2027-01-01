@@ -93,25 +93,15 @@
   color: var(--red);
 }
 
-/* White disc with two soft rings; the heart shows the disc through the drop. */
-.emblem {
-  display: grid;
-  width: clamp(220px, 22vw, 320px);
-  aspect-ratio: 1;
+/* Two soft rings; the margin is as wide as the outer ring, so neither is cut off. */
+.animation {
+  position: relative;
+  aspect-ratio: 880 / 576;
   margin: clamp(24px, 2.6vw, 40px);
-  place-items: center;
-  justify-self: center;
-  border-radius: 50%;
-  background: var(--surface);
+  border-radius: 28px;
   box-shadow:
     0 0 0 clamp(12px, 1.3vw, 20px) rgb(192 16 39 / 0.08),
     0 0 0 clamp(24px, 2.6vw, 40px) rgb(192 16 39 / 0.05);
-}
-
-.emblemIcon {
-  width: 64%;
-  height: 64%;
-  color: var(--red);
 }
 
 .needs {
@@ -218,10 +208,6 @@
 @media (max-width: 760px) {
   .heroLayout {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .emblem {
-    width: 170px;
   }
 
   .needs {

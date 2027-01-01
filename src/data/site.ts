@@ -3,16 +3,16 @@ import { placeholders } from "./placeholders";
 export const site = {
   name: "Sunshine Medical Care",
   tagline: "You deserve best care.",
-  established: "2017",
+  established: "2016",
+  servicesSince: "2017",
   serviceAreaCount: 9,
   audienceCount: 5,
   companyHistory: placeholders.companyHistory,
   contact: {
-    phones: [placeholders.phone, placeholders.secondaryPhone],
+    phones: [placeholders.phone],
     whatsapp: placeholders.whatsapp,
     phoneActions: [
-      { phone: placeholders.phone, whatsappNumber: undefined },
-      { phone: placeholders.secondaryPhone, whatsappNumber: placeholders.whatsapp },
+      { phone: placeholders.phone, whatsappNumber: placeholders.whatsapp },
     ],
     email: placeholders.email,
     address: placeholders.address,
@@ -23,7 +23,7 @@ export const site = {
   },
   redboonWhatsappGroupUrl: "https://chat.whatsapp.com/BV1mTcx2Ehk5SuQrKQPScG",
   legalName: placeholders.legalName,
-  openGraphImage: "/images/industries/manufacturing-and-industries.webp",
+  openGraphImage: "/images/share-sunshine-medical-care.jpg",
   contactForm: {
     enabled: false,
     endpoint: "",

@@ -2,7 +2,7 @@ import { imageAsset } from "./images";
 
 export const aboutCopy = {
   metadataDescription:
-    "About Sunshine Medical Care, a corporate and industrial healthcare partner founded in 2017 and based in Bangalore.",
+    "About Sunshine Medical Care, a corporate and industrial healthcare partner founded in 2016 and based in Bangalore.",
   hero: {
     heading: "A trusted corporate and industrial healthcare partner",
     description:
@@ -15,7 +15,7 @@ export const aboutCopy = {
       accent: "since 2017",
     },
     paragraphs: [
-      "Sunshine Medical Care was founded in 2017 with a simple yet profound thought: to deliver timely, compassionate and reliable care when it is needed most. What began as a small team with a passion for quality emergency healthcare has grown into an occupational healthcare partner for industries and corporate companies.",
+      "Sunshine Medical Care was founded in 2016 and started its services in 2017, with a simple yet profound thought: to deliver timely, compassionate and reliable care when it is needed most. What began as a small team with a passion for quality emergency healthcare has grown into an occupational healthcare partner for industries and corporate companies.",
       "Today, we offer customised programmes for employee healthcare, workplace safety and emergency preparedness.",
     ],
   },
