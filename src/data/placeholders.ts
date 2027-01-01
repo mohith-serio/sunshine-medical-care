@@ -25,5 +25,5 @@ export const placeholders: PlaceholderData = {
   officeHours: "Open 24 hours, Monday–Sunday",
   legalName: "SUNSHINE MEDICAL CARE",
   companyHistory:
-    "Founded in 2017 with a focus on timely, compassionate and reliable care, Sunshine Medical Care began as a small team focused on emergency healthcare. It has grown to support occupational healthcare for industries and corporate companies.",
+    "Founded in 2016, with services since 2017 and a focus on timely, compassionate and reliable care, Sunshine Medical Care began as a small team focused on emergency healthcare. It has grown to support occupational healthcare for industries and corporate companies.",
 };

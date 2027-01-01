@@ -11,7 +11,7 @@ export function Footer() {
       <div className="container footer-content">
         <div className="footer-brand">
           <Logo footer />
-          <p>Based in Bangalore. Operating since {site.established}.</p>
+          <p>Based in Bangalore. Operating since {site.servicesSince}.</p>
         </div>
         <div>
           <h2>Quick links</h2>
