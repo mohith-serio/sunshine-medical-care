@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Baby, Dna, Droplets, MessageCircle, Ribbon, Siren, Users } from "lucide-react";
+import { RedBoonAnimation } from "@/components/redboon/RedBoonAnimation";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
-import { RedBoonIcon } from "@/components/ui/RedBoonIcon";
 import { site } from "@/data/site";
 import { breadcrumbStructuredData, canonicalMetadata } from "@/lib/seo";
 import { getWhatsAppMessageHref, redBoonWhatsAppMessage } from "@/lib/whatsapp";
@@ -82,8 +82,8 @@ export default function RedBoonPage() {
               <p className={styles.description}>{pageDescription}</p>
               <RedBoonActions />
             </div>
-            <div className={styles.emblem} aria-hidden="true">
-              <RedBoonIcon className={styles.emblemIcon} />
+            <div className={styles.animation}>
+              <RedBoonAnimation />
             </div>
           </div>
         </Container>
